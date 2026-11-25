@@ -34,7 +34,7 @@
   border: $navbar-border-width solid $black;
 
   &.fixed-top {
-    border-width: 0 0 $navbar-border-width 0;
+    border-width: 0 0 $navbar-border-width;
   }
 
   &.fixed-bottom {

@@ -44,7 +44,7 @@ body {
 // Tables
 
 .table-secondary {
-  --bs-table-hover-color: $white;
+  --bs-table-hover-color: #{$white};
 }
 
 // Buttons

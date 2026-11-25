@@ -102,7 +102,8 @@ module.exports = grunt => {
     sass: {
       options: {
         implementation: sass,
-        outputStyle: 'expanded'
+        style: 'expanded',
+        silenceDeprecations: ['mixed-decls']
       },
       dist: {
         src: [],
@@ -110,7 +111,7 @@ module.exports = grunt => {
       },
       docs: {
         options: {
-          outputStyle: 'compressed',
+          style: 'compressed'
         },
         src: 'docs/_assets/scss/custom.scss',
         dest: 'docs/_assets/css/custom.min.css'

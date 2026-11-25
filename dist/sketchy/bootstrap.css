@@ -1,14 +1,14 @@
 @charset "UTF-8";
 /*!
- * Bootswatch v5.3.8 (https://bootswatch.com)
+ * Bootswatch v5.3.9 (https://bootswatch.com)
  * Theme: sketchy
- * Copyright 2012-2025 Thomas Park
+ * Copyright 2012-2026 Thomas Park
  * Licensed under MIT
  * Based on Bootstrap
 */
 /*!
- * Bootstrap  v5.3.8 (https://getbootstrap.com/)
- * Copyright 2011-2025 The Bootstrap Authors
+ * Bootstrap  v5.3.9 (https://getbootstrap.com/)
+ * Copyright 2011-2026 The Bootstrap Authors
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
 @import url("https://fonts.googleapis.com/css?family=Neucha|Cabin+Sketch&display=swap");
@@ -540,7 +540,7 @@ legend + * {
 
 ::-webkit-datetime-edit-fields-wrapper,
 ::-webkit-datetime-edit-text,
-::-webkit-datetime-edit-minute,
+::-webkit-datetime-edit-minute-field,
 ::-webkit-datetime-edit-hour-field,
 ::-webkit-datetime-edit-day-field,
 ::-webkit-datetime-edit-month-field,
@@ -2652,7 +2652,7 @@ textarea.form-control-lg {
 .form-floating > .form-control-plaintext::placeholder {
   color: transparent;
 }
-.form-floating > .form-control:not(:-moz-placeholder-shown), .form-floating > .form-control-plaintext:not(:-moz-placeholder-shown) {
+.form-floating > .form-control:focus, .form-floating > .form-control:not(:-moz-placeholder), .form-floating > .form-control-plaintext:focus, .form-floating > .form-control-plaintext:not(:-moz-placeholder) {
   padding-top: 1.625rem;
   padding-bottom: 0.625rem;
 }
@@ -2672,7 +2672,7 @@ textarea.form-control-lg {
   padding-bottom: 0.625rem;
   padding-left: 0.75rem;
 }
-.form-floating > .form-control:not(:-moz-placeholder-shown) ~ label {
+.form-floating > .form-control:focus ~ label, .form-floating > .form-control:not(:-moz-placeholder) ~ label, .form-floating > .form-control-plaintext ~ label, .form-floating > .form-select ~ label {
   transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
 }
 .form-floating > .form-control:focus ~ label,
@@ -2684,7 +2684,7 @@ textarea.form-control-lg {
 .form-floating > .form-control:-webkit-autofill ~ label {
   transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
 }
-.form-floating > textarea:not(:-moz-placeholder-shown) ~ label::after {
+.form-floating > textarea:focus ~ label::after, .form-floating > textarea:not(:-moz-placeholder) ~ label::after {
   position: absolute;
   inset: 1rem 0.375rem;
   z-index: -1;
@@ -5653,13 +5653,20 @@ textarea.form-control-lg {
 }
 @media (min-width: 992px) {
   .modal-lg,
-  .modal-xl {
+  .modal-xl,
+  .modal-xxl {
     --bs-modal-width: 800px;
   }
 }
 @media (min-width: 1200px) {
-  .modal-xl {
+  .modal-xl,
+  .modal-xxl {
     --bs-modal-width: 1140px;
+  }
+}
+@media (min-width: 1400px) {
+  .modal-xxl {
+    --bs-modal-width: 1320px;
   }
 }
 .modal-fullscreen {
@@ -6837,6 +6844,11 @@ textarea.form-control-lg {
 .placeholder-glow .placeholder {
   animation: placeholder-glow 2s ease-in-out infinite;
 }
+@media (prefers-reduced-motion: reduce) {
+  .placeholder-glow .placeholder {
+    animation: none;
+  }
+}
 
 @keyframes placeholder-glow {
   50% {
@@ -6849,6 +6861,11 @@ textarea.form-control-lg {
   -webkit-mask-size: 200% 100%;
   mask-size: 200% 100%;
   animation: placeholder-wave 2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .placeholder-wave {
+    animation: none;
+  }
 }
 
 @keyframes placeholder-wave {
@@ -12093,7 +12110,7 @@ textarea.form-control-lg {
 }
 .navbar.fixed-bottom {
   border-width: 2px 0 0;
-  border-radius: 255px 25px 0 25px/25px 225px 25px 0;
+  border-radius: 255px 25px 0/25px 225px 25px 0;
 }
 .navbar-brand {
   font-family: "Cabin Sketch", cursive;
@@ -12174,7 +12191,7 @@ table td {
   border-spacing: 0;
   border-collapse: separate;
   background-color: #333;
-  border-radius: 5px 25px 5px 25px/25px 5px 25px 5px;
+  border-radius: 5px 25px/25px 5px;
 }
 .table-bordered th,
 .table-bordered td {
@@ -12256,7 +12273,7 @@ select.form-control {
   height: 16px;
   content: "";
   border: 2px solid #333;
-  border-radius: 2px 8px 2px 4px/5px 3px 5px 3px;
+  border-radius: 2px 8px 2px 4px/5px 3px;
 }
 [type=checkbox]:focus::before {
   box-shadow: 0 0 0 0.25rem rgba(51, 51, 51, 0.25);
@@ -12369,7 +12386,7 @@ select.form-control {
 
 .dropdown-menu {
   overflow: hidden;
-  border-radius: 555px 25px 25px 25px/25px 25px 25px 555px;
+  border-radius: 555px 25px 25px/25px 25px 25px 555px;
 }
 
 .dropdown-divider {
@@ -12386,7 +12403,7 @@ select.form-control {
   border-top: 2px solid #333;
   border-right: none;
   border-left: none;
-  border-radius: 255px 5px 225px 5px/25px 225px 25px 255px;
+  border-radius: 255px 5px 225px/25px 225px 25px 255px;
 }
 .list-group-item:first-child {
   border-top: none;
@@ -12416,14 +12433,14 @@ select.form-control {
 }
 
 .pagination .page-link {
-  border-radius: 425px 255px 25px 25px/25px 25px 5px 25px;
+  border-radius: 425px 255px 25px 25px/25px 25px 5px;
 }
 
 .badge {
   border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
 }
 .badge-pill {
-  border-radius: 7rem 8rem 8rem 8rem/4rem 5rem 6rem 6rem;
+  border-radius: 7rem 8rem 8rem/4rem 5rem 6rem 6rem;
 }
 .badge.bg-light {
   color: #555;
@@ -12447,7 +12464,7 @@ select.form-control {
 }
 
 .card {
-  border-radius: 5px 5px 5px 5px/25px 25px 25px 5px;
+  border-radius: 5px/25px 25px 25px 5px;
 }
 .card-outline-primary, .card-outline-success, .card-outline-info, .card-outline-warning, .card-outline-danger {
   border-width: 2px;
@@ -12464,7 +12481,7 @@ select.form-control {
 }
 
 .toast {
-  border-radius: 10px 10px 15px 5px/5px 15px 5px 15px;
+  border-radius: 10px 10px 15px 5px/5px 15px;
 }
 .toast-header {
   font-family: "Cabin Sketch", cursive;
