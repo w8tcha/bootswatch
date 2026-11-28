@@ -12207,6 +12207,10 @@ textarea.form-control-lg {
   color: #555 !important;
 }
 
+[data-bs-theme=dark] .text-secondary {
+  color: var(--bs-secondary-color) !important;
+}
+
 .blockquote-footer {
   color: #999;
 }
@@ -12262,7 +12266,7 @@ textarea.form-control-lg {
   position: relative;
   top: 0;
   font-weight: 700;
-  color: #555;
+  color: var(--bs-pagination-color);
   text-transform: uppercase;
   border-style: solid;
   border-width: 0 1px 4px;
@@ -12290,6 +12294,11 @@ textarea.form-control-lg {
   top: 0;
   border-style: solid;
   border-width: 0 1px 4px;
+}
+
+[data-bs-theme=dark] .pagination {
+  --bs-pagination-color: var(--bs-body-color);
+  --bs-pagination-hover-color: var(--bs-body-color);
 }
 
 .pager > li > a, .pager > li > a:hover, .pager > li > a:active,

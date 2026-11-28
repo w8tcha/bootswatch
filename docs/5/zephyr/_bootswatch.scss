@@ -65,7 +65,7 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700
 .btn-light,
 .btn-outline-secondary,
 .btn-outline-light {
-  color: $gray-900;
+  --#{$prefix}btn-color: #{$gray-900};
 
   &:disabled,
   &.disabled {
@@ -92,6 +92,16 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700
   &:active {
     background-color: shade-color($light, 10%);
     border-color: shade-color($light, 10%);
+  }
+}
+
+@include color-mode(dark) {
+  .btn-outline-secondary {
+    --#{$prefix}btn-color: #{$secondary};
+  }
+
+  .btn-outline-light {
+    --#{$prefix}btn-color: #{$light};
   }
 }
 

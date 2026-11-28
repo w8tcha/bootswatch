@@ -11867,6 +11867,10 @@ textarea.form-control-lg {
   color: #444;
 }
 
+[data-bs-theme=dark] .breadcrumb-item.active {
+  color: var(--bs-secondary-color);
+}
+
 .badge.bg-light {
   color: #17141f;
 }

@@ -492,7 +492,7 @@ select.form-control {
   .nav-link,
   .nav-link:focus {
     margin-right: 0;
-    color: $body-color;
+    color: var(--#{$prefix}body-color);
     background-color: transparent;
     border: none;
     box-shadow: inset 0 -1px 0 #ddd;
@@ -650,5 +650,13 @@ select.form-control {
     h6 {
       color: inherit;
     }
+  }
+}
+
+@include color-mode(dark) {
+  .form-control,
+  .form-select,
+  .input-group-text {
+    color: var(--#{$prefix}body-color);
   }
 }

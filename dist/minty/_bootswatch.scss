@@ -124,3 +124,9 @@ legend {
     color: inherit;
   }
 }
+
+@include color-mode(dark) {
+  .popover {
+    --#{$prefix}popover-header-color: var(--#{$prefix}body-color);
+  }
+}

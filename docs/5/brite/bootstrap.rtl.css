@@ -12465,6 +12465,9 @@ a {
 [data-bs-theme=dark] .breadcrumb-item.active {
   --bs-breadcrumb-item-active-color: #fff;
 }
+[data-bs-theme=dark] .dropdown-menu {
+  --bs-dropdown-header-color: #fff;
+}
 
 .alert {
   color: #000;

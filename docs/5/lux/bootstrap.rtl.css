@@ -11912,6 +11912,10 @@ h6,
   color: #55595c !important;
 }
 
+[data-bs-theme=dark] .text-secondary {
+  color: var(--bs-secondary-color) !important;
+}
+
 hr {
   border-top: 1px solid var(--bs-emphasis-color);
   opacity: 0.1;

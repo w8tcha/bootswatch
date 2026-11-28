@@ -12188,6 +12188,10 @@ textarea.form-control-lg {
   color: #777 !important;
 }
 
+[data-bs-theme=dark] .text-secondary {
+  color: var(--bs-secondary-color) !important;
+}
+
 .table-primary,
 .table-secondary,
 .table-success,

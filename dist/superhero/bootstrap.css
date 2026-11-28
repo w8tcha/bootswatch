@@ -12136,6 +12136,20 @@ textarea.form-control-lg {
   color: #ebebeb;
 }
 
+[data-bs-theme=dark] .card {
+  --bs-secondary-color: rgba(255, 255, 255, 0.85);
+}
+[data-bs-theme=dark] .link-secondary {
+  color: var(--bs-secondary-color) !important;
+  -webkit-text-decoration-color: var(--bs-secondary-color) !important;
+  text-decoration-color: var(--bs-secondary-color) !important;
+}
+[data-bs-theme=dark] .link-secondary:hover, [data-bs-theme=dark] .link-secondary:focus {
+  color: var(--bs-body-color) !important;
+  -webkit-text-decoration-color: var(--bs-body-color) !important;
+  text-decoration-color: var(--bs-body-color) !important;
+}
+
 .table {
   font-size: 0.875rem;
 }

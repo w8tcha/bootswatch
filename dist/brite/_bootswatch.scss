@@ -325,6 +325,10 @@ a {
       --#{$prefix}breadcrumb-item-active-color: #fff;
     }
   }
+
+  .dropdown-menu {
+    --#{$prefix}dropdown-header-color: #fff;
+  }
 }
 
 // Indicators

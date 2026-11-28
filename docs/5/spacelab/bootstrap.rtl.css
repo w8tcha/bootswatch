@@ -12268,3 +12268,7 @@ textarea.form-control-lg {
 .table-light {
   --bs-table-color: #777;
 }
+
+[data-bs-theme=dark] .popover {
+  --bs-popover-header-color: var(--bs-body-color);
+}

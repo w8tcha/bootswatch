@@ -114,6 +114,12 @@
   }
 }
 
+@include color-mode(dark) {
+  .breadcrumb-item.active {
+    color: var(--#{$prefix}secondary-color);
+  }
+}
+
 // Indicators
 
 .badge {
