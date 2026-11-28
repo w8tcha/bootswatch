@@ -12229,6 +12229,21 @@ legend {
   border-bottom: none;
 }
 
+.text-secondary {
+  color: #adafae !important;
+}
+
+.link-secondary {
+  color: #adafae !important;
+  -webkit-text-decoration-color: #adafae !important;
+  text-decoration-color: #adafae !important;
+}
+.link-secondary:hover, .link-secondary:focus {
+  color: #fff !important;
+  -webkit-text-decoration-color: #fff !important;
+  text-decoration-color: #fff !important;
+}
+
 [data-bs-theme=dark] .text-secondary {
   color: var(--bs-secondary-color) !important;
 }

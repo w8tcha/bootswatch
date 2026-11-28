@@ -67,6 +67,21 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@4
 
 // Typography
 
+.text-secondary {
+  color: $gray-500 !important;
+}
+
+.link-secondary {
+  color: $gray-500 !important;
+  text-decoration-color: $gray-500 !important;
+
+  &:hover,
+  &:focus {
+    color: $white !important;
+    text-decoration-color: $white !important;
+  }
+}
+
 @include color-mode(dark) {
   .text-secondary {
     color: var(--#{$prefix}secondary-color) !important;
@@ -83,3 +98,4 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@4
     }
   }
 }
+

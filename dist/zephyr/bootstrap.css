@@ -12318,3 +12318,32 @@ thead th {
 .modal-content {
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
+
+.text-secondary {
+  color: #6c757d !important;
+}
+
+.link-secondary {
+  color: #6c757d !important;
+  -webkit-text-decoration-color: #6c757d !important;
+  text-decoration-color: #6c757d !important;
+}
+.link-secondary:hover, .link-secondary:focus {
+  color: #212529 !important;
+  -webkit-text-decoration-color: #212529 !important;
+  text-decoration-color: #212529 !important;
+}
+
+[data-bs-theme=dark] .text-secondary {
+  color: var(--bs-secondary-color) !important;
+}
+[data-bs-theme=dark] .link-secondary {
+  color: var(--bs-secondary-color) !important;
+  -webkit-text-decoration-color: var(--bs-secondary-color) !important;
+  text-decoration-color: var(--bs-secondary-color) !important;
+}
+[data-bs-theme=dark] .link-secondary:hover, [data-bs-theme=dark] .link-secondary:focus {
+  color: var(--bs-body-color) !important;
+  -webkit-text-decoration-color: var(--bs-body-color) !important;
+  text-decoration-color: var(--bs-body-color) !important;
+}

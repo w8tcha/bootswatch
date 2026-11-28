@@ -12328,18 +12328,19 @@ textarea.form-control-lg {
   border-color: rgba(0, 0, 0, 0.6);
 }
 
-h1, .h1,
-h2,
-.h2,
-h3,
-.h3,
-h4,
-.h4,
-h5,
-.h5,
-h6,
-.h6 {
-  text-shadow: 1px -1px 0 rgba(0, 0, 0, 0.3);
+.text-secondary {
+  color: #ced4da !important;
+}
+
+.link-secondary {
+  color: #ced4da !important;
+  -webkit-text-decoration-color: #ced4da !important;
+  text-decoration-color: #ced4da !important;
+}
+.link-secondary:hover, .link-secondary:focus {
+  color: #fff !important;
+  -webkit-text-decoration-color: #fff !important;
+  text-decoration-color: #fff !important;
 }
 
 [data-bs-theme=dark] .text-secondary {
@@ -12354,6 +12355,20 @@ h6,
   color: var(--bs-body-color) !important;
   -webkit-text-decoration-color: var(--bs-body-color) !important;
   text-decoration-color: var(--bs-body-color) !important;
+}
+
+h1, .h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  text-shadow: 1px -1px 0 rgba(0, 0, 0, 0.3);
 }
 
 legend {
