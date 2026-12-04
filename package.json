@@ -1,5 +1,5 @@
 {
-  "name": "bootswatch",
+  "name": "@w8tcha/bootswatch",
   "description": "Bootswatch is a collection of themes for Bootstrap.",
   "version": "5.3.9",
   "author": "Thomas Park",
@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thomaspark/bootswatch.git"
+    "url": "git+https://github.com/w8tcha/bootswatch.git"
   },
   "bugs": {
     "url": "https://github.com/thomaspark/bootswatch/issues"
