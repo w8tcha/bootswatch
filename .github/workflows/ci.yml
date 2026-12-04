@@ -22,8 +22,8 @@ jobs:
 
     strategy:
       fail-fast: false
-        node: [latest]
       matrix:
+        node: [latest]
 
     steps:
       - name: Clone repository
