@@ -1,0 +1,314 @@
+// Superhero 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Superhero's tokens:
+//   @use "bootswatch/dist/superhero/variables";
+//   @use "bootswatch/dist/superhero/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+//
+// Superhero is dark only, so its own tokens use plain values instead of
+// light-dark(), and _bootswatch.scss sets `color-scheme: dark`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  // Superhero has square corners.
+  $radius: 0 !default,
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (success is green, danger
+  // is red, and so on).
+  $colors: (
+    "blue":   #4c9be8,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #d9534f,
+    "orange": #df6919,
+    "yellow": #ffc107,
+    "green":  #5cb85c,
+    "teal":   #20c997,
+    "cyan":   #5bc0de,
+    "gray":   #868e96
+  ) !default,
+
+  // Keep Superhero's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #ebebeb,
+    --gray-200: #dee2e6,
+    --gray-300: #ced4da,
+    --gray-400: #adb5bd,
+    --gray-500: #868e96,
+    --gray-600: #4e5d6c,
+    --gray-700: #495057,
+    --gray-800: #343a40,
+    --gray-900: #212529
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Superhero's primary is orange.
+    "primary": (
+      "base": var(--orange-500),
+      "fg": var(--orange-400),
+      "fg-emphasis": var(--orange-300),
+      "bg": var(--orange-500),
+      "bg-subtle": var(--orange-900),
+      "bg-muted": var(--orange-800),
+      "border": var(--orange-600),
+      "focus-ring": color-mix(in oklch, var(--orange-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Superhero's yellow and cyan take white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": var(--yellow-400),
+      "fg-emphasis": var(--yellow-300),
+      "bg": var(--yellow-500),
+      "bg-subtle": var(--yellow-900),
+      "bg-muted": var(--yellow-800),
+      "border": var(--yellow-600),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": var(--cyan-400),
+      "fg-emphasis": var(--cyan-300),
+      "bg": var(--cyan-500),
+      "bg-subtle": var(--cyan-900),
+      "bg-muted": var(--cyan-800),
+      "border": var(--cyan-600),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Superhero's secondary is a solid slate blue with white text.
+    "secondary": (
+      "base": var(--gray-600),
+      "fg": var(--gray-200),
+      "fg-emphasis": var(--white),
+      "bg": var(--gray-600),
+      "bg-subtle": color-mix(in oklch, var(--gray-600) 50%, #0f2537),
+      "bg-muted": var(--gray-600),
+      "border": var(--gray-500),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Superhero's dark is a navy a step lighter than the body.
+    "inverse": (
+      "base": #20374c,
+      "fg": var(--gray-200),
+      "fg-emphasis": var(--white),
+      "bg": #20374c,
+      "bg-subtle": color-mix(in oklch, #20374c 50%, #0f2537),
+      "bg-muted": #20374c,
+      "border": var(--gray-600),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
+
+  // Surfaces, text and borders, from the body outward.
+  $theme-bgs: (
+    "body": #0f2537,
+    "1": #20374c,
+    "2": var(--gray-600),
+    "3": color-mix(in oklch, var(--gray-600), #fff 15%),
+    "4": var(--gray-500)
+  ) !default,
+
+  $theme-fgs: (
+    "body": var(--gray-100),
+    "1": var(--gray-200),
+    "2": var(--gray-300),
+    "3": var(--gray-400),
+    "4": color-mix(in oklch, var(--white) 40%, transparent)
+  ) !default,
+
+  $theme-borders: (
+    "body": var(--gray-600),
+    "muted": color-mix(in oklch, var(--black) 15%, transparent),
+    "subtle": color-mix(in oklch, var(--black) 10%, transparent),
+    "emphasized": var(--gray-500)
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "Lato, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --link-color: var(--primary-base),
+    --link-hover-color: color-mix(in oklch, var(--link-color) 80%, #000),
+    --border-color: var(--gray-600),
+    // Superhero's form controls are white with dark text.
+    --btn-input-fg: var(--gray-900),
+    --btn-input-bg: var(--white)
+  ) !default,
+
+  //
+  // Content
+  //
+
+  $blockquote-tokens: (
+    --blockquote-footer-color: var(--fg-body)
+  ) !default,
+
+  $table-tokens: (
+    --table-border-color: color-mix(in oklch, var(--black) 15%, transparent)
+  ) !default,
+
+  //
+  // Forms
+  //
+
+  $form-control-tokens: (
+    --control-border-color: transparent,
+    --control-placeholder-color: var(--gray-500),
+    --control-disabled-color: var(--gray-600),
+    --control-disabled-bg: var(--gray-100),
+    --control-action-bg: var(--gray-600),
+    --control-action-hover-bg: color-mix(in oklch, var(--gray-600), #000 10%)
+  ) !default,
+
+  $form-label-tokens: (
+    --label-font-size: var(--font-size-sm)
+  ) !default,
+
+  $form-floating-tokens: (
+    --form-floating-label-opacity: 1
+  ) !default,
+
+  $input-group-addon-tokens: (
+    --input-group-addon-bg: var(--gray-600),
+    --input-group-addon-border-color: transparent
+  ) !default,
+
+  $check-tokens: (
+    --check-bg: var(--white),
+    --check-border-color: transparent
+  ) !default,
+
+  $radio-tokens: (
+    --radio-bg: var(--white),
+    --radio-border-color: transparent
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: var(--white),
+    --switch-border-color: transparent,
+    --switch-indicator-bg: color-mix(in oklch, var(--black) 25%, var(--white))
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $menu-tokens: (
+    --menu-bg: var(--gray-600),
+    --menu-divider-bg: color-mix(in oklch, var(--black) 15%, transparent),
+    --menu-item-hover-bg: color-mix(in oklch, var(--white) 7.5%, transparent),
+    --menu-header-color: var(--gray-500)
+  ) !default,
+
+  $nav-tokens: (
+    --nav-link-color: var(--fg-body),
+    --nav-link-hover-color: var(--fg-body),
+    --nav-link-disabled-color: color-mix(in oklch, var(--white) 40%, transparent)
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-link-hover-border-color: var(--gray-600),
+    --nav-tabs-link-active-border-color: var(--gray-600)
+  ) !default,
+
+  $nav-pills-tokens: (
+    --nav-pills-border-radius: 0,
+    --nav-pills-link-border-radius: 0
+  ) !default,
+
+  $nav-underline-tokens: (
+    --nav-underline-link-active-color: var(--white)
+  ) !default,
+
+  $navbar-dark-tokens: (
+    --navbar-color: color-mix(in oklch, var(--white) 75%, transparent),
+    --navbar-hover-color: var(--white)
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-color: var(--white),
+    --pagination-bg: var(--gray-600),
+    --pagination-border-color: transparent,
+    --pagination-hover-color: var(--white),
+    --pagination-hover-bg: color-mix(in oklch, var(--white) 40%, transparent),
+    --pagination-hover-border-color: transparent,
+    --pagination-disabled-color: color-mix(in oklch, var(--white) 40%, transparent),
+    --pagination-disabled-bg: var(--gray-600),
+    --pagination-disabled-border-color: transparent
+  ) !default,
+
+  $breadcrumb-tokens: (
+    --breadcrumb-bg: var(--gray-600),
+    --breadcrumb-divider-color: var(--fg-body),
+    --breadcrumb-link-active-color: var(--fg-body)
+  ) !default,
+
+  $card-tokens: (
+    --card-cap-bg: color-mix(in oklch, var(--white) 7.5%, transparent),
+    --card-bg: var(--gray-600)
+  ) !default,
+
+  $accordion-tokens: (
+    --accordion-bg: var(--gray-600),
+    --accordion-border-width: 0,
+    --accordion-btn-bg: color-mix(in oklch, var(--white) 7.5%, transparent),
+    --accordion-active-color: var(--fg-body),
+    --accordion-active-bg: var(--primary-bg)
+  ) !default,
+
+  $popover-tokens: (
+    --popover-bg: var(--gray-600),
+    --popover-header-bg: color-mix(in oklch, var(--white) 7.5%, transparent)
+  ) !default,
+
+  $toast-tokens: (
+    --toast-bg: var(--gray-600),
+    --toast-border-color: color-mix(in oklch, var(--black) 20%, transparent),
+    --toast-header-color: var(--fg-body),
+    --toast-header-bg: var(--gray-600),
+    --toast-header-border-color: color-mix(in oklch, var(--black) 20%, transparent)
+  ) !default,
+
+  $tooltip-tokens: (
+    --tooltip-color: var(--black),
+    --tooltip-bg: var(--gray-100)
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-bg: var(--gray-600),
+    --dialog-header-border-color: color-mix(in oklch, var(--black) 20%, transparent),
+    --dialog-footer-border-color: color-mix(in oklch, var(--black) 20%, transparent)
+  ) !default,
+
+  $progress-tokens: (
+    --progress-bg: var(--gray-600)
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-color: var(--white),
+    --list-group-bg: var(--gray-600),
+    --list-group-border-color: transparent,
+    --list-group-action-color: var(--white),
+    --list-group-action-hover-color: var(--white),
+    --list-group-action-hover-bg: color-mix(in oklch, var(--white) 40%, transparent),
+    --list-group-disabled-color: color-mix(in oklch, var(--white) 40%, transparent)
+  ) !default,
+
+  $btn-close-tokens: (
+    --btn-close-hover-opacity: 1
+  ) !default
+);

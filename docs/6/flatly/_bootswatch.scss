@@ -1,0 +1,62 @@
+// Flatly 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Typography
+
+  h1,
+  .h1 {
+    font-size: 3rem;
+  }
+
+  h2,
+  .h2 {
+    font-size: 2.5rem;
+  }
+
+  h3,
+  .h3 {
+    font-size: 2rem;
+  }
+
+  // Navs
+
+  .nav-tabs {
+    --nav-link-padding-y: .5rem;
+    --nav-link-padding-x: 2rem;
+  }
+
+  .pagination a:hover {
+    text-decoration: none;
+  }
+
+  // Indicators
+
+  // Flatly's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border: 0;
+
+    @if $enable-gradients {
+      background-image: linear-gradient(180deg, color-mix(in oklch, var(--bg-body) 15%, var(--theme-bg)), var(--theme-bg));
+    }
+
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+}

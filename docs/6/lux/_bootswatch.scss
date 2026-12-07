@@ -1,0 +1,167 @@
+// Lux 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Typography
+
+  body {
+    letter-spacing: 1px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  h1,
+  .h1 {
+    font-size: 2rem;
+  }
+
+  h2,
+  .h2 {
+    font-size: 1.75rem;
+  }
+
+  h3,
+  .h3 {
+    font-size: 1.5rem;
+  }
+
+  h4,
+  .h4 {
+    font-size: 1.25rem;
+  }
+
+  h5,
+  .h5 {
+    font-size: 1rem;
+  }
+
+  h6,
+  .h6 {
+    font-size: .75rem;
+  }
+
+  hr {
+    border-top: 1px solid var(--fg-1);
+    opacity: .1;
+  }
+
+  // Navbar
+
+  .navbar {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .nav-item {
+    margin-inline-end: 2rem;
+  }
+
+  // Buttons
+
+  #{$btn-variant-selectors} {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+  }
+
+  .btn-sm {
+    font-size: 10px;
+  }
+
+  .btn-outline {
+    --btn-border-width: 2px;
+  }
+
+  .btn-solid.theme-primary {
+    --btn-hover-bg: var(--black);
+    --btn-hover-border-color: var(--black);
+    --btn-active-bg: var(--black);
+    --btn-active-border-color: var(--black);
+  }
+
+  .btn-outline.theme-primary {
+    --btn-color: light-dark(var(--gray-900), var(--white));
+    --btn-hover-bg: var(--black);
+    --btn-hover-border-color: var(--black);
+  }
+
+  .btn-solid.theme-secondary {
+    --btn-hover-bg: var(--gray-200);
+    --btn-hover-border-color: var(--gray-200);
+    --btn-active-bg: var(--gray-300);
+    --btn-active-border-color: var(--gray-300);
+  }
+
+  .btn-outline.theme-secondary {
+    --btn-color: light-dark(var(--black), var(--white));
+    --btn-hover-color: var(--black);
+    --btn-hover-bg: var(--gray-200);
+    --btn-hover-border-color: var(--gray-200);
+    --btn-active-color: var(--black);
+    --btn-active-bg: var(--gray-300);
+    --btn-active-border-color: var(--gray-300);
+  }
+
+  .border-secondary {
+    border: 1px solid var(--gray-400) !important;
+  }
+
+  // Tables
+
+  th {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+  }
+
+  // stylelint-disable-next-line selector-max-universal
+  .table-sm > :not(caption) > * > * {
+    --table-cell-padding-y: .75rem;
+    --table-cell-padding-x: .75rem;
+  }
+
+  // Navs
+
+  .menu {
+    font-size: var(--font-size-sm);
+    text-transform: none;
+  }
+
+  // Containers
+
+  .list-group-item,
+  .card {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+      color: inherit;
+    }
+  }
+}

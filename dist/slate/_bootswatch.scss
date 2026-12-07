@@ -1,372 +1,264 @@
-// Slate 5.3.9
+// Slate 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
-// Variables
+// Slate is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
+}
 
 // Mixins
+//
+// Slate's beveled look: a three-stop vertical gradient around a color. The
+// color is a CSS value (usually a var()), so tints and shades use color-mix()
+// in sRGB, which matches Sass's tint-color() and shade-color().
 
-@mixin btn-shadow($color){
-  @include gradient-y-three-colors(tint-color($color, 5%), $color, 20%, shade-color($color, 20%));
+@function slate-tint($color, $weight) {
+  @return color-mix(in srgb, #{$color}, #fff $weight);
+}
+
+@function slate-shade($color, $weight) {
+  @return color-mix(in srgb, #{$color}, #000 $weight);
+}
+
+@mixin btn-shadow($color) {
+  background-image: linear-gradient(slate-tint($color, 5%), #{$color} 20%, slate-shade($color, 20%));
   filter: none;
 }
 
-@mixin btn-shadow-inverse($color){
-  @include gradient-y-three-colors(shade-color($color, 16%), shade-color($color, 10%), 40%, shade-color($color, 6%));
+@mixin btn-shadow-inverse($color) {
+  background-image: linear-gradient(slate-shade($color, 16%), slate-shade($color, 10%) 40%, slate-shade($color, 6%));
   filter: none;
 }
 
-@mixin btn-shadow-inverse-dark($color){
-  @include gradient-y-three-colors(shade-color($color, 36%), shade-color($color, 30%), 40%, shade-color($color, 26%));
+@mixin btn-shadow-inverse-dark($color) {
+  background-image: linear-gradient(slate-shade($color, 36%), slate-shade($color, 30%) 40%, slate-shade($color, 26%));
   filter: none;
 }
 
-// Navbar
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-.navbar {
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, .2);
-  border: 1px solid rgba(0, 0, 0, .6);
+  // Navbar
 
-  .container {
-    padding: 0;
-  }
+  .navbar {
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 20%);
+    border: 1px solid rgb(0 0 0 / 60%);
 
-  .navbar-toggler {
-    border-color: rgba(0, 0, 0, .6);
-  }
-
-  &-fixed-top {
-    border-width: 0 0 1px;
-  }
-
-  &-fixed-bottom {
-    border-width: 1px 0 0;
-  }
-
-  .nav-link {
-    padding: 1rem;
-    border-right: 1px solid rgba(0, 0, 0, .2);
-    border-left: 1px solid rgba(255, 255, 255, .1);
-  }
-
-  &-brand {
-    padding: .75rem 1rem subtract(24px, .75rem);
-    margin-right: 0;
-    border-right: 1px solid rgba(0, 0, 0, .2);
-  }
-
-  .nav-item.active .nav-link {
-    background-color: rgba(0, 0, 0, .3);
-    border-left: 1px solid rgba(0, 0, 0, .2);
-  }
-
-  &-nav .nav-item + .nav-item {
-    margin-left: 0;
-  }
-
-  @each $color, $value in $theme-colors {
-    &.bg-#{$color} {
-
-      .nav-link {
-        &:hover {
-          @include btn-shadow-inverse($value);
-          border-left: 1px solid rgba(0, 0, 0, .2);
-        }
-
-        &:active,
-        &.active {
-          @include btn-shadow-inverse-dark($value);
-          border-left: 1px solid rgba(0, 0, 0, .2);
-        }
-      }
+    .container {
+      padding: 0;
     }
-  }
-}
 
-@media (max-width: 576px) {
-  .navbar-expand-sm {
-    .navbar-brand,
+    .navbar-toggler {
+      border-color: rgb(0 0 0 / 60%);
+    }
+
+    &.fixed-top {
+      border-width: 0 0 1px;
+    }
+
+    &.fixed-bottom {
+      border-width: 1px 0 0;
+    }
+
+    .navbar-nav {
+      --nav-gap: 0;
+      --nav-link-padding-y: 1rem;
+      --nav-link-padding-x: 1rem;
+    }
+
     .nav-link {
-      border: none !important;
-    }
-  }
-}
-
-@media (max-width: 768px) {
-  .navbar-expand-md {
-    .navbar-brand,
-    .nav-link {
-      border: none !important;
-    }
-  }
-}
-
-@media (max-width: 992px) {
-  .navbar-expand-lg {
-    .navbar-brand,
-    .nav-link {
-      border: none !important;
-    }
-  }
-}
-
-// Buttons
-
-.btn {
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, .3);
-  border-color: rgba(0, 0, 0, .6);
-
-  &:not([disabled]):not(.disabled).active,
-  &.disabled {
-    border-color: rgba(0, 0, 0, .6);
-    box-shadow: none;
-  }
-
-  &:hover,
-  &:focus,
-  &:not([disabled]):not(.disabled):active,
-  &:not([disabled]):not(.disabled):active:hover,
-  &:not([disabled]):not(.disabled).active:hover {
-    border-color: rgba(0, 0, 0, .6);
-  }
-
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @include btn-shadow($value);
-
-      &:not([disabled]):not(.disabled):hover {
-        @include btn-shadow-inverse($value);
-      }
-
-      &:not([disabled]):not(.disabled):active:hover,
-      &:not([disabled]):not(.disabled).active:hover {
-        @include btn-shadow-inverse-dark($value);
-      }
-    }
-  }
-}
-
-.btn-outline {
-  &-primary {
-    color: $white;
-  }
-}
-
-.btn-link,
-.btn-link:hover {
-  border-color: transparent;
-}
-
-.btn-group,
-.btn-group-vertical {
-  .btn.active {
-    border-color: rgba(0, 0, 0, .6);
-  }
-}
-
-.btn-check:checked + .btn,
-.btn-check + .btn:hover {
-  color: $white;
-  border-color: rgba(0, 0, 0, .6);
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-400 !important;
-}
-
-.link-secondary {
-  color: $gray-400 !important;
-  text-decoration-color: $gray-400 !important;
-
-  &:hover,
-  &:focus {
-    color: $white !important;
-    text-decoration-color: $white !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
-  }
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  text-shadow: -1px -1px 0 rgba(0, 0, 0, .3);
-}
-
-// Forms
-
-legend {
-  color: $white;
-}
-
-.input-group-addon {
-  @include btn-shadow($secondary);
-  color: $white;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, .3);
-}
-
-// Navs
-
-.nav-tabs {
-  .nav-link {
-    @include btn-shadow-inverse($gray-800);
-    border: 1px solid rgba(0, 0, 0, .6);
-
-    &:not([disabled]):not(.disabled):hover,
-    &:not([disabled]):not(.disabled):focus,
-    &:not([disabled]):not(.disabled):active,
-    &:not([disabled]):not(.disabled).active {
-      @include btn-shadow($gray-800);
+      border-right: 1px solid rgb(0 0 0 / 20%);
+      border-left: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 0;
     }
 
-    &.disabled {
-      border: 1px solid rgba(0, 0, 0, .6);
+    // Links inside the opened (collapsed) navbar drawer drop the dividers.
+    .drawer[open] .nav-link {
+      border: 0;
     }
   }
 
-  .nav-link,
-  .nav-link:hover {
-    color: $white;
+  .navbar-brand {
+    padding: .75rem 1rem calc(24px - .75rem);
+    margin-inline-end: 0;
+    border-right: 1px solid rgb(0 0 0 / 20%);
   }
-}
 
-.nav-pills {
-  .nav-link {
-    @include btn-shadow($gray-800);
-    color: $white;
-    text-shadow: 1px 1px 1px rgba(0, 0, 0, .3);
-    border: 1px solid rgba(0, 0, 0, .6);
-
+  // `.bg-*` utilities set `--bg`, so the links shade the navbar's own color.
+  .navbar[class*="bg-"] .nav-link {
     &:hover {
-      @include btn-shadow-inverse($gray-800);
-      border: 1px solid rgba(0, 0, 0, .6);
+      @include btn-shadow-inverse(var(--bg));
+      border-left: 1px solid rgb(0 0 0 / 20%);
+    }
+
+    &:active,
+    &.active {
+      @include btn-shadow-inverse-dark(var(--bg));
+      border-left: 1px solid rgb(0 0 0 / 20%);
     }
   }
 
-  .nav-link.active,
-  .nav-link:hover {
+  // Buttons
+
+  .btn-solid,
+  .btn-outline {
+    --btn-border-color: rgb(0 0 0 / 60%);
+    --btn-hover-border-color: rgb(0 0 0 / 60%);
+    --btn-active-border-color: rgb(0 0 0 / 60%);
+    --btn-disabled-border-color: rgb(0 0 0 / 60%);
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+
+    &.active,
+    &.disabled,
+    &:disabled {
+      box-shadow: none;
+    }
+  }
+
+  .btn-solid[class*="theme-"] {
+    @include btn-shadow(var(--theme-bg));
+
+    &:not(:disabled, .disabled):hover {
+      @include btn-shadow-inverse(var(--theme-bg));
+    }
+
+    &:not(:disabled, .disabled):active:hover,
+    &:not(:disabled, .disabled).active:hover {
+      @include btn-shadow-inverse-dark(var(--theme-bg));
+    }
+  }
+
+  .btn-outline.theme-primary {
+    --btn-color: var(--white);
+  }
+
+  .btn-check:has(input:checked),
+  .btn-check:hover {
+    color: var(--white);
+  }
+
+  // Typography
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-shadow: -1px -1px 0 rgb(0 0 0 / 30%);
+  }
+
+  // Forms
+
+  // Plaintext controls sit on the page, not in a light control.
+  .form-control-plaintext {
+    --control-fg: var(--fg-body);
+  }
+
+  legend {
+    color: var(--white);
+  }
+
+  // The file button sits on a dark addon background inside a white control.
+  .form-control::file-selector-button {
+    color: var(--gray-500);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    .nav-link {
+      @include btn-shadow-inverse(var(--gray-800));
+      color: var(--white);
+      border: 1px solid rgb(0 0 0 / 60%);
+
+      &:not(:disabled, .disabled):hover,
+      &:not(:disabled, .disabled):focus,
+      &:not(:disabled, .disabled):active,
+      &:not(:disabled, .disabled).active {
+        @include btn-shadow(var(--gray-800));
+        color: var(--white);
+      }
+    }
+  }
+
+  .nav-pills {
+    .nav-link {
+      @include btn-shadow(var(--gray-800));
+      color: var(--white);
+      text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+      border: 1px solid rgb(0 0 0 / 60%);
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      @include btn-shadow-inverse(var(--gray-800));
+      color: var(--white);
+      background-color: transparent;
+    }
+
+    .nav-link.disabled,
+    .nav-link.disabled:hover {
+      @include btn-shadow(var(--gray-800));
+      color: var(--nav-link-disabled-color);
+    }
+  }
+
+  .pagination {
+    .page-link {
+      @include btn-shadow(var(--gray-800));
+      text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+
+      &:hover {
+        @include btn-shadow-inverse(var(--gray-800));
+        text-decoration: none;
+      }
+    }
+
+    .page-link.active,
+    .active > .page-link {
+      @include btn-shadow-inverse(var(--gray-800));
+    }
+
+    .page-link.disabled,
+    .disabled > .page-link {
+      @include btn-shadow(var(--gray-800));
+    }
+  }
+
+  .breadcrumb {
+    @include btn-shadow(var(--gray-800));
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
     background-color: transparent;
-    @include btn-shadow-inverse($gray-800);
-    border: 1px solid rgba(0, 0, 0, .6);
+    border: 1px solid rgb(0 0 0 / 60%);
   }
 
-  .nav-link.disabled,
-  .nav-link.disabled:hover {
-    @include btn-shadow($gray-800);
-    color: $nav-link-disabled-color;
-  }
-}
+  // Indicators
 
-.pagination {
-  .page-link {
-    text-shadow: 1px 1px 1px rgba(0, 0, 0, .3);
-    @include btn-shadow($gray-800);
+  // Slate's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border: 0;
 
-    &:hover {
-      @include btn-shadow-inverse($gray-800);
-      text-decoration: none;
-    }
-  }
-
-  .page-item.active .page-link {
-    @include btn-shadow-inverse($gray-800);
-  }
-
-  .page-item.disabled .page-link {
-    @include btn-shadow($gray-800);
-  }
-}
-
-.breadcrumb {
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, .3);
-  background-color: transparent;
-  border: 1px solid rgba(0, 0, 0, .6);
-  @include btn-shadow($gray-800);
-
-  a,
-  a:hover {
-    color: $white;
-  }
-}
-
-// Indicators
-
-.alert {
-  color: $white;
-  border: none;
-
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
-  }
-
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      background-color: $value;
-    }
-  }
-
-  &-light {
-    &,
-    a:not(.btn),
+    a,
     .alert-link {
-      color: $dark;
-    }
-  }
-}
-
-.badge {
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-.tooltip {
-  --bs-tooltip-bg: var(--bs-tertiary-bg);
-  --bs-tooltip-color: var(--bs-emphasis-color);
-}
-
-// Containers
-
-.list-group {
-  &-item {
-    color: $white;
-
-    &-light {
-      color: $dark;
+      color: inherit;
+      text-decoration: underline;
     }
   }
 
-  &-item-action:hover {
-    background-color: shade-color($gray-900, 10%);
-  }
+  // Containers
 
-  @each $color, $value in $theme-colors {
-    &-item-#{$color} {
-      background-color: $value;
-      border-color: $list-group-border-color;
-    }
+  // Colored list group items are solid.
+  .list-group-item[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border-color: var(--list-group-border-color);
   }
 }
-

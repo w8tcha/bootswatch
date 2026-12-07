@@ -1,586 +1,239 @@
-// Sketchy 5.3.9
+// Sketchy 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css?family=Neucha|Cabin+Sketch&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
 // stylelint-disable scss/dollar-variable-default
 $border-radius-sketchy:    255px 25px 225px 25px / 25px 225px 25px 255px;
 $border-radius-lg-sketchy: 55px 225px 15px 25px / 25px 25px 35px 355px;
 $border-radius-sm-sketchy: 255px 25px 225px 25px / 25px 225px 25px 255px;
-// style-enable scss/dollar-variable-default
+// stylelint-enable scss/dollar-variable-default
 
-// Navbar
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-.navbar {
-  border-style: solid;
-  border-width: 2px;
-  border-radius: 25px 25px 55px 5px / 5px 55px 25px 25px;
+  // Navbar
 
-  &.bg-light {
-    border-color: $gray-800;
+  .navbar {
+    border: var(--border-width) solid $ink;
+    border-radius: 25px 25px 55px 5px / 5px 55px 25px 25px;
+
+    &[data-bs-theme="dark"] {
+      border-color: transparent;
+    }
+
+    // The ink primary is light inside a dark color scheme; a primary navbar
+    // stays dark ink, as in v5. Important in this layer beats the utility.
+    &[data-bs-theme="dark"].bg-primary {
+      background-color: var(--gray-800) !important;
+    }
+
+    &.fixed-top {
+      border-width: 0 0 var(--border-width);
+      border-radius: 0 25px 225px 0 / 25px 0 25px 255px;
+    }
+
+    &.fixed-bottom {
+      border-width: var(--border-width) 0 0;
+      border-radius: 255px 25px 0 / 25px 225px 25px 0;
+    }
   }
 
-  &.fixed-top {
-    border-width: 0 0 2px;
-    border-radius: 0 25px 225px 0 / 25px 0 25px 255px;
-  }
-
-  &.fixed-bottom {
-    border-width: 2px 0 0;
-    border-radius: 255px 25px 0 / 25px 225px 25px 0;
-  }
-
-  &-brand {
-    font-family: $headings-font-family;
+  .navbar-brand {
+    font-family: var(--heading-font-family);
     font-weight: 400;
     text-decoration: none;
   }
-}
 
-// Buttons
+  // Buttons
 
-.btn {
-  text-decoration: none;
-  border-radius: $border-radius-sketchy;
-
-  &-lg {
-    border-radius: $border-radius-lg-sketchy;
+  .btn-lg,
+  .btn-group-lg > [class*="btn-"] {
+    --btn-border-radius: #{$border-radius-lg-sketchy};
   }
 
-  &-sm {
-    border-radius: $border-radius-sm-sketchy;
-  }
-}
-
-.btn-check {
-  display: inline-block;
-  opacity: 0;
-}
-
-[data-bs-theme="dark"] .btn-primary {
-  --bs-btn-bg: #{$gray-100};
-  --bs-btn-hover-bg: #{$gray-300};
-  --bs-btn-active-bg: #{$gray-400};
-  --bs-btn-disabled-bg: #{$gray-500};
-  --bs-btn-color: #{$black};
-  --bs-btn-hover-color: #{$black};
-  --bs-btn-active-color: #{$black};
-  --bs-btn-disabled-color: #{$black};
-}
-
-[data-bs-theme="dark"] .btn-outline-primary {
-  --bs-btn-hover-bg: #{$gray-300};
-  --bs-btn-active-bg: #{$gray-100};
-  --bs-btn-disabled-bg: #{$gray-500};
-  --bs-btn-border-color: #{$gray-100};
-  --bs-btn-hover-border-color: #{$gray-300};
-  --bs-btn-active-border-color: #{$gray-100};
-  --bs-btn-disabled-border-color: #{$gray-500};
-  --bs-btn-color: #{$gray-100};
-  --bs-btn-hover-color: #{$black};
-  --bs-btn-active-color: #{$black};
-  --bs-btn-disabled-color: #{$black};
-}
-
-[data-bs-theme="dark"] .btn-outline-secondary,
-[data-bs-theme="dark"] .btn-outline-dark {
-  --bs-btn-color: #{$white};
-}
-
-// Typography
-
-button,
-input,
-optgroup,
-select,
-textarea {
-  font-family: $font-family-sans-serif;
-}
-
-b,
-strong {
-  font-family: $headings-font-family;
-}
-
-blockquote {
-  border-radius: 15px 27px 25px 25px / 25px 25px 305px 635px;
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
+  .btn-sm,
+  .btn-group-sm > [class*="btn-"] {
+    --btn-border-radius: #{$border-radius-sm-sketchy};
   }
 
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
+  // Typography
 
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font-family: var(--body-font-family);
+  }
+
+  b,
+  strong {
+    font-family: var(--heading-font-family);
+  }
+
+  blockquote {
+    border-radius: 15px 27px 25px 25px / 25px 25px 305px 635px;
+  }
+
+  pre {
+    border: var(--border-width) solid $ink;
+    border-radius: 15px 5px 5px 25px / 5px 25px 25px 5px;
+  }
+
+  // Tables
+
+  // Bordered tables draw each cell as its own hand-drawn box over the ink.
+  .table-bordered {
+    overflow: hidden;
+    border-spacing: 0;
+    border-collapse: separate;
+    background-color: $ink;
+    border-radius: 5px 25px / 25px 5px;
+
+    th,
+    td {
+      border-radius: 5px 5px 25px 4px / 5px 4px 3px 5px;
     }
-  }
-}
 
-// Tables
-
-table {
-  th,
-  td {
-    background-color: $white;
-  }
-}
-
-.table-bordered {
-  overflow: hidden;
-  border-spacing: 0;
-  border-collapse: separate;
-  background-color: $gray-800;
-  border-radius: 5px 25px / 25px 5px;
-
-  th,
-  td {
-    border-radius: 5px 5px 25px 4px / 5px 4px 3px 5px;
-  }
-
-  .table-success,
-  .table-success:hover {
-    td,
-    th {
-      color: $white;
-      background-color: $success;
+    // Colored rows are solid, with white text.
+    [class*="theme-"] {
+      --theme-fg: var(--theme-contrast);
+      --theme-bg-subtle: var(--theme-bg);
     }
   }
 
-  .table-info,
-  .table-info:hover {
-    td,
-    th {
-      color: $white;
-      background-color: $info;
-    }
+  // Forms
+
+  textarea.form-control,
+  select.form-control {
+    --control-border-radius: #{$border-radius-lg-sketchy};
   }
 
-  .table-warning,
-  .table-warning:hover {
-    td,
-    th {
-      color: $white;
-      background-color: $warning;
-    }
+  .input-group-text {
+    border-color: $ink;
+    border-radius: $border-radius-sketchy;
   }
 
-  .table-danger,
-  .table-danger:hover {
-    td,
-    th {
-      color: $white;
-      background-color: $danger;
-    }
-  }
-}
-
-.table-dark {
-  th,
-  td,
-  &.table-hover .table-active:hover > th,
-  &.table-hover .table-active:hover > td {
-    background-color: $gray-800;
-  }
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-input,
-.form-control,
-.input-group-text {
-  border-radius: $border-radius-sketchy;
-}
-
-textarea,
-textarea.form-control,
-select,
-select.form-control {
-  border-radius: $border-radius-lg-sketchy !important;
-}
-
-[type="checkbox"] {
-  position: relative;
-  width: 0;
-  height: 0;
-  appearance: none;
-  cursor: pointer;
-  border: none;
-
-  &::before {
-    position: absolute;
-    top: -.1em;
-    left: 0;
-    display: inline-block;
-    width: 15px;
-    height: 16px;
-    content: "";
-    border: 2px solid $gray-800;
-    border-radius: 2px 8px 2px 4px / 5px 3px;
+  // Checkboxes, radios and switches are drawn with a thicker, wobbly outline.
+  .check,
+  .radio {
+    border-width: var(--border-width);
   }
 
-  &:focus::before {
-    box-shadow: 0 0 0 .25rem rgba(51, 51, 51, .25);
+  // Without a theme color the cross is drawn in ink.
+  .check:not([class*="theme-"])::before {
+    background-color: var(--check-checked-border-color);
   }
 
-  &:checked::after,
-  &:indeterminate::after {
-    position: absolute;
-    top: 0;
-    left: .1em;
-    font-size: 1.5rem;
-    line-height: .5;
-    color: $gray-800;
+  .check:disabled,
+  .radio:disabled {
+    border-color: var(--gray-500);
   }
 
-  &:checked::after {
-    content: "x";
-  }
-
-  &:indeterminate::after {
-    top: .1em;
-    content: "-";
-  }
-
-  &:disabled {
-    &::before {
-      border: 2px solid $gray-500;
-    }
-  }
-}
-
-[type="radio"] {
-  position: relative;
-  width: 0;
-  height: 0;
-  appearance: none;
-  cursor: pointer;
-  border: none;
-
-  &::before {
-    position: absolute;
-    top: -.1em;
-    left: 0;
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    content: "";
-    border: 2px solid $gray-800;
+  .radio {
     border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
-  }
 
-  &:focus::before {
-    box-shadow: 0 0 0 .25rem rgba(51, 51, 51, .25);
-  }
-
-  &:checked::before {
-    background-color: $gray-800;
-  }
-
-  &:disabled {
-    &::before {
-      border: 2px solid $gray-500;
+    // A checked radio is filled in with ink.
+    &:not([class*="theme-"])::before {
+      display: none;
     }
   }
-}
 
-[data-bs-theme="dark"] {
-  [type="radio"]::before {
-    border-color: $white;
-  }
-
-  [type="radio"]:checked::before {
-    background-color: $white;
-  }
-
-  [type="checkbox"]::before {
-    border-color: $white;
-  }
-
-  [type="checkbox"]:checked::before {
-    background-color: $white;
-  }
-
-  .form-range::-webkit-slider-thumb {
-    background-color: $white;
-  }
-
-  .form-range:disabled::-webkit-slider-thumb {
-    background-color: $secondary;
-  }
-}
-
-.form-check-input {
-  &:focus {
+  .switch {
+    border-radius: 30% 35% 30% 30% / 30% 50% 30% 45%;
     box-shadow: none;
-  }
-}
-
-.form-switch {
-  padding-left: 0;
-
-  .form-check-input {
-    position: relative;
-    margin-left: 0;
 
     &::before {
-      width: 32px;
-      border-radius: 30% 35% 30% 30% / 30% 50% 30% 45%;
-    }
-
-    &::after {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      content: "";
-      background-color: $white;
-      border: 2px solid #333;
+      border: var(--border-width) solid $ink;
       border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
-      transition: left .15s ease-in-out;
-    }
-
-    &:checked::after {
-      top: 0;
-      left: 18px;
-      background-color: $gray-800;
+      box-shadow: none;
     }
   }
 
-  .form-check-label {
-    margin-left: .5em;
+  // Navs
+
+  .menu {
+    overflow: hidden;
   }
-}
 
-// Navs
+  .menu-divider {
+    border-block-start-width: var(--border-width);
+  }
 
-.dropdown-menu {
-  overflow: hidden;
-  border-radius: 555px 25px 25px / 25px 25px 25px 555px;
-}
+  .nav-link,
+  .page-link,
+  .list-group-item,
+  .menu-item {
+    text-decoration: none;
+  }
 
-.dropdown-divider {
-  border-top-width: 2px;
-}
+  .nav-pills .nav-link {
+    border-radius: $border-radius-sketchy;
+  }
 
-.list-group {
-  overflow: hidden;
-  background-color: $gray-800;
-  border: 2px solid $gray-800;
-  border-radius: 45px 15px 35px 5px / 15px 5px 15px 65px;
+  .nav-tabs .nav-link {
+    border-radius: 45px 15px 225px 5px / 25px 225px 25px 255px;
+  }
 
-  &-item {
-    border-top: 2px solid $gray-800;
-    border-right: none;
-    border-left: none;
+  .breadcrumb {
+    border: var(--border-width) solid $ink;
+  }
+
+  .pagination .page-link {
+    border-radius: 425px 255px 25px 25px / 25px 25px 5px;
+  }
+
+  // The list group draws one outer border, and a ruled line between items.
+  .list-group {
+    overflow: hidden;
+    background-color: $ink;
+    border: var(--list-group-border-width) solid var(--list-group-border-color);
+  }
+
+  .list-group-item {
+    border-width: var(--list-group-border-width) 0 0;
     border-radius: 255px 5px 225px / 25px 225px 25px 255px;
 
     &:first-child {
-      border-top: none;
-    }
-
-    &:last-child {
-      border-bottom: none;
+      border-top-width: 0;
     }
   }
-}
 
-.nav-pills .nav-link {
-  border-radius: $border-radius-sketchy;
-}
+  // Indicators
 
-.nav-link,
-.page-link,
-.list-group-item,
-.dropdown-item {
-  text-decoration: none;
-}
-
-.nav-tabs {
-  .nav-link {
-    border-radius: 45px 15px 225px 5px / 25px 225px 25px 255px;
-  }
-}
-
-.breadcrumb {
-  border: 2px solid $gray-800;
-  border-radius: $border-radius-sketchy;
-}
-
-.pagination {
-  .page-link {
-    border-radius: 425px 255px 25px 25px / 25px 25px 5px;
-  }
-}
-
-// Indicators
-
-.badge {
-  border-radius: $border-radius-sm-sketchy;
-
-  &-pill {
-    border-radius: 7rem 8rem 8rem / 4rem 5rem 6rem 6rem;
+  .progress {
+    border: var(--border-width) solid $ink;
   }
 
-  &.bg-light {
-    color: $dark;
+  // Containers
+
+  .card-header:first-child {
+    border-radius: 3px 3px 0 0 / 23px 23px 0 0;
   }
-}
 
-.alert {
-  border-radius: $border-radius-sketchy;
+  .toast-header {
+    font-family: var(--heading-font-family);
+  }
 
+  // The close button is a hand-written X instead of an icon.
   .btn-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background-color: transparent;
+    mask-image: none;
+
     &::before {
-      color: inherit;
+      content: "X";
     }
-  }
-}
-
-// Progress bars
-
-.progress {
-  border: 2px solid $gray-800;
-  border-radius: $border-radius-sm-sketchy;
-}
-
-[data-bs-theme="dark"] .progress,
-[data-bs-theme="dark"] .progress-stacked {
-  background-color: $secondary;
-}
-
-// Containers
-
-.card {
-  border-radius: 5px / 25px 25px 25px 5px;
-
-  &-outline {
-    &-primary,
-    &-success,
-    &-info,
-    &-warning,
-    &-danger {
-      border-width: 2px;
-    }
-  }
-
-  &-header {
-    border-color: inherit;
-    border-bottom-width: 2px;
-
-    &:first-child {
-      border-radius: 3px 3px 0 0 / 23px 23px 0 0;
-    }
-  }
-
-  &-footer {
-    border-top-width: 2px;
-  }
-}
-
-.toast {
-  border-radius: 10px 10px 15px 5px / 5px 15px;
-
-  &-header {
-    font-family: $headings-font-family;
-  }
-}
-
-@include color-mode(dark) {
-  .toast {
-    --#{$prefix}toast-header-color: var(--#{$prefix}body-color);
-  }
-
-  .list-group {
-    --#{$prefix}list-group-action-color: var(--#{$prefix}body-color);
-    --#{$prefix}list-group-action-hover-color: var(--#{$prefix}body-color);
-    --#{$prefix}list-group-action-hover-bg: var(--#{$prefix}tertiary-bg);
-  }
-}
-
-.modal {
-  &-content {
-    border-radius: 15px 5px 5px 25px / 5px 25px 25px 5px;
-  }
-}
-
-.popover {
-  padding: 0;
-  border-radius: 45px 85px 15px 25px / 15px 10px 35px 555px;
-
-  &-title {
-    border-bottom: 2px solid $gray-800;
-  }
-
-  &.bs-popover-start::before,
-  &.bs-tether-element-attached-right::before {
-    right: -13px;
-  }
-
-  &.bs-popover-top::before,
-  &.bs-tether-element-attached-bottom::before {
-    bottom: -13px;
-  }
-
-  &.bs-popover-bottom::before,
-  &.bs-tether-element-attached-top::before {
-    top: -13px;
-  }
-
-  &.bs-popover-end::before,
-  &.bs-tether-element-attached-left::before {
-    left: -13px;
-  }
-}
-
-.tooltip {
-  &-inner {
-    border-radius: $border-radius-sm-sketchy;
-  }
-}
-
-pre {
-  border: 2px solid $gray-800;
-  border-radius: 15px 5px 5px 25px / 5px 25px 25px 5px;
-}
-
-.btn-close {
-  background-image: none;
-
-  &::before {
-    position: absolute;
-    top: .8rem;
-    right: 1rem;
-    content: "X";
-  }
-}
-
-.img {
-  &-thumbnail {
-    border-radius: $border-radius-sketchy;
   }
 }

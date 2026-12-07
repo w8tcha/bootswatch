@@ -1,0 +1,59 @@
+// Simplex 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  // A border a shade darker than the navbar's background (`.bg-*` sets --bg).
+  .navbar {
+    border: 1px solid color-mix(in oklch, var(--bg, var(--navbar-bg, var(--bg-body))), #000 13%);
+
+    &.fixed-top {
+      border-width: 0 0 1px;
+    }
+
+    &.fixed-bottom {
+      border-width: 1px 0 0;
+    }
+  }
+
+  // Buttons
+
+  // Solid buttons get a soft vertical gradient and a darker border.
+  .btn-solid[class*="theme-"] {
+    background-image: linear-gradient(color-mix(in oklch, var(--theme-bg), #fff 6%), var(--theme-bg) 6%, color-mix(in oklch, var(--theme-bg), #000 6%));
+    border-color: color-mix(in oklch, var(--theme-bg), #000 13%);
+  }
+
+  .btn-outline.theme-secondary {
+    --btn-color: light-dark(var(--gray-400), var(--gray-500));
+    --btn-border-color: light-dark(var(--gray-400), var(--gray-500));
+
+    &:hover {
+      --btn-hover-color: var(--white);
+      --btn-hover-bg: light-dark(var(--gray-400), var(--gray-600));
+      --btn-hover-border-color: light-dark(var(--gray-400), var(--gray-600));
+    }
+  }
+
+  // Navs
+
+  .breadcrumb {
+    border: 1px solid light-dark(#dedede, var(--border-color));
+  }
+
+  .pagination a:hover {
+    text-decoration: none;
+  }
+}

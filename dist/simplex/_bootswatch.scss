@@ -1,178 +1,59 @@
-// Simplex 5.3.9
+// Simplex 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Mixins
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-@mixin btn-shadow($color){
-  @include gradient-y-three-colors(tint-color($color, 6%), $color, 6%, shade-color($color, 6%));
-  filter: none;
-  border: 1px solid shade-color($color, 13%);
-}
+  // Navbar
 
-// Navbar
+  // A border a shade darker than the navbar's background (`.bg-*` sets --bg).
+  .navbar {
+    border: 1px solid color-mix(in oklch, var(--bg, var(--navbar-bg, var(--bg-body))), #000 13%);
 
-.navbar {
-  border-style: solid;
-  border-width: 1px;
+    &.fixed-top {
+      border-width: 0 0 1px;
+    }
 
-  &-fixed-top {
-    border-width: 0 0 1px;
-  }
-
-  &-fixed-bottom {
-    border-style: solid;
-    border-top-width: 1px 0 0 0;
-  }
-
-  &.bg-primary {
-    border-color: shade-color($primary, 13%) !important;
-  }
-
-  &.bg-dark {
-    border-color: shade-color($dark, 13%) !important;
-  }
-
-  &.bg-light {
-    border-color: shade-color($white, 13%);
-  }
-}
-
-// Buttons
-
-.btn-primary,
-.btn-primary:hover {
-  @include btn-shadow($primary);
-}
-
-.btn-secondary,
-.btn-secondary:hover {
-  @include btn-shadow($secondary);
-}
-
-.btn-secondary:focus,
-.btn-secondary:not([disabled]):not(.disabled):active,
-.btn-secondary:not([disabled]):not(.disabled).active {
-  box-shadow: 0 0 0 .2rem rgba($gray-200, .5);
-}
-
-.btn-success,
-.btn-success:hover {
-  @include btn-shadow($success);
-}
-
-.btn-info,
-.btn-info:hover {
-  @include btn-shadow($info);
-}
-
-.btn-warning,
-.btn-warning:hover {
-  @include btn-shadow($warning);
-}
-
-.btn-danger,
-.btn-danger:hover {
-  @include btn-shadow($danger);
-}
-
-.btn-dark,
-.btn-dark:hover {
-  @include btn-shadow($dark);
-}
-
-.btn-light,
-.btn-light:hover {
-  @include btn-shadow($light);
-}
-
-.btn-outline-secondary {
-  color: $gray-400;
-  border-color: $gray-400;
-
-  &:hover {
-    color: $white;
-    background-color: $gray-400;
-  }
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
+    &.fixed-bottom {
+      border-width: 1px 0 0;
     }
   }
-}
 
-// Tables
+  // Buttons
 
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-legend,
-label {
-  color: $headings-color;
-}
-
-// Navs
-
-.breadcrumb {
-  border: 1px solid shade-color($white, 13%);
-}
-
-.pagination {
-  .page-link:hover {
-    text-decoration: none;
+  // Solid buttons get a soft vertical gradient and a darker border.
+  .btn-solid[class*="theme-"] {
+    background-image: linear-gradient(color-mix(in oklch, var(--theme-bg), #fff 6%), var(--theme-bg) 6%, color-mix(in oklch, var(--theme-bg), #000 6%));
+    border-color: color-mix(in oklch, var(--theme-bg), #000 13%);
   }
-}
 
-// Indicators
+  .btn-outline.theme-secondary {
+    --btn-color: light-dark(var(--gray-400), var(--gray-500));
+    --btn-border-color: light-dark(var(--gray-400), var(--gray-500));
 
-.badge {
-  &.bg-secondary,
-  &.bg-light {
-    color: $dark;
+    &:hover {
+      --btn-hover-color: var(--white);
+      --btn-hover-bg: light-dark(var(--gray-400), var(--gray-600));
+      --btn-hover-border-color: light-dark(var(--gray-400), var(--gray-600));
+    }
+  }
+
+  // Navs
+
+  .breadcrumb {
+    border: 1px solid light-dark(#dedede, var(--border-color));
+  }
+
+  .pagination a:hover {
+    text-decoration: none;
   }
 }

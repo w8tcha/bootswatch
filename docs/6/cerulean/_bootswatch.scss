@@ -1,0 +1,74 @@
+// Cerulean 6.0.0-alpha.2
+// Bootswatch
+
+@use "sass:map";
+@use "variables" as *;
+
+$text-shadow: 0 1px 0 rgb(0 0 0 / 5%) !default;
+
+// Cerulean's glossy look: a three-stop vertical gradient.
+@function shade($color, $amount) {
+  @return color-mix(in oklch, $color, #000 $amount);
+}
+
+@function tint($color, $amount) {
+  @return color-mix(in oklch, $color, #fff $amount);
+}
+
+@function gradient-y-three-colors($start, $middle, $end) {
+  @return linear-gradient($start, $middle 60%, $end);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  @each $color in map.keys($theme-colors) {
+    .navbar.bg-#{$color} {
+      background-image: gradient-y-three-colors(tint(var(--#{$color}-bg), 16%), var(--#{$color}-bg), shade(var(--#{$color}-bg), 6%));
+    }
+  }
+
+  .navbar-brand,
+  .nav-link {
+    text-shadow: $text-shadow;
+  }
+
+  // Buttons
+
+  #{$btn-variant-selectors} {
+    text-shadow: $text-shadow;
+  }
+
+  // `--theme-bg` comes from the button's `.theme-*` class.
+  .btn-solid {
+    background-image: gradient-y-three-colors(tint(var(--theme-bg), 16%), var(--theme-bg), shade(var(--theme-bg), 6%));
+
+    &:hover {
+      background-image: gradient-y-three-colors(var(--theme-bg), shade(var(--theme-bg), 5%), shade(var(--theme-bg), 15%));
+    }
+
+    &:active,
+    &.active,
+    &.btn-check:has(input:checked) {
+      background-image: gradient-y-three-colors(shade(var(--theme-bg), 20%), shade(var(--theme-bg), 20%), shade(var(--theme-bg), 30%));
+    }
+
+    &:disabled,
+    &.disabled {
+      background-image: none;
+    }
+  }
+
+  // Typography
+
+  // Headings on dark theme backgrounds take the background's text color.
+  @each $color in (primary, success, info, warning, danger, inverse) {
+    .bg-#{$color} {
+      --heading-color: var(--#{$color}-contrast);
+    }
+  }
+}

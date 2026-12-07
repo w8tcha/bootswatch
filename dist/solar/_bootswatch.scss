@@ -1,101 +1,51 @@
-// Solar 5.3.9
+// Solar 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Buttons
-
-.btn {
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
-    }
-  }
+// Solar is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
 }
 
-// Indicators
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-.alert {
-  color: $white;
-  border: none;
+  // Forms
 
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
+  // Plaintext controls sit on the page, not in a light control.
+  .form-control-plaintext {
+    --control-fg: var(--fg-body);
   }
 
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+  .form-control::file-selector-button {
+    color: var(--gray-600);
+  }
+
+  // Indicators
+
+  // Solar's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border: 0;
+
+    @if $enable-gradients {
+      background-image: linear-gradient(180deg, color-mix(in oklch, var(--white) 15%, var(--theme-bg)), var(--theme-bg));
     }
-  }
 
-  &-light {
-    &,
-    a:not(.btn),
+    a,
     .alert-link {
-      color: $body-bg;
+      color: inherit;
+      text-decoration: underline;
     }
   }
 }
-
-.badge {
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-.tooltip {
-  --bs-tooltip-bg: var(--bs-tertiary-bg);
-  --bs-tooltip-color: var(--bs-emphasis-color);
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-500 !important;
-}
-
-.link-secondary {
-  color: $gray-500 !important;
-  text-decoration-color: $gray-500 !important;
-
-  &:hover,
-  &:focus {
-    color: $white !important;
-    text-decoration-color: $white !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
-  }
-}
-

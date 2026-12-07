@@ -1,64 +1,112 @@
-// Journal 5.3.9
+// Journal 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "journal" !default;
-
 //
-// Color system
-//
+// Loading this file loads Bootstrap configured with Journal's tokens:
+//   @use "bootswatch/dist/journal/variables";
+//   @use "bootswatch/dist/journal/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #eee !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #aaa !default;
-$gray-600: #777 !default;
-$gray-700: #495057 !default;
-$gray-800: #333 !default;
-$gray-900: #222 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
 
-$blue:    #eb6864 !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #e83e8c !default;
-$red:     #f57a00 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #f5e625 !default;
-$green:   #22b24c !default;
-$teal:    #20c997 !default;
-$cyan:    #369 !default;
+  //
+  // Color system
+  //
 
-$primary:       $blue !default;
-$secondary:     $gray-500 !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-900 !default;
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #eb6864,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #f57a00,
+    "orange": #fd7e14,
+    "yellow": #f5e625,
+    "green":  #22b24c,
+    "teal":   #20c997,
+    "cyan":   #369,
+    "gray":   #aaa
+  ) !default,
 
-$min-contrast-ratio:   1.28 !default;
+  // Keep Journal's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #eee,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #aaa,
+    --gray-600: #777,
+    --gray-700: #495057,
+    --gray-800: #333,
+    --gray-900: #222
+  ) !default,
 
-// Fonts
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Journal puts white text on its yellow and blue.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Journal's secondary is a solid light gray with white text.
+    "secondary": (
+      "base": var(--gray-500),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": var(--gray-500),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
 
-$headings-font-family:   "News Cycle", "Arial Narrow Bold", sans-serif !default;
-$headings-font-weight:    700 !default;
-$headings-line-height:    1.1 !default;
+  //
+  // Global tokens
+  //
 
-// Tables
+  $root-tokens: (
+    --btn-input-padding-x: 1rem
+  ) !default,
 
-$table-color:             initial !default;
+  $type-tokens: (
+    --heading-font-family: "'News Cycle', 'Arial Narrow Bold', sans-serif",
+    --heading-font-weight: 700,
+    --heading-line-height: 1.1
+  ) !default,
 
-// Buttons
+  //
+  // Components
+  //
 
-$input-btn-padding-x:         1rem !default;
+  $navbar-tokens: (
+    --navbar-brand-font-size: inherit,
+    --navbar-brand-font-weight: 700
+  ) !default,
 
-// Navbar
-
-// Pagination
-
-$pagination-hover-color:            $white !default;
-$pagination-hover-bg:               $primary !default;
-$pagination-hover-border-color:     $primary !default;
+  $pagination-tokens: (
+    --pagination-hover-color: var(--white),
+    --pagination-hover-bg: var(--primary-bg),
+    --pagination-hover-border-color: var(--primary-bg)
+  ) !default
+);

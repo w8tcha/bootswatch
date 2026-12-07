@@ -1,126 +1,238 @@
-// Materia 5.3.9
+// Materia 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "materia" !default;
-
 //
-// Color system
-//
+// Loading this file loads Bootstrap configured with Materia's tokens:
+//   @use "bootswatch/dist/materia/variables";
+//   @use "bootswatch/dist/materia/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #eee !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #bbb !default;
-$gray-600: #666 !default;
-$gray-700: #444 !default;
-$gray-800: #222 !default;
-$gray-900: #212121 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
 
-$blue:    #2196f3 !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #e83e8c !default;
-$red:     #e51c23 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #ff9800 !default;
-$green:   #4caf50 !default;
-$teal:    #20c997 !default;
-$cyan:    #9c27b0 !default;
+  //
+  // Color system
+  //
 
-$primary:       $blue !default;
-$secondary:     $white !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-800 !default;
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #2196f3,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #e51c23,
+    "orange": #fd7e14,
+    "yellow": #ff9800,
+    "green":  #4caf50,
+    "teal":   #20c997,
+    "cyan":   #9c27b0,
+    "gray":   #bbb
+  ) !default,
 
-$min-contrast-ratio:   2.15 !default;
+  // Keep Materia's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #eee,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #bbb,
+    --gray-600: #666,
+    --gray-700: #444,
+    --gray-800: #222,
+    --gray-900: #212121
+  ) !default,
 
-$enable-gradients: true !default;
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Materia's orange warning and purple info take white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Materia's secondary is white with body-colored text in both color
+    // modes; its text color is gray-600 so it stays readable.
+    "secondary": (
+      "base": var(--white),
+      "fg": light-dark(var(--gray-600), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": var(--white),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(#dfdfdf, var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--gray-700)
+    ),
+    // Materia's dark is gray-800.
+    "inverse": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-800), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-800), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-800) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
 
-// Body
+  // Materia's body text is a dark gray.
+  $theme-fgs: (
+    "body": light-dark(var(--gray-700), var(--gray-050))
+  ) !default,
 
-$body-color:    $gray-700 !default;
+  //
+  // Global tokens
+  //
 
-// Fonts
+  $root-tokens: (
+    --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
+    --btn-input-padding-y: .8rem,
+    --btn-input-padding-x: 1rem
+  ) !default,
 
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:    Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif !default;
-$font-size-base:            1rem !default;
-$font-weight-base:          400 !default;
+  $type-tokens: (
+    --paragraph-margin-bottom: 1em
+  ) !default,
 
-$line-height-base:            1.5 !default;
+  //
+  // Components
+  //
 
-// Tables
+  // Inputs are borderless and transparent, drawn as an underline (see
+  // _bootswatch.scss).
+  $form-control-tokens: (
+    --control-padding-y: 1rem,
+    --control-padding-x: 0,
+    --control-fg: light-dark(var(--gray-600), var(--fg-body)),
+    --control-bg: transparent,
+    --control-border-width: 0,
+    --control-border-color: transparent,
+    --control-border-radius: 0,
+    --control-box-shadow: inset 0 -1px 0 light-dark(#ddd, var(--gray-700)),
+    --control-placeholder-color: light-dark(rgb(0 0 0 / 40%), var(--fg-3)),
+    --control-disabled-bg: transparent,
+    --control-select-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4'%3e%3cpath fill='%23666' d='M8 0 4 4 0 0z'/%3e%3c/svg%3e"),
+    --control-select-bg-position: right center,
+    --control-select-bg-size: 8px 4px,
+    --control-select-bg-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4'%3e%3cpath fill='%23bbb' d='M8 0 4 4 0 0z'/%3e%3c/svg%3e")
+  ) !default,
 
-$table-color:                 initial !default;
+  $input-group-addon-tokens: (
+    --input-group-addon-padding-y: 1rem,
+    --input-group-addon-padding-x: 0,
+    --input-group-addon-bg: transparent,
+    --input-group-addon-border-color: transparent
+  ) !default,
 
-// Buttons
+  $form-floating-tokens: (
+    --form-floating-height: 3.5rem,
+    --form-floating-padding-x: 0
+  ) !default,
 
-$input-btn-padding-y:       .8rem !default;
-$input-btn-padding-x:       1rem !default;
+  $check-tokens: (
+    --check-border-color: var(--gray-400)
+  ) !default,
 
-// Forms
+  $radio-tokens: (
+    --radio-border-color: var(--gray-400)
+  ) !default,
 
-$input-padding-y:                1rem !default;
-$input-padding-x:                0 !default;
-$input-padding-y-sm:             0 !default;
-$input-padding-x-sm:             0 !default;
-$input-padding-y-lg:             ($font-size-base * 1.25) !default;
-$input-padding-x-lg:             0 !default;
-$input-bg:                       transparent !default;
-$input-disabled-bg:              transparent !default;
-$input-color:                    $gray-600 !default;
-$input-border-color:             transparent !default;
-$input-border-width:             0 !default;
-$input-border-radius:            0 !default;
-$input-border-radius-lg:         0 !default;
-$input-border-radius-sm:         0 !default;
-$input-placeholder-color:        rgba(0, 0, 0, .4) !default;
-$input-group-addon-bg:           transparent !default;
+  // Material switch: a thin track with a larger, shadowed knob.
+  $switch-tokens: (
+    --switch-height: .8rem,
+    --switch-width: calc(var(--switch-height) * 2.5),
+    --switch-padding: 0,
+    --switch-bg: var(--gray-400),
+    --switch-border-width: 0,
+    --switch-indicator-bg: var(--white),
+    --switch-indicator-width: calc(var(--switch-height) * 1.5),
+    --switch-indicator-height: calc(var(--switch-height) * 1.5),
+    --switch-checked-bg: color-mix(in oklch, var(--primary-base) 30%, transparent),
+    --switch-checked-border-color: transparent,
+    --switch-checked-indicator-bg: var(--primary-base)
+  ) !default,
 
-$input-height:                          calc($line-height-base * 1em + $input-padding-y * 2) !default;
-$input-height-sm:                       $line-height-base * 1em !default;
-$input-height-lg:                       calc($line-height-base * 1em + $input-padding-y-lg * 2) !default;
+  $nav-tokens: (
+    --nav-link-disabled-color: light-dark(var(--gray-500), var(--gray-600))
+  ) !default,
 
-$form-floating-height:                  3.5rem !default;
+  $nav-tabs-tokens: (
+    --nav-tabs-border-color: transparent
+  ) !default,
 
-// Navs
+  $navbar-tokens: (
+    --navbar-padding-y: 1rem,
+    --navbar-brand-font-size: 1.5rem
+  ) !default,
 
-$nav-link-disabled-color:       $gray-500 !default;
-$nav-tabs-border-color:         transparent !default;
+  $navbar-nav-tokens: (
+    --nav-link-padding-y: .9rem
+  ) !default,
 
-// Navbar
+  $navbar-dark-tokens: (
+    --navbar-color: color-mix(in oklch, var(--white) 75%, transparent),
+    --navbar-hover-color: var(--white)
+  ) !default,
 
-$navbar-padding-y:                  1rem !default;
-$navbar-dark-color:                 rgba($white, .75) !default;
-$navbar-dark-hover-color:           $white !default;
+  // `_menu.scss` reads --menu-border-width when set.
+  $menu-tokens: (
+    --menu-border-width: 0,
+    --menu-box-shadow: 0 1px 4px rgb(0 0 0 / 30%)
+  ) !default,
 
-// Cards
+  $pagination-tokens: (
+    --pagination-padding-x: .75rem,
+    --pagination-padding-y: .375rem
+  ) !default,
 
-$card-border-width:                 0 !default;
-$card-border-color:                 transparent !default;
+  $card-tokens: (
+    --card-border-width: 0,
+    --card-border-color: transparent,
+    --card-box-shadow: 0 1px 4px rgb(0 0 0 / 40%)
+  ) !default,
 
-// Tooltips
+  $tooltip-tokens: (
+    --tooltip-color: var(--white),
+    --tooltip-bg: var(--gray-700)
+  ) !default,
 
-$tooltip-bg:                        $gray-700 !default;
+  $popover-tokens: (
+    --popover-border-width: 0,
+    --popover-box-shadow: 0 1px 4px rgb(0 0 0 / 30%)
+  ) !default,
 
-// Modals
+  $dialog-tokens: (
+    --dialog-border-color: transparent,
+    --dialog-border-radius: .2rem,
+    --dialog-box-shadow: 0 6px 36px rgb(0 0 0 / 30%)
+  ) !default,
 
-$modal-content-border-color:        transparent !default;
+  $progress-tokens: (
+    --progress-height: .375rem,
+    --progress-border-radius: 0
+  ) !default,
 
-// Progress bars
-
-$progress-height:               .375rem !default;
-$progress-border-radius:        0 !default;
-
-// Close
-
-$btn-close-color:            $white !default;
-$btn-close-opacity:          .6 !default;
-$btn-close-hover-opacity:    1 !default;
+  $btn-close-tokens: (
+    --btn-close-opacity: .6,
+    --btn-close-hover-opacity: 1
+  ) !default
+);

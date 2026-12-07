@@ -1,0 +1,101 @@
+// Litera 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Litera's small text is 87.5% of its larger base size.
+$font-size-sm: calc(var(--body-font-size) * .875) !default;
+// stylelint-disable-next-line value-keyword-case
+$font-family-serif: Georgia, Cambria, "Times New Roman", Times, serif !default;
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    font-size: $font-size-sm;
+  }
+
+  // Buttons
+
+  .btn-sm,
+  .btn-group-sm > [class*="btn-"] {
+    --btn-font-size: .688rem;
+    --btn-border-radius: .844em;
+  }
+
+  .btn-lg,
+  .btn-group-lg > [class*="btn-"] {
+    --btn-border-radius: 2.688em;
+  }
+
+  // Typography
+
+  p {
+    font-family: $font-family-serif;
+  }
+
+  blockquote {
+    font-style: italic;
+  }
+
+  footer {
+    font-size: $font-size-sm;
+  }
+
+  // Tables
+
+  table,
+  .table {
+    font-size: $font-size-sm;
+  }
+
+  // Navs
+
+  .nav,
+  .breadcrumb,
+  .pagination {
+    font-size: $font-size-sm;
+  }
+
+  .menu {
+    --menu-font-size: #{$font-size-sm};
+  }
+
+  // Indicators
+
+  // Litera's alerts are solid, with white text, in the sans-serif font.
+  .alert {
+    font-size: $font-size-sm;
+
+    &,
+    p {
+      font-family: var(--body-font-family);
+    }
+  }
+
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+
+    @if $enable-gradients {
+      background-image: linear-gradient(var(--theme-bg), color-mix(in oklch, var(--bg-body) 15%, var(--theme-bg)));
+    }
+
+    a,
+    .alert-link {
+      font-weight: 400;
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  // Containers
+
+  .list-group {
+    font-size: $font-size-sm;
+  }
+}

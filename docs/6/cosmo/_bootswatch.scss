@@ -1,0 +1,27 @@
+// Cosmo 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Typography
+
+  body {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  // Progress bars
+
+  .progress-bar {
+    line-height: 8px;
+  }
+}

@@ -1,297 +1,229 @@
-// Quartz 5.3.9
+// Quartz 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
-// Variables
+// Quartz is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
+}
 
-$body-bg-image: linear-gradient(90deg, shade-color($cyan, 10%), shade-color($purple, 10%), shade-color($pink, 5%)) !default;
+$body-bg-image: linear-gradient(90deg, color-mix(in srgb, var(--cyan-500), #000 10%), color-mix(in srgb, var(--purple-500), #000 10%), color-mix(in srgb, var(--pink-500), #000 5%)) !default;
 $frosted-opacity: .3 !default;
 
-// Mixins
+// Frosted glass: a translucent white gradient over a blurred backdrop, with
+// a light top-left and a dark bottom-right edge.
+@mixin frost($opacity: $frosted-opacity, $bg: var(--white)) {
+  background-color: transparent;
+  background-image: linear-gradient(125deg, color-mix(in srgb, #{$bg} #{$opacity * 100%}, transparent), color-mix(in srgb, #{$bg} #{($opacity - .1) * 100%}, transparent) 70%);
+  backdrop-filter: blur(5px);
+}
 
-@mixin glass($opacity: $frosted-opacity, $bg: $white) {
+@mixin glass($opacity: $frosted-opacity, $bg: var(--white)) {
   border: none;
-  box-shadow: inset 1px 1px $border-color, inset -1px -1px rgba($white, .1), $box-shadow;
+  box-shadow: inset 1px 1px var(--border-color), inset -1px -1px rgb(255 255 255 / 10%), 1px 3px 24px -1px rgb(0 0 0 / 15%);
   @include frost($opacity, $bg);
 
   a {
-    color: $card-color;
-  }
-
-  .text-muted {
-    color: rgba($card-color, .7) !important;
+    color: var(--white);
   }
 }
 
-@mixin frost($opacity: $frosted-opacity, $bg: $white) {
-  background-color: transparent;
-  background-image: linear-gradient(125deg, rgba($bg, ($opacity)), rgba($bg, ($opacity - .1)) 70%);
-  backdrop-filter: blur(5px);
-}
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-// Body
+  // Body
 
-body {
-  background-image: $body-bg-image;
-}
-
-@include color-mode(dark) {
   body {
-    color: $white;
+    background-image: $body-bg-image;
   }
-}
 
-// Tables
+  // Buttons
 
-.table-secondary {
-  --bs-table-hover-color: #{$white};
-}
+  .btn-solid.theme-secondary {
+    --btn-border-color: transparent;
+    --btn-hover-border-color: transparent;
+    --btn-active-border-color: transparent;
+    --btn-disabled-border-color: transparent;
+  }
 
-// Buttons
+  // Translucent buttons would show doubled borders where they overlap.
+  .btn-group > [class*="btn-"]:not(:first-child),
+  .btn-group > .btn-group:not(:first-child) {
+    margin-inline-start: 0;
+  }
 
-.btn {
-  &-secondary {
-    color: $white;
+  .btn-group-vertical > [class*="btn-"]:not(:first-child),
+  .btn-group-vertical > .btn-group:not(:first-child) {
+    margin-top: 0;
+  }
+
+  // Forms
+
+  .input-group-text,
+  .form-control::file-selector-button {
     border: none;
+    @include frost(.3);
+  }
 
-    &:hover,
-    &:focus {
-      color: $white;
+  .form-control:hover:not(:disabled, [readonly])::file-selector-button {
+    background-color: rgb(255 255 255 / 10%);
+  }
+
+  .input-group-text {
+    box-shadow: inset 1px 1px var(--border-color), inset -1px -1px rgb(255 255 255 / 10%);
+  }
+
+  .input-group {
+    > :not(:first-child, .menu, .input-group-ignore, .valid-feedback, .invalid-feedback) {
+      margin-inline-start: 0;
+      border-inline-start: none;
     }
 
-    &.disabled {
-      color: $white;
+    > :not(:last-child, .menu, .input-group-ignore) {
+      border-inline-end: none;
     }
   }
-}
 
-.btn-group > .btn:not(:first-child),
-.btn-group > .btn-group:not(:first-child) {
-  margin-left: 0;
-}
-
-.btn-group-vertical > .btn:not(:first-child),
-.btn-group-vertical > .btn-group:not(:first-child) {
-  margin-top: 0;
-}
-
-.bg-light .btn {
-  background-color: rgba($black, .2);
-}
-
-// Forms
-
-.input-group-text,
-.form-control::file-selector-button {
-  background-color: transparent;
-  background-image: linear-gradient(125deg, rgba($white, .3), rgba($white, .2) 70%);
-  backdrop-filter: blur(5px);
-  border: none;
-}
-
-.form-control:hover:not(:disabled):not([readonly])::file-selector-button {
-  background-color: rgba($white, .1);
-}
-
-.input-group-text {
-  box-shadow: inset 1px 1px $border-color, inset -1px -1px rgba($white, .1);
-}
-
-.input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
-  margin-left: 0;
-  border-left: none;
-}
-
-.input-group:not(.has-validation) > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu),
-.input-group:not(.has-validation) > .dropdown-toggle:nth-last-child(n + 3) {
-  border-right: none;
-}
-
-.form-select:not([multiple]) {
-  transition: border-color .15s ease-in-out;
-
-  option {
-    color: $black;
+  select.form-control:not([multiple]) {
+    transition: border-color .15s ease-in-out;
   }
-}
 
-.bg-light .form-control {
-  color: $gray-800;
-  border-color: rgba($black, .2);
+  // Navs
 
-  &::placeholder {
-    color: rgba($black, .2);
+  .menu {
+    @include glass(.3);
   }
-}
 
-// Navs
+  .nav-tabs {
+    --nav-gap: 0;
 
-.dropdown-menu {
-  @include glass(.3);
-}
+    .nav-link {
+      background-color: rgb(0 0 0 / 20%);
+      transition: none;
 
-.nav-tabs {
-  .nav-link {
+      &:hover,
+      &:focus {
+        color: var(--white);
+        isolation: auto;
+      }
+    }
+
+    > .nav-link:first-child,
+    > :first-child > .nav-link {
+      border-radius: var(--radius-5) 0 0 var(--radius-5);
+    }
+
+    > .nav-link:last-child,
+    > :last-child > .nav-link {
+      border-radius: 0 var(--radius-5) var(--radius-5) 0;
+    }
+
+    .nav-link.active,
+    .nav-item.show .nav-link {
+      @include glass(1);
+      color: var(--nav-tabs-link-active-color);
+      border-radius: var(--radius-5);
+      transform: scale(1.1);
+
+      &:hover,
+      &:focus {
+        color: var(--gray-800);
+      }
+    }
+
+    .menu {
+      border-radius: var(--radius-5);
+    }
+  }
+
+  .nav-pills .nav-link {
     transition: none;
 
     &:hover,
     &:focus {
-      color: $white;
-      isolation: auto;
-    }
-
-    &,
-    &.disabled {
-      background-color: $progress-bg;
-    }
-  }
-
-  .nav-item:first-child > .nav-link {
-    border-radius: $border-radius 0 0 $border-radius;
-  }
-
-  .nav-item:last-child > .nav-link {
-    border-radius: 0 $border-radius $border-radius 0;
-  }
-
-  .nav-item .nav-link.active,
-  .nav-item.show .nav-link {
-    @include glass(1, $white);
-    border-radius: $border-radius;
-    transform: scale(1.1);
-
-    &:hover,
-    &:focus {
-      color: $gray-800;
-    }
-  }
-
-  .dropdown-menu {
-    border-radius: $border-radius;
-  }
-}
-
-.nav-pills {
-  .nav-link {
-    transition: none;
-
-    &:hover,
-    &:focus {
-      color: $white;
+      color: var(--white);
       isolation: auto;
     }
   }
-}
 
-// Indicators
+  // Indicators
 
-.alert {
-  @include glass();
-  position: relative;
-  overflow: hidden;
-  color: $white;
+  // Quartz's alerts are glass with a colored strip on the left.
+  .alert {
+    position: relative;
+    overflow: hidden;
+    @include glass();
+    color: var(--white);
 
-  @each $color, $value in $theme-colors {
-    $opacity: .7;
-    &-#{$color}::after {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: .5rem;
-      height: 100%;
-      content: "";
-      background-color: $value;
+    .alert-link {
+      color: var(--white);
     }
   }
 
-  .alert-link {
-    color: $card-color;
+  .alert[class*="theme-"]::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: .5rem;
+    height: 100%;
+    content: "";
+    background-color: var(--theme-bg);
   }
-}
 
-.badge {
-  &.bg-secondary {
-    --bs-bg-opacity: .4;
+  // Containers
+
+  .list-group {
+    @include glass();
   }
 
-  &.bg-light {
-    color: $gray-800;
+  .card {
+    @include glass();
+
+    &-header {
+      font-weight: 700;
+    }
   }
-}
-
-// Containers
-
-.list-group {
-  @include glass();
-}
-
-.card {
-  @include glass();
 
   @each $color, $value in $theme-colors {
-    @if ($color == secondary) {
-      --bs-secondary-rgb: transparent;
-    } @else {
-      &.bg-#{$color} {
+    @if $color != secondary {
+      .card.bg-#{$color} {
         background-image: none;
       }
     }
-  }
 
-  &.bg-light {
-    .card-header,
-    .card-body {
-      color: $gray-800;
+    .card.border-#{$color} .card-header {
+      background-color: var(--#{$color}-bg) !important;
+      border-bottom: none;
     }
   }
 
-  &.border {
-    @each $color, $value in $theme-colors {
-      &-#{$color} {
-        @include glass();
+  .accordion-item {
+    @include glass();
+    box-shadow: none;
+  }
 
-        .card-header {
-          background-color: $value !important;
-          border-bottom: none;
+  .toast {
+    @include glass();
+  }
 
-          @if ($color == light) {
-            color: $gray-800;
-          }
-        }
-      }
+  .popover {
+    @include glass();
+
+    &-header {
+      border-bottom-color: var(--border-color);
     }
   }
 
-  &-header {
-    font-weight: $headings-font-weight;
+  .tooltip {
+    backdrop-filter: blur(5px);
   }
-}
 
-.accordion-item {
-  @include glass();
-  box-shadow: none;
-}
-
-.toast {
-  @include glass();
-}
-
-.popover {
-  @include glass();
-
-  &-header {
-    border-bottom-color: $border-color;
+  .dialog,
+  .drawer {
+    @include glass();
   }
-}
-
-.tooltip {
-  backdrop-filter: blur(5px);
-}
-
-.modal-content {
-  @include glass();
-}
-
-.offcanvas {
-  @include glass();
 }

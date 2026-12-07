@@ -1,0 +1,154 @@
+// Zephyr 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+$zephyr-box-shadow: 0 1px 2px rgb(0 0 0 / 5%) !default;
+$zephyr-box-shadow-lg: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%) !default;
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+
+    .nav-item {
+      margin-inline: .5rem;
+    }
+
+    // Nav links sit on a faint highlight when hovered and active.
+    .navbar-nav {
+      --nav-link-hover-bg: rgb(0 0 0 / 3%);
+      --nav-link-active-bg: rgb(0 0 0 / 5%);
+    }
+
+    &[data-bs-theme="dark"] .navbar-nav {
+      --nav-link-hover-bg: rgb(255 255 255 / 10%);
+      --nav-link-active-bg: rgb(0 0 0 / 50%);
+    }
+  }
+
+  // Buttons
+
+  @if $enable-shadows {
+    .btn-solid,
+    .btn-outline {
+      box-shadow: $zephyr-box-shadow;
+    }
+  }
+
+  // Secondary buttons darken their white on hover.
+  .btn-solid.theme-secondary,
+  .btn-outline.theme-secondary {
+    &:hover,
+    &:active,
+    &.active {
+      --btn-hover-color: var(--gray-900);
+      --btn-hover-bg: light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600));
+      --btn-hover-border-color: light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600));
+      --btn-active-color: var(--gray-900);
+      --btn-active-bg: light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600));
+      --btn-active-border-color: light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600));
+    }
+  }
+
+  // Tables
+
+  .table {
+    font-size: var(--font-size-sm);
+    box-shadow: $zephyr-box-shadow-lg;
+  }
+
+  thead th {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+  }
+
+  th {
+    font-weight: 500;
+  }
+
+  // Forms
+
+  .input-group-text {
+    box-shadow: $zephyr-box-shadow;
+  }
+
+  // Navs
+
+  .nav-tabs {
+    font-weight: 500;
+
+    .nav-link {
+      padding-block: 1rem;
+      border-width: 0 0 1px;
+    }
+
+    .nav-link.active,
+    .nav-item.show .nav-link {
+      box-shadow: inset 0 -2px 0 var(--primary-base);
+    }
+  }
+
+  .nav-pills {
+    font-weight: 500;
+  }
+
+  .pagination {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+
+    .page-link {
+      box-shadow: $zephyr-box-shadow;
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-link-padding-y: 1rem;
+    --breadcrumb-divider-margin-x: .5rem;
+    padding-inline: .5rem;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    border: 1px solid var(--bg-2);
+    border-radius: var(--radius-4);
+    box-shadow: $zephyr-box-shadow;
+  }
+
+  // Containers
+
+  .list-group-item,
+  .card {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+      color: inherit;
+    }
+  }
+
+  .list-group {
+    box-shadow: $zephyr-box-shadow-lg;
+  }
+
+  .dialog-footer {
+    background-color: var(--bg-1);
+  }
+}

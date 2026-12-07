@@ -1,0 +1,295 @@
+// Morph 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// stylelint-disable scss/dollar-variable-default
+// Raised surfaces share the page background and lift off it with a shadow.
+$surface-color: light-dark(var(--gray-700), rgb(255 255 255 / 75%));
+$btn-box-shadow-inset: inset 2px 3px 6px rgb(0 0 0 / 20%), inset -3px -2px 6px rgb(255 255 255 / 20%);
+$btn-box-shadow-disabled: 2px 2px 5px rgb(0 0 0 / 10%), -2px -2px 5px light-dark(rgb(255 255 255 / 50%), rgb(255 255 255 / 5%));
+$alert-highlight: color-mix(in oklch, color-mix(in oklch, var(--theme-bg), #fff 80%) 40%, transparent);
+$alert-shade: color-mix(in oklch, color-mix(in oklch, var(--theme-bg), #000 80%) 5%, transparent);
+$surface-transition: background-color .15s ease-in-out, border .15s ease-in-out, box-shadow .15s ease-in-out, color .15s ease-in-out;
+// stylelint-enable scss/dollar-variable-default
+
+@mixin surface() {
+  background-color: var(--bg-body);
+  border: 0;
+  box-shadow: var(--box-shadow);
+  transition: $surface-transition;
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Buttons
+
+  // Solid buttons are raised from the page and only take their theme color
+  // when pressed.
+  .btn,
+  .btn-solid {
+    --btn-color: #{$surface-color};
+    --btn-bg: var(--bg-body);
+    --btn-border-color: transparent;
+    --btn-hover-color: #{$surface-color};
+    --btn-hover-bg: var(--bg-body);
+    --btn-hover-border-color: transparent;
+    --btn-active-color: var(--theme-contrast, #{$surface-color});
+    --btn-active-bg: var(--theme-bg, var(--bg-body));
+    --btn-active-border-color: transparent;
+    --btn-disabled-color: #{$surface-color};
+    --btn-disabled-bg: var(--bg-body);
+    --btn-disabled-border-color: transparent;
+    box-shadow: var(--box-shadow);
+    transition: $surface-transition;
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      color: var(--btn-active-color);
+      background-color: var(--btn-active-bg);
+      box-shadow: $btn-box-shadow-inset;
+    }
+
+    &:disabled,
+    &.disabled {
+      box-shadow: $btn-box-shadow-disabled;
+    }
+  }
+
+  // Outline buttons are solid theme colors.
+  .btn-outline {
+    --btn-color: var(--theme-contrast, #{$surface-color});
+    --btn-bg: var(--theme-bg, var(--bg-body));
+    --btn-border-color: transparent;
+    --btn-hover-color: var(--theme-contrast, #{$surface-color});
+    --btn-hover-bg: var(--theme-bg, var(--bg-body));
+    --btn-hover-border-color: transparent;
+    --btn-active-color: var(--theme-contrast, #{$surface-color});
+    --btn-active-bg: var(--theme-bg, var(--bg-body));
+    --btn-active-border-color: transparent;
+    --btn-disabled-color: var(--theme-contrast, #{$surface-color});
+    --btn-disabled-bg: var(--theme-bg, var(--bg-body));
+    --btn-disabled-border-color: transparent;
+    box-shadow: 5px 5px 10px rgb(0 0 0 / 20%), -5px -5px 10px rgb(255 255 255 / 10%);
+
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      color: var(--btn-active-color);
+      background-color: var(--btn-active-bg);
+      box-shadow: inset 2px 3px 6px rgb(0 0 0 / 10%), inset -3px -2px 6px rgb(255 255 255 / 10%);
+    }
+  }
+
+  .btn-xs,
+  .btn-sm,
+  .btn-lg,
+  .btn-group-sm > [class*="btn-"],
+  .btn-group-lg > [class*="btn-"] {
+    --btn-border-radius: var(--radius-pill);
+  }
+
+  .btn-lg,
+  .btn-group-lg > [class*="btn-"] {
+    --btn-padding-y: 1.5rem;
+    --btn-padding-x: 2.25rem;
+  }
+
+  // A button group is one raised surface, with thin lines between buttons.
+  .btn-group,
+  .btn-group-vertical {
+    @include surface();
+    border-radius: var(--radius-pill);
+
+    > [class*="btn-"],
+    > .btn-group {
+      margin: 0;
+      box-shadow: none;
+    }
+
+    > [class*="btn-"]:active,
+    > [class*="btn-"].active,
+    > .btn-check:has(input:checked) {
+      box-shadow: $btn-box-shadow-inset;
+    }
+  }
+
+  .btn-group > [class*="btn-"] + [class*="btn-"],
+  .btn-group > .btn-group + .btn-group > [class*="btn-"] {
+    border-inline-start: 1px solid var(--border-color);
+  }
+
+  .btn-group-vertical {
+    border-radius: 1rem;
+
+    > [class*="btn-"] {
+      --btn-border-radius: 1rem;
+    }
+
+    > [class*="btn-"] + [class*="btn-"] {
+      border-top: 1px solid rgb(0 0 0 / 5%);
+    }
+  }
+
+  // Navs
+
+  .menu {
+    backdrop-filter: blur(3px);
+  }
+
+  .nav-tabs {
+    @include surface();
+    border-radius: var(--radius-5);
+
+    .nav-item,
+    > .nav-link {
+      box-shadow: 1px 0 var(--border-color);
+    }
+
+    .nav-item:first-child .nav-link,
+    > .nav-link:first-child {
+      border-start-start-radius: var(--radius-5);
+      border-end-start-radius: var(--radius-5);
+    }
+
+    .nav-item:last-child .nav-link,
+    > .nav-link:last-child {
+      border-start-end-radius: var(--radius-5);
+      border-end-end-radius: var(--radius-5);
+    }
+
+    .nav-link.active {
+      box-shadow: inset 0 3px 6px rgb(0 0 0 / 20%);
+    }
+  }
+
+  .nav-pills {
+    box-shadow: var(--box-shadow);
+
+    .nav-link.active {
+      box-shadow: inset 0 3px 6px rgb(0 0 0 / 20%);
+    }
+  }
+
+  .breadcrumb {
+    @include surface();
+    border-radius: var(--radius-5);
+  }
+
+  .pagination {
+    @include surface();
+    justify-content: center;
+    border-radius: var(--radius-5);
+  }
+
+  .pagination-sm {
+    --pagination-padding-y: .5rem;
+  }
+
+  .pagination-lg {
+    --pagination-padding-y: 1.5rem;
+  }
+
+  // Forms
+
+  .input-group > [class*="btn-"] {
+    --btn-border-radius: var(--btn-input-border-radius);
+  }
+
+  .check,
+  .radio {
+    border: 0;
+    box-shadow: inset 1px 1px 7px rgb(0 0 0 / 20%);
+
+    &:focus-visible {
+      box-shadow: none;
+    }
+  }
+
+  .switch {
+    border: 0;
+    box-shadow: inset 1px 1px 7px rgb(0 0 0 / 20%);
+  }
+
+  .form-control::file-selector-button {
+    box-shadow: 2px 2px 5px rgb(0 0 0 / 20%), inset 3px 3px 10px rgb(120 123 125 / 10%);
+  }
+
+  // Selects are raised like buttons instead of pressed in.
+  select.form-control:not([multiple]) {
+    --control-box-shadow: var(--box-shadow);
+  }
+
+  // Indicators
+
+  // Alerts are frosted glass, tinted with their theme color.
+  .alert {
+    backdrop-filter: blur(3px);
+    box-shadow: #{$morph-glass-shadow};
+  }
+
+  .alert[class*="theme-"] {
+    color: var(--theme-fg-emphasis);
+    background-color: color-mix(in oklch, var(--theme-bg) 75%, transparent);
+    box-shadow: var(--box-shadow-lg), inset 1px 1px 3px $alert-highlight, inset -5px -5px 20px $alert-shade;
+  }
+
+  .tooltip-inner,
+  .popover,
+  .toast,
+  .dialog {
+    backdrop-filter: blur(3px);
+  }
+
+  .tooltip-inner {
+    box-shadow: #{$morph-glass-shadow};
+  }
+
+  .progress-bar {
+    box-shadow: 2px 2px 5px rgb(0 0 0 / 20%);
+
+    &:first-child {
+      border-start-start-radius: var(--radius-pill);
+      border-end-start-radius: var(--radius-pill);
+    }
+
+    &:last-child {
+      border-start-end-radius: var(--radius-pill);
+      border-end-end-radius: var(--radius-pill);
+    }
+  }
+
+  // Containers
+
+  .card-header {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .card {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
+    }
+  }
+
+  // List groups are pressed into the page, like cards.
+  .list-group {
+    background-color: var(--bg-body);
+    box-shadow: #{$morph-inset-shadow};
+  }
+}

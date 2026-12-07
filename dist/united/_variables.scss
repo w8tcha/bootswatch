@@ -1,56 +1,119 @@
-// United 5.3.9
+// United 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "united" !default;
-
 //
-// Color system
-//
+// Loading this file loads Bootstrap configured with United's tokens:
+//   @use "bootswatch/dist/united/variables";
+//   @use "bootswatch/dist/united/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #e9ecef !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #aea79f !default;
-$gray-600: #868e96 !default;
-$gray-700: #495057 !default;
-$gray-800: #333 !default;
-$gray-900: #212529 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
 
-$blue:    #007bff !default;
-$indigo:  #6610f2 !default;
-$purple:  #772953 !default;
-$pink:    #e83e8c !default;
-$red:     #df382c !default;
-$orange:  #e95420 !default;
-$yellow:  #efb73e !default;
-$green:   #38b44a !default;
-$teal:    #20c997 !default;
-$cyan:    #17a2b8 !default;
+  //
+  // Color system
+  //
 
-$primary:       $orange !default;
-$secondary:     $gray-500 !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-200 !default;
-$dark:          $purple !default;
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (success is green, danger
+  // is red, and so on).
+  $colors: (
+    "blue":   #007bff,
+    "indigo": #6610f2,
+    "purple": #772953,
+    "pink":   #e83e8c,
+    "red":    #df382c,
+    "orange": #e95420,
+    "yellow": #efb73e,
+    "green":  #38b44a,
+    "teal":   #20c997,
+    "cyan":   #17a2b8,
+    "gray":   #aea79f
+  ) !default,
 
-$min-contrast-ratio:   1.8 !default;
+  // Keep United's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #e9ecef,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #aea79f,
+    --gray-600: #868e96,
+    --gray-700: #495057,
+    --gray-800: #333,
+    --gray-900: #212529
+  ) !default,
 
-// Body
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // United's primary is Ubuntu orange.
+    "primary": (
+      "base": var(--orange-500),
+      "fg": light-dark(var(--orange-600), var(--orange-400)),
+      "fg-emphasis": light-dark(var(--orange-800), var(--orange-200)),
+      "bg": var(--orange-500),
+      "bg-subtle": light-dark(var(--orange-100), var(--orange-900)),
+      "bg-muted": light-dark(var(--orange-200), var(--orange-800)),
+      "border": light-dark(var(--orange-300), var(--orange-600)),
+      "focus-ring": color-mix(in oklch, var(--orange-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // United's yellow and cyan take white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // United's secondary is a solid warm gray with white text.
+    "secondary": (
+      "base": var(--gray-500),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": var(--gray-500),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // United's dark is aubergine.
+    "inverse": (
+      "base": var(--purple-500),
+      "fg": light-dark(var(--purple-500), var(--purple-200)),
+      "fg-emphasis": light-dark(var(--purple-800), var(--purple-100)),
+      "bg": light-dark(var(--purple-500), var(--purple-200)),
+      "bg-subtle": light-dark(var(--purple-100), var(--purple-900)),
+      "bg-muted": light-dark(var(--purple-200), var(--purple-800)),
+      "border": light-dark(var(--purple-300), var(--purple-400)),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
 
-$body-color:                $gray-800 !default;
+  $theme-fgs: (
+    "body": light-dark(var(--gray-800), var(--gray-050))
+  ) !default,
 
-// Fonts
+  //
+  // Global tokens
+  //
 
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:      Ubuntu, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
-
-// Tables
-
-$table-color:                 initial !default;
-$table-dark-border-color:     darken($dark, 5%) !default;
+  $root-tokens: (
+    --body-font-family: "Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'"
+  ) !default
+);

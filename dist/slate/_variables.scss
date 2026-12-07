@@ -1,187 +1,278 @@
-// Slate 5.3.9
+// Slate 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "slate" !default;
-
 //
-// Color system
+// Loading this file loads Bootstrap configured with Slate's tokens:
+//   @use "bootswatch/dist/slate/variables";
+//   @use "bootswatch/dist/slate/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
 //
+// Slate is dark only, so its own tokens use plain values instead of
+// light-dark(), and _bootswatch.scss sets `color-scheme: dark`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #e9ecef !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #999 !default;
-$gray-600: #7a8288 !default;
-$gray-700: #52575c !default;
-$gray-800: #3a3f44 !default;
-$gray-900: #272b30 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
 
-$blue:    #007bff !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #e83e8c !default;
-$red:     #ee5f5b !default;
-$orange:  #fd7e14 !default;
-$yellow:  #f89406 !default;
-$green:   #62c462 !default;
-$teal:    #20c997 !default;
-$cyan:    #5bc0de !default;
+  //
+  // Color system
+  //
 
-$primary:       $gray-800 !default;
-$secondary:     $gray-600 !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-200 !default;
-$dark:          $gray-900 !default;
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (success is green, danger
+  // is red, and so on).
+  $colors: (
+    "blue":   #007bff,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #ee5f5b,
+    "orange": #fd7e14,
+    "yellow": #f89406,
+    "green":  #62c462,
+    "teal":   #20c997,
+    "cyan":   #5bc0de,
+    "gray":   #999
+  ) !default,
 
-$primary-bg-subtle:       lighten($gray-800, 10%) !default;
+  // Keep Slate's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #e9ecef,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #999,
+    --gray-600: #7a8288,
+    --gray-700: #52575c,
+    --gray-800: #3a3f44,
+    --gray-900: #272b30
+  ) !default,
 
-$min-contrast-ratio:   1.95 !default;
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Slate's primary is a dark slate gray, not blue.
+    "primary": (
+      "base": var(--gray-800),
+      "fg": var(--gray-400),
+      "fg-emphasis": var(--gray-300),
+      "bg": var(--gray-800),
+      "bg-subtle": color-mix(in oklch, var(--gray-800), #fff 15%),
+      "bg-muted": var(--gray-700),
+      "border": var(--gray-700),
+      "focus-ring": color-mix(in oklch, var(--gray-600) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Slate's orange and cyan are dark enough for white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": var(--yellow-400),
+      "fg-emphasis": var(--yellow-300),
+      "bg": var(--yellow-500),
+      "bg-subtle": var(--yellow-900),
+      "bg-muted": var(--yellow-800),
+      "border": var(--yellow-600),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": var(--cyan-400),
+      "fg-emphasis": var(--cyan-300),
+      "bg": var(--cyan-500),
+      "bg-subtle": var(--cyan-900),
+      "bg-muted": var(--cyan-800),
+      "border": var(--cyan-600),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Slate's secondary is a solid mid gray with white text.
+    "secondary": (
+      "base": var(--gray-600),
+      "fg": var(--gray-400),
+      "fg-emphasis": var(--gray-300),
+      "bg": var(--gray-600),
+      "bg-subtle": var(--gray-800),
+      "bg-muted": var(--gray-700),
+      "border": var(--gray-600),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Slate's dark is the body color.
+    "inverse": (
+      "base": var(--gray-900),
+      "fg": var(--gray-300),
+      "fg-emphasis": var(--white),
+      "bg": var(--gray-900),
+      "bg-subtle": color-mix(in oklch, var(--gray-900), #000 10%),
+      "bg-muted": var(--gray-900),
+      "border": var(--gray-700),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
 
-// Body
+  // Surfaces, text and borders, from the body outward.
+  $theme-bgs: (
+    "body": var(--gray-900),
+    "1": #32383e,
+    "2": #3e444c,
+    "3": var(--gray-700),
+    "4": var(--gray-600)
+  ) !default,
 
-$body-bg:                   $gray-900 !default;
-$body-color:                #aaa !default;
+  $theme-fgs: (
+    "body": #aaa,
+    "1": var(--gray-300),
+    "2": #aaa,
+    "3": var(--gray-600),
+    "4": var(--gray-700)
+  ) !default,
 
-// Links
+  // Slate outlines everything with translucent black.
+  $theme-borders: (
+    "body": color-mix(in oklch, var(--black) 60%, transparent),
+    "muted": color-mix(in oklch, var(--black) 40%, transparent),
+    "subtle": color-mix(in oklch, var(--black) 20%, transparent),
+    "emphasized": var(--black)
+  ) !default,
 
-$link-color:                $white !default;
+  //
+  // Global tokens
+  //
 
-// Fonts
+  $root-tokens: (
+    --link-color: var(--white),
+    --link-hover-color: color-mix(in oklch, var(--link-color) 80%, #000),
+    --border-color: color-mix(in oklch, var(--black) 60%, transparent),
+    --btn-input-padding-y: .75rem,
+    --btn-input-padding-x: 1rem,
+    // Slate's form controls are white with dark text.
+    --btn-input-fg: var(--gray-900),
+    --btn-input-bg: var(--white)
+  ) !default,
 
-// Tables
+  //
+  // Content
+  //
 
-$table-color:                 initial !default;
-$table-accent-bg:             rgba($white, .05) !default;
-$table-hover-bg:              rgba($white, .075) !default;
-$table-border-color:          rgba($black, .6) !default;
-$table-dark-border-color:     $table-border-color !default;
-$table-dark-color:            $white !default;
+  $table-tokens: (
+    --table-border-color: var(--border-color)
+  ) !default,
 
-$table-bg-scale:              0% !default;
+  //
+  // Forms
+  //
 
-// Buttons
+  $form-control-tokens: (
+    --control-disabled-color: var(--gray-600),
+    --control-disabled-bg: #ccc,
+    --control-action-bg: var(--gray-700),
+    --control-action-hover-bg: color-mix(in oklch, var(--gray-700), #000 10%)
+  ) !default,
 
-$input-btn-padding-y:         .75rem !default;
-$input-btn-padding-x:         1rem !default;
+  $input-group-addon-tokens: (
+    --input-group-addon-color: var(--gray-500),
+    --input-group-addon-bg: var(--gray-700)
+  ) !default,
 
-// Forms
+  $check-tokens: (
+    --check-bg: var(--white)
+  ) !default,
 
-$input-bg:                          $white !default;
-$input-color:                       $gray-900 !default;
-$input-border-color:                rgba($black, .6) !default;
-$input-group-addon-color:           $gray-500 !default;
-$input-group-addon-bg:              $gray-700 !default;
-$input-disabled-color:              $gray-600 !default;
-$input-disabled-bg:                 #ccc !default;
+  $radio-tokens: (
+    --radio-bg: var(--white)
+  ) !default,
 
-$form-check-input-bg:                     $white !default;
+  //
+  // Components
+  //
 
-$form-select-disabled-bg:           $input-disabled-bg !default;
-$form-select-disabled-color:        $input-disabled-color !default;
+  $menu-tokens: (
+    --menu-bg: var(--gray-800),
+    --menu-divider-bg: color-mix(in oklch, var(--black) 15%, transparent),
+    --menu-item-hover-color: var(--white),
+    --menu-item-hover-bg: var(--gray-900),
+    --menu-item-active-color: var(--white),
+    --menu-item-active-bg: var(--gray-900)
+  ) !default,
 
-$form-file-button-color:          $input-group-addon-color !default;
-$form-file-button-bg:             $input-group-addon-bg !default;
-$form-file-button-hover-bg:       darken($form-file-button-bg, 5%) !default;
+  $nav-tabs-tokens: (
+    --nav-tabs-link-hover-border-color: var(--border-color),
+    --nav-tabs-link-active-color: var(--white),
+    --nav-tabs-link-active-border-color: var(--border-color)
+  ) !default,
 
-// Dropdowns
+  $nav-underline-tokens: (
+    --nav-underline-link-active-color: var(--white)
+  ) !default,
 
-$dropdown-bg:                       $gray-800 !default;
-$dropdown-border-color:             rgba($black, .6) !default;
-$dropdown-divider-bg:               rgba($black, .15) !default;
-$dropdown-link-color:               $body-color !default;
-$dropdown-link-hover-color:         $white !default;
-$dropdown-link-hover-bg:            $body-bg !default;
-$dropdown-link-active-color:        $dropdown-link-hover-color !default;
-$dropdown-link-active-bg:           $dropdown-link-hover-bg !default;
+  $navbar-tokens: (
+    --navbar-padding-y: 0
+  ) !default,
 
-// Navs
+  $pagination-tokens: (
+    --pagination-color: var(--white),
+    --pagination-bg: transparent,
+    --pagination-hover-color: var(--white),
+    --pagination-hover-bg: transparent,
+    --pagination-active-color: var(--white),
+    --pagination-active-bg: transparent,
+    --pagination-active-border-color: var(--border-color),
+    --pagination-disabled-bg: transparent
+  ) !default,
 
-$nav-tabs-border-color:             rgba($black, .6) !default;
-$nav-tabs-link-hover-border-color:  $nav-tabs-border-color !default;
-$nav-tabs-link-active-color:        $white !default;
-$nav-tabs-link-active-border-color: $nav-tabs-border-color !default;
+  $breadcrumb-tokens: (
+    --breadcrumb-border-radius: var(--radius-3),
+    --breadcrumb-link-color: var(--white),
+    --breadcrumb-link-hover-color: var(--white),
+    --breadcrumb-link-active-color: var(--gray-500)
+  ) !default,
 
-$nav-underline-link-active-color:   $white !default;
+  $card-tokens: (
+    --card-cap-bg: #515960,
+    --card-bg: var(--bg-1)
+  ) !default,
 
-// Navbar
+  $accordion-tokens: (
+    --accordion-bg: var(--bg-1),
+    --accordion-btn-bg: var(--bg-1),
+    --accordion-active-color: var(--white),
+    --accordion-active-bg: var(--primary-bg-subtle)
+  ) !default,
 
-$navbar-padding-y:                  0 !default;
+  $popover-tokens: (
+    --popover-bg: var(--bg-1)
+  ) !default,
 
-// Pagination
-$pagination-padding-y:              $input-btn-padding-y !default;
-$pagination-padding-x:              $input-btn-padding-x !default;
+  $toast-tokens: (
+    --toast-bg: var(--bg-1),
+    --toast-border-color: color-mix(in oklch, var(--black) 20%, transparent),
+    --toast-header-color: var(--fg-body),
+    --toast-header-bg: var(--bg-1),
+    --toast-header-border-color: color-mix(in oklch, var(--black) 20%, transparent)
+  ) !default,
 
-$pagination-color:                  $white !default;
-$pagination-bg:                     transparent !default;
-$pagination-border-color:           rgba($black, .6) !default;
-$pagination-hover-color:            $white !default;
-$pagination-hover-bg:               transparent !default;
-$pagination-hover-border-color:     rgba($black, .6) !default;
-$pagination-active-bg:              transparent !default;
-$pagination-active-border-color:    rgba($black, .6) !default;
-$pagination-disabled-bg:            transparent !default;
-$pagination-disabled-border-color:  rgba($black, .6) !default;
+  $tooltip-tokens: (
+    --tooltip-color: var(--black),
+    --tooltip-bg: var(--gray-100)
+  ) !default,
 
-// Cards
+  $dialog-tokens: (
+    --dialog-bg: var(--bg-1),
+    --dialog-header-border-color: color-mix(in oklch, var(--black) 20%, transparent),
+    --dialog-footer-border-color: color-mix(in oklch, var(--black) 20%, transparent)
+  ) !default,
 
-$card-border-color:                 rgba($black, .6) !default;
-$card-cap-bg:                       lighten($gray-800, 10%) !default;
-$card-bg:                           lighten($body-bg, 5%) !default;
+  $progress-tokens: (
+    --progress-bg: color-mix(in oklch, var(--gray-900), #000 10%),
+    --progress-bar-color: var(--gray-600)
+  ) !default,
 
-// Accordions
-
-$accordion-bg:                      lighten($body-bg, 5%) !default;
-$accordion-border-color:            $table-border-color !default;
-$accordion-button-active-color:     $white !default;
-
-// Popovers
-
-$popover-bg:                        lighten($body-bg, 5%) !default;
-
-// Toasts
-
-$toast-background-color:            lighten($body-bg, 5%) !default;
-$toast-border-color:                rgba(0, 0, 0, .2) !default;
-$toast-header-color:                $body-color !default;
-$toast-header-background-color:     $toast-background-color !default;
-$toast-header-border-color:         $toast-border-color !default;
-
-// Modals
-
-$modal-content-bg:                  lighten($body-bg, 5%) !default;
-$modal-header-border-color:         rgba(0, 0, 0, .2) !default;
-
-// Progress bars
-
-$progress-bg:                       darken($gray-900, 5%) !default;
-$progress-bar-color:                $gray-600 !default;
-
-// List group
-
-$list-group-color:                  $white !default;
-$list-group-bg:                     lighten($body-bg, 5%) !default;
-$list-group-border-color:           rgba($black, .6) !default;
-$list-group-item-bg-scale:          0% !default;
-$list-group-hover-bg:               lighten($body-bg, 10%) !default;
-$list-group-active-color:           $white !default;
-$list-group-active-bg:              $list-group-hover-bg !default;
-$list-group-active-border-color:    $list-group-border-color !default;
-$list-group-disabled-color:         $gray-700 !default;
-$list-group-action-color:           $white !default;
-
-// Breadcrumbs
-
-$breadcrumb-padding-y:              .375rem !default;
-$breadcrumb-padding-x:              .75rem !default;
-$breadcrumb-active-color:           $gray-500 !default;
-$breadcrumb-border-radius:          .25rem !default;
-
-// Code
-
-$pre-color:                         inherit !default;
+  $list-group-tokens: (
+    --list-group-color: var(--white),
+    --list-group-bg: var(--bg-1),
+    --list-group-action-color: var(--white),
+    --list-group-action-hover-bg: color-mix(in srgb, var(--gray-900), #000 10%),
+    --list-group-active-color: var(--white),
+    --list-group-active-bg: var(--bg-2),
+    --list-group-active-border-color: var(--border-color),
+    --list-group-disabled-color: var(--gray-700)
+  ) !default
+);

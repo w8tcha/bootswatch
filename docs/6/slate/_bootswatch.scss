@@ -1,0 +1,264 @@
+// Slate 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Slate is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
+}
+
+// Mixins
+//
+// Slate's beveled look: a three-stop vertical gradient around a color. The
+// color is a CSS value (usually a var()), so tints and shades use color-mix()
+// in sRGB, which matches Sass's tint-color() and shade-color().
+
+@function slate-tint($color, $weight) {
+  @return color-mix(in srgb, #{$color}, #fff $weight);
+}
+
+@function slate-shade($color, $weight) {
+  @return color-mix(in srgb, #{$color}, #000 $weight);
+}
+
+@mixin btn-shadow($color) {
+  background-image: linear-gradient(slate-tint($color, 5%), #{$color} 20%, slate-shade($color, 20%));
+  filter: none;
+}
+
+@mixin btn-shadow-inverse($color) {
+  background-image: linear-gradient(slate-shade($color, 16%), slate-shade($color, 10%) 40%, slate-shade($color, 6%));
+  filter: none;
+}
+
+@mixin btn-shadow-inverse-dark($color) {
+  background-image: linear-gradient(slate-shade($color, 36%), slate-shade($color, 30%) 40%, slate-shade($color, 26%));
+  filter: none;
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 20%);
+    border: 1px solid rgb(0 0 0 / 60%);
+
+    .container {
+      padding: 0;
+    }
+
+    .navbar-toggler {
+      border-color: rgb(0 0 0 / 60%);
+    }
+
+    &.fixed-top {
+      border-width: 0 0 1px;
+    }
+
+    &.fixed-bottom {
+      border-width: 1px 0 0;
+    }
+
+    .navbar-nav {
+      --nav-gap: 0;
+      --nav-link-padding-y: 1rem;
+      --nav-link-padding-x: 1rem;
+    }
+
+    .nav-link {
+      border-right: 1px solid rgb(0 0 0 / 20%);
+      border-left: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 0;
+    }
+
+    // Links inside the opened (collapsed) navbar drawer drop the dividers.
+    .drawer[open] .nav-link {
+      border: 0;
+    }
+  }
+
+  .navbar-brand {
+    padding: .75rem 1rem calc(24px - .75rem);
+    margin-inline-end: 0;
+    border-right: 1px solid rgb(0 0 0 / 20%);
+  }
+
+  // `.bg-*` utilities set `--bg`, so the links shade the navbar's own color.
+  .navbar[class*="bg-"] .nav-link {
+    &:hover {
+      @include btn-shadow-inverse(var(--bg));
+      border-left: 1px solid rgb(0 0 0 / 20%);
+    }
+
+    &:active,
+    &.active {
+      @include btn-shadow-inverse-dark(var(--bg));
+      border-left: 1px solid rgb(0 0 0 / 20%);
+    }
+  }
+
+  // Buttons
+
+  .btn-solid,
+  .btn-outline {
+    --btn-border-color: rgb(0 0 0 / 60%);
+    --btn-hover-border-color: rgb(0 0 0 / 60%);
+    --btn-active-border-color: rgb(0 0 0 / 60%);
+    --btn-disabled-border-color: rgb(0 0 0 / 60%);
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+
+    &.active,
+    &.disabled,
+    &:disabled {
+      box-shadow: none;
+    }
+  }
+
+  .btn-solid[class*="theme-"] {
+    @include btn-shadow(var(--theme-bg));
+
+    &:not(:disabled, .disabled):hover {
+      @include btn-shadow-inverse(var(--theme-bg));
+    }
+
+    &:not(:disabled, .disabled):active:hover,
+    &:not(:disabled, .disabled).active:hover {
+      @include btn-shadow-inverse-dark(var(--theme-bg));
+    }
+  }
+
+  .btn-outline.theme-primary {
+    --btn-color: var(--white);
+  }
+
+  .btn-check:has(input:checked),
+  .btn-check:hover {
+    color: var(--white);
+  }
+
+  // Typography
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-shadow: -1px -1px 0 rgb(0 0 0 / 30%);
+  }
+
+  // Forms
+
+  // Plaintext controls sit on the page, not in a light control.
+  .form-control-plaintext {
+    --control-fg: var(--fg-body);
+  }
+
+  legend {
+    color: var(--white);
+  }
+
+  // The file button sits on a dark addon background inside a white control.
+  .form-control::file-selector-button {
+    color: var(--gray-500);
+  }
+
+  // Navs
+
+  .nav-tabs {
+    .nav-link {
+      @include btn-shadow-inverse(var(--gray-800));
+      color: var(--white);
+      border: 1px solid rgb(0 0 0 / 60%);
+
+      &:not(:disabled, .disabled):hover,
+      &:not(:disabled, .disabled):focus,
+      &:not(:disabled, .disabled):active,
+      &:not(:disabled, .disabled).active {
+        @include btn-shadow(var(--gray-800));
+        color: var(--white);
+      }
+    }
+  }
+
+  .nav-pills {
+    .nav-link {
+      @include btn-shadow(var(--gray-800));
+      color: var(--white);
+      text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+      border: 1px solid rgb(0 0 0 / 60%);
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      @include btn-shadow-inverse(var(--gray-800));
+      color: var(--white);
+      background-color: transparent;
+    }
+
+    .nav-link.disabled,
+    .nav-link.disabled:hover {
+      @include btn-shadow(var(--gray-800));
+      color: var(--nav-link-disabled-color);
+    }
+  }
+
+  .pagination {
+    .page-link {
+      @include btn-shadow(var(--gray-800));
+      text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+
+      &:hover {
+        @include btn-shadow-inverse(var(--gray-800));
+        text-decoration: none;
+      }
+    }
+
+    .page-link.active,
+    .active > .page-link {
+      @include btn-shadow-inverse(var(--gray-800));
+    }
+
+    .page-link.disabled,
+    .disabled > .page-link {
+      @include btn-shadow(var(--gray-800));
+    }
+  }
+
+  .breadcrumb {
+    @include btn-shadow(var(--gray-800));
+    text-shadow: 1px 1px 1px rgb(0 0 0 / 30%);
+    background-color: transparent;
+    border: 1px solid rgb(0 0 0 / 60%);
+  }
+
+  // Indicators
+
+  // Slate's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border: 0;
+
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  // Containers
+
+  // Colored list group items are solid.
+  .list-group-item[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border-color: var(--list-group-border-color);
+  }
+}

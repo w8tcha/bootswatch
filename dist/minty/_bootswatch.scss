@@ -1,166 +1,48 @@
-// Minty 5.3.9
+// Minty 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Navbar
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-.navbar {
-  font-family: $headings-font-family;
-}
+  // Navbar, buttons and legends use the heading font.
 
-// Buttons
-
-.btn {
-  font-family: $headings-font-family;
-
-  &,
-  &:hover {
-    color: $white;
+  .navbar,
+  #{$btn-variant-selectors},
+  legend {
+    font-family: var(--heading-font-family);
   }
 
-  &-light,
-  &-light:hover {
-    color: $gray-700;
+  // Menus keep the body font, also inside a navbar.
+  .menu {
+    font-family: var(--body-font-family);
   }
 
-  &-link,
-  &-link:hover {
-    color: $primary;
-  }
+  // Containers
 
-  &-link.disabled:hover {
-    color: $gray-600;
-  }
-
-  &-outline-primary {
-    color: $primary;
-  }
-
-  &-outline-secondary {
-    color: $secondary;
-  }
-
-  &-outline-success {
-    color: $success;
-  }
-
-  &-outline-info {
-    color: $info;
-  }
-
-  &-outline-warning {
-    color: $warning;
-  }
-
-  &-outline-danger {
-    color: $danger;
-  }
-
-  &-outline-dark {
-    color: $dark;
-  }
-
-  &-outline-light {
-    color: $light;
-  }
-}
-
-// Tables
-
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-legend {
-  font-family: $headings-font-family;
-}
-
-// Navs
-
-.dropdown-menu {
-  font-family: $font-family-sans-serif;
-}
-
-.breadcrumb {
-  a {
-    color: $navbar-dark-color;
-  }
-
-  a:hover {
-    color: $white;
-    text-decoration: none;
-  }
-}
-
-// Indicators
-
-.badge {
-  color: $white;
-
-  &.bg-light {
-    color: $gray-700;
-  }
-}
-
-// Containers
-
-.card,
-.list-group-item {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    color: inherit;
-  }
-}
-
-@include color-mode(dark) {
-  .popover {
-    --#{$prefix}popover-header-color: var(--#{$prefix}body-color);
-  }
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
+  .card,
+  .list-group-item {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+      color: inherit;
     }
   }
 }

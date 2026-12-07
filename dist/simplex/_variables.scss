@@ -1,105 +1,182 @@
-// Simplex 5.3.9
+// Simplex 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "simplex" !default;
-
 //
-// Color system
-//
+// Loading this file loads Bootstrap configured with Simplex's tokens:
+//   @use "bootswatch/dist/simplex/variables";
+//   @use "bootswatch/dist/simplex/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #ddd !default;
-$gray-300: #ccc !default;
-$gray-400: #bbb !default;
-$gray-500: #adb5bd !default;
-$gray-600: #777 !default;
-$gray-700: #444 !default;
-$gray-800: #373a3c !default;
-$gray-900: #212529 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
 
-$blue:    #007bff !default;
-$indigo:  #6610f2 !default;
-$purple:  #9b479f !default;
-$pink:    #e83e8c !default;
-$red:     #d9230f !default;
-$orange:  #d9831f !default;
-$yellow:  #ffc107 !default;
-$green:   #469408 !default;
-$teal:    #20c997 !default;
-$cyan:    #029acf !default;
+  //
+  // Color system
+  //
 
-$primary:       $red !default;
-$secondary:     $white !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $orange !default;
-$danger:        $purple !default;
-$light:         $white !default;
-$dark:          $gray-800 !default;
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #007bff,
+    "indigo": #6610f2,
+    "purple": #9b479f,
+    "pink":   #e83e8c,
+    "red":    #d9230f,
+    "orange": #d9831f,
+    "yellow": #ffc107,
+    "green":  #469408,
+    "teal":   #20c997,
+    "cyan":   #029acf,
+    "gray":   #adb5bd
+  ) !default,
 
-$min-contrast-ratio:   2.8 !default;
+  // Keep Simplex's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #ddd,
+    --gray-300: #ccc,
+    --gray-400: #bbb,
+    --gray-500: #adb5bd,
+    --gray-600: #777,
+    --gray-700: #444,
+    --gray-800: #373a3c,
+    --gray-900: #212529
+  ) !default,
 
-// Body
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Simplex's primary is red.
+    "primary": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-600), var(--red-400)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-200)),
+      "bg": var(--red-500),
+      "bg-subtle": light-dark(var(--red-100), var(--red-900)),
+      "bg-muted": light-dark(var(--red-200), var(--red-800)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": color-mix(in oklch, var(--red-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Simplex's danger is purple.
+    "danger": (
+      "base": var(--purple-500),
+      "fg": light-dark(var(--purple-600), var(--purple-400)),
+      "fg-emphasis": light-dark(var(--purple-800), var(--purple-300)),
+      "bg": var(--purple-500),
+      "bg-subtle": light-dark(var(--purple-100), var(--purple-900)),
+      "bg-muted": light-dark(var(--purple-200), var(--purple-800)),
+      "border": light-dark(var(--purple-300), var(--purple-600)),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Simplex's warning is orange, with white text.
+    "warning": (
+      "base": var(--orange-500),
+      "fg": light-dark(var(--orange-700), var(--orange-400)),
+      "fg-emphasis": light-dark(var(--orange-800), var(--orange-300)),
+      "bg": var(--orange-500),
+      "bg-subtle": light-dark(var(--orange-100), var(--orange-900)),
+      "bg-muted": light-dark(var(--orange-200), var(--orange-800)),
+      "border": light-dark(var(--orange-300), var(--orange-600)),
+      "focus-ring": color-mix(in oklch, var(--orange-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Simplex's cyan is dark enough for white text.
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Simplex's secondary is white with dark text.
+    "secondary": (
+      "base": var(--white),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": light-dark(var(--white), var(--gray-700)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-200) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--gray-900), var(--white))
+    ),
+    // Simplex's dark is a charcoal gray.
+    "inverse": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-800), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-800), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-800) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
 
-$body-bg:                   #fcfcfc !default;
+  $theme-bgs: (
+    "body": light-dark(#fcfcfc, var(--gray-975))
+  ) !default,
 
-// Fonts
+  //
+  // Global tokens
+  //
 
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:      "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
+  $root-tokens: (
+    --body-font-family: "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'"
+  ) !default,
 
-// Tables
+  //
+  // Components
+  //
 
-$table-color:                 initial !default;
+  $menu-tokens: (
+    --menu-item-hover-color: var(--primary-contrast),
+    --menu-item-hover-bg: var(--primary-bg)
+  ) !default,
 
-// Dropdowns
+  $nav-tokens: (
+    --nav-link-padding-y: .9rem,
+    --nav-link-disabled-color: light-dark(var(--gray-400), var(--gray-600))
+  ) !default,
 
-$dropdown-link-hover-color:         $white !default;
-$dropdown-link-hover-bg:            $primary !default;
+  $nav-tabs-tokens: (
+    --nav-tabs-border-color: light-dark(#eee, var(--border-color))
+  ) !default,
 
-// Navs
+  $pagination-tokens: (
+    --pagination-border-color: light-dark(#eee, var(--border-color)),
+    --pagination-hover-color: var(--primary-contrast),
+    --pagination-hover-bg: var(--primary-bg),
+    --pagination-hover-border-color: var(--primary-bg),
+    --pagination-disabled-color: light-dark(var(--gray-400), var(--gray-600)),
+    --pagination-disabled-border-color: light-dark(#eee, var(--border-color))
+  ) !default,
 
-$nav-link-padding-y:                .9rem !default;
-$nav-link-disabled-color:           $gray-400 !default;
-$nav-tabs-border-color:             darken(#fff, 6.5%) !default;
+  $card-tokens: (
+    --card-border-color: light-dark(#eee, var(--border-color))
+  ) !default,
 
-// Navbar
+  $popover-tokens: (
+    --popover-border-color: light-dark(#eee, var(--border-color-translucent))
+  ) !default,
 
-// Pagination
+  $dialog-tokens: (
+    --dialog-border-color: light-dark(#eee, var(--border-color-translucent)),
+    --dialog-header-border-color: light-dark(#eee, var(--border-color-translucent))
+  ) !default,
 
-$pagination-border-color:           $nav-tabs-border-color !default;
-$pagination-hover-color:            $white !default;
-$pagination-hover-bg:               $primary !default;
-$pagination-hover-border-color:     $primary !default;
-$pagination-disabled-color:         $gray-400 !default;
-$pagination-disabled-border-color:  $pagination-border-color !default;
+  // The bar's label matches the bar, as in Simplex 5.
+  $progress-tokens: (
+    --progress-bar-color: var(--primary-base)
+  ) !default,
 
-// Cards
-
-$card-border-color:                 $nav-tabs-border-color !default;
-
-// Popovers
-
-$popover-border-color:              $nav-tabs-border-color !default;
-
-// Modals
-
-$modal-content-border-color:        $nav-tabs-border-color !default;
-$modal-header-border-color:         $nav-tabs-border-color !default;
-
-// Progress bars
-
-$progress-bar-color:                $primary !default;
-
-// List group
-
-$list-group-border-color:           $nav-tabs-border-color !default;
-$list-group-disabled-bg:            $nav-tabs-border-color !default;
-
-// Breadcrumbs
-
-$breadcrumb-padding-y:              .375rem !default;
-$breadcrumb-padding-x:              .75rem !default;
-$breadcrumb-border-radius:          .25rem !default;
+  $list-group-tokens: (
+    --list-group-border-color: light-dark(#eee, var(--border-color)),
+    --list-group-disabled-bg: light-dark(#eee, var(--bg-2))
+  ) !default
+);

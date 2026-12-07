@@ -1,0 +1,206 @@
+// Sandstone 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Sandstone's tokens:
+//   @use "bootswatch/dist/sandstone/variables";
+//   @use "bootswatch/dist/sandstone/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #325d88,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #d9534f,
+    "orange": #f47c3c,
+    "yellow": #ffc107,
+    "green":  #93c54b,
+    "teal":   #20c997,
+    "cyan":   #29abe0,
+    "gray":   #98978b
+  ) !default,
+
+  // Keep Sandstone's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #f8f5f0,
+    --gray-300: #dfd7ca,
+    --gray-400: #ced4da,
+    --gray-500: #98978b,
+    --gray-600: #8e8c84,
+    --gray-700: #495057,
+    --gray-800: #3e3f3a,
+    --gray-900: #212529
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Sandstone's warning is orange, with white text.
+    "warning": (
+      "base": var(--orange-500),
+      "fg": light-dark(var(--orange-700), var(--orange-400)),
+      "fg-emphasis": light-dark(var(--orange-800), var(--orange-300)),
+      "bg": var(--orange-500),
+      "bg-subtle": light-dark(var(--orange-100), var(--orange-900)),
+      "bg-muted": light-dark(var(--orange-200), var(--orange-800)),
+      "border": light-dark(var(--orange-300), var(--orange-600)),
+      "focus-ring": color-mix(in oklch, var(--orange-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Sandstone's cyan is dark enough for white text.
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Sandstone's secondary is a solid warm gray with white text.
+    "secondary": (
+      "base": var(--gray-600),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": var(--gray-600),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-600) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Sandstone's dark is a warm charcoal.
+    "inverse": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-800), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-800), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-800) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-800), var(--gray-050))
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --link-color: light-dark(var(--success-base), var(--success-fg)),
+    --link-hover-color: color-mix(in oklch, var(--link-color) 80%, #000)
+  ) !default,
+
+  $type-tokens: (
+    --heading-font-weight: 400
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $form-control-tokens: (
+    --control-box-shadow: none
+  ) !default,
+
+  $menu-tokens: (
+    --menu-item-color: light-dark(var(--gray-600), var(--gray-300)),
+    --menu-item-hover-color: light-dark(var(--gray-600), var(--gray-300)),
+    --menu-item-hover-bg: light-dark(var(--gray-200), var(--gray-800)),
+    --menu-item-active-color: light-dark(var(--gray-600), var(--gray-300)),
+    --menu-item-active-bg: light-dark(var(--gray-200), var(--gray-800))
+  ) !default,
+
+  $nav-tokens: (
+    --nav-link-padding-x: .9rem,
+    --nav-link-disabled-color: light-dark(var(--gray-300), var(--gray-700))
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-border-color: light-dark(var(--gray-300), var(--gray-700)),
+    --nav-tabs-link-hover-border-color: light-dark(var(--gray-300), var(--gray-700)),
+    --nav-tabs-link-active-color: light-dark(var(--gray-600), var(--gray-300)),
+    --nav-tabs-link-active-border-color: light-dark(var(--gray-300), var(--gray-700)) light-dark(var(--gray-300), var(--gray-700)) var(--bg-body)
+  ) !default,
+
+  $nav-pills-tokens: (
+    --nav-pills-link-active-color: light-dark(var(--gray-600), var(--gray-300)),
+    --nav-pills-link-active-bg: light-dark(var(--gray-200), var(--gray-800))
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-color: light-dark(var(--gray-600), var(--gray-300)),
+    --pagination-bg: light-dark(var(--gray-200), var(--gray-800)),
+    --pagination-border-color: light-dark(var(--gray-300), var(--gray-700)),
+    --pagination-hover-color: light-dark(var(--gray-600), var(--gray-300)),
+    --pagination-hover-border-color: light-dark(var(--gray-300), var(--gray-700)),
+    --pagination-active-color: light-dark(var(--gray-600), var(--gray-300)),
+    --pagination-active-bg: light-dark(var(--gray-300), var(--gray-700)),
+    --pagination-active-border-color: light-dark(var(--gray-300), var(--gray-700)),
+    --pagination-disabled-color: light-dark(var(--gray-300), var(--gray-700)),
+    --pagination-disabled-bg: light-dark(var(--gray-200), var(--gray-800)),
+    --pagination-disabled-border-color: light-dark(var(--gray-300), var(--gray-700))
+  ) !default,
+
+  $card-tokens: (
+    --card-border-color: light-dark(color-mix(in oklch, var(--gray-300) 75%, transparent), var(--border-color)),
+    --card-cap-bg: light-dark(color-mix(in oklch, var(--gray-200) 25%, transparent), var(--bg-1))
+  ) !default,
+
+  $popover-tokens: (
+    --popover-header-bg: light-dark(var(--gray-200), var(--bg-2))
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-border-color: light-dark(var(--gray-300), var(--border-color-translucent)),
+    --dialog-header-border-color: light-dark(var(--gray-300), var(--border-color-translucent))
+  ) !default,
+
+  // The bar's label matches the bar, as in Sandstone 5.
+  $progress-tokens: (
+    --progress-bg: light-dark(var(--gray-300), var(--bg-3)),
+    --progress-border-radius: 10px,
+    --progress-bar-color: var(--primary-base)
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-border-color: light-dark(var(--gray-300), var(--border-color)),
+    --list-group-action-color: var(--fg-body),
+    --list-group-action-hover-color: var(--fg-body),
+    --list-group-action-hover-bg: light-dark(var(--gray-200), var(--bg-1)),
+    --list-group-action-active-color: var(--fg-body),
+    --list-group-action-active-bg: light-dark(var(--gray-300), var(--bg-2)),
+    --list-group-active-color: var(--fg-body),
+    --list-group-active-bg: light-dark(var(--gray-200), var(--bg-2)),
+    --list-group-active-border-color: light-dark(var(--gray-300), var(--border-color)),
+    --list-group-disabled-color: var(--gray-500)
+  ) !default,
+
+  $breadcrumb-tokens: (
+    --breadcrumb-bg: light-dark(var(--gray-200), var(--bg-2)),
+    --breadcrumb-border-radius: .25rem
+  ) !default,
+
+  $btn-close-tokens: (
+    --btn-close-color: var(--gray-300),
+    --btn-close-opacity: .8,
+    --btn-close-hover-opacity: 1
+  ) !default
+);

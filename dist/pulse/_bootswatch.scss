@@ -1,195 +1,81 @@
-// Pulse 5.3.9
+// Pulse 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
-// Variables
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-// Buttons
+  // Buttons
 
-.btn {
-  &:focus,
-  &:active,
-  &:active:focus,
-  &.active:focus {
-    outline: none;
-  }
-
-  &-secondary {
-    color: $gray-900;
-    background-color: $white;
-    border-color: #ccc;
-
-    &:hover {
-      color: $gray-900;
-      background-color: $gray-300;
-      border-color: $gray-500;
-    }
-
-    &.disabled {
-      color: tint-color($gray-900, 5%);
-      background-color: $white;
-      border-color: tint-color(#ccc, 5%);
+  // Pulse shows focus as a soft glow in the button's color.
+  .btn-solid[class*="theme-"],
+  .btn-outline[class*="theme-"] {
+    &:focus-visible {
+      outline: 0;
+      box-shadow: 0 0 5px color-mix(in oklch, var(--theme-bg), #fff 10%);
     }
   }
 
-  &-warning {
-    color: $white;
-  }
+  // Solid secondary buttons are white with a gray border.
+  .btn-solid.theme-secondary {
+    --btn-color: var(--gray-900);
+    --btn-bg: var(--white);
+    --btn-border-color: #ccc;
+    --btn-disabled-color: color-mix(in oklch, var(--gray-900), #fff 5%);
+    --btn-disabled-bg: var(--white);
+    --btn-disabled-border-color: color-mix(in oklch, #ccc, #fff 5%);
 
-  &-primary:focus {
-    box-shadow: 0 0 5px tint-color($primary, 10%);
-  }
-
-  &-secondary:focus {
-    box-shadow: 0 0 5px $gray-400;
-  }
-
-  &-success:focus {
-    box-shadow: 0 0 5px tint-color($success, 10%);
-  }
-
-  &-info:focus {
-    box-shadow: 0 0 5px tint-color($info, 10%);
-  }
-
-  &-warning:focus {
-    box-shadow: 0 0 5px tint-color($warning, 10%);
-  }
-
-  &-danger:focus {
-    box-shadow: 0 0 5px tint-color($danger, 10%);
-  }
-
-  &.disabled:focus {
-    box-shadow: none;
-  }
-}
-
-// Tables
-
-.table .thead-dark th {
-  background-color: $secondary;
-  border-color: $table-border-color;
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-.form-control:focus {
-  box-shadow: 0 0 5px rgba(100, 65, 164, .4);
-}
-
-// Navs
-
-.nav-tabs {
-  .nav-link,
-  .nav-link.active, {
-    border-width: 0 0 1px;
-  }
-
-  .nav-link:hover,
-  .nav-link.active,
-  .nav-link.active:hover,
-  .nav-link.active:focus {
-    border-bottom: 1px solid $primary;
-  }
-
-  .nav-item + .nav-item {
-    margin-left: 0;
-  }
-}
-
-.breadcrumb {
-  &-item.active {
-    color: $gray-700;
-  }
-}
-
-@include color-mode(dark) {
-  .breadcrumb-item.active {
-    color: var(--#{$prefix}secondary-color);
-  }
-}
-
-// Indicators
-
-.badge {
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-// Progress bars
-
-.progress {
-  height: 8px;
-}
-
-// Containers
-
-.list-group {
-  &-item {
-    color: rgba(255, 255, 255, .8);
-
-    &.active,
     &:hover,
-    &:focus {
-      color: $white;
-    }
-
+    &:active,
     &.active {
-      font-weight: 700;
-
-      &:hover {
-        background-color: $list-group-hover-bg;
-      }
+      --btn-hover-color: var(--gray-900);
+      --btn-hover-bg: var(--gray-300);
+      --btn-hover-border-color: var(--gray-500);
+      --btn-active-color: var(--gray-900);
+      --btn-active-bg: var(--gray-300);
+      --btn-active-border-color: var(--gray-500);
     }
 
-    &.disabled:hover {
-      color: $list-group-disabled-color;
+    &:focus-visible {
+      box-shadow: 0 0 5px var(--gray-400);
     }
   }
-}
 
-// Typography
+  // Forms
 
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
+  .form-control:focus-visible,
+  .form-control:focus-within {
+    border-color: var(--primary-base);
+    outline: 0;
+    box-shadow: 0 0 5px color-mix(in oklch, var(--primary-base) 40%, transparent);
   }
 
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
+  // Navs
 
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
+  // Tabs are underlined; hover and active underline in the primary color.
+  .nav-tabs {
+    .nav-link {
+      border-width: 0 0 1px;
+      border-radius: 0;
     }
+
+    .nav-link:hover,
+    .nav-link.active,
+    .nav-item.show .nav-link {
+      border-bottom-color: var(--primary-base);
+    }
+  }
+
+  // List groups
+
+  .list-group-item.active {
+    font-weight: 700;
+  }
+
+  .list-group-item-action.active:hover {
+    background-color: var(--list-group-action-hover-bg);
   }
 }

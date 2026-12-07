@@ -1,3 +1,4 @@
-@import "variables";
-@import "../../node_modules/bootstrap/scss/bootstrap";
-@import "bootswatch";
+// `_variables.scss` forwards Bootstrap configured with the theme's tokens,
+// so loading it emits Bootstrap; `_bootswatch.scss` adds the theme's extras.
+@use "variables";
+@use "bootswatch";

@@ -1,0 +1,175 @@
+// Zephyr 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Zephyr's tokens:
+//   @use "bootswatch/dist/zephyr/variables";
+//   @use "bootswatch/dist/zephyr/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Options
+  //
+
+  $enable-shadows: true !default,
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #3459e6,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #d63384,
+    "red":    #da292e,
+    "orange": #f8765f,
+    "yellow": #f4bd61,
+    "green":  #2fb380,
+    "teal":   #20c997,
+    "cyan":   #287bb5,
+    "gray":   #adb5bd
+  ) !default,
+
+  // Keep Zephyr's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #e9ecef,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #adb5bd,
+    --gray-600: #6c757d,
+    --gray-700: #495057,
+    --gray-800: #343a40,
+    --gray-900: #212529
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  // Zephyr's dark is its gray-900, which the default inverse already uses.
+  $theme-colors: (
+    // Zephyr's yellow and cyan carry white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Zephyr's secondary is white with dark text and a light gray border.
+    "secondary": (
+      "base": var(--white),
+      "fg": light-dark(var(--gray-600), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": light-dark(var(--white), var(--gray-700)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-400) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--gray-900), var(--white))
+    )
+  ) !default,
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-700), var(--gray-050))
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --btn-input-padding-y: .5rem,
+    --btn-input-padding-x: 1rem,
+    --btn-input-font-size: var(--font-size-sm)
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $table-tokens: (
+    --table-cell-padding-y: 1rem,
+    --table-cell-padding-x: 1rem
+  ) !default,
+
+  $button-tokens: (
+    --btn-font-weight: 500
+  ) !default,
+
+  $form-label-tokens: (
+    --label-font-weight: 500
+  ) !default,
+
+  $form-control-tokens: (
+    --control-box-shadow: 0 1px 2px rgb(0 0 0 / 5%)
+  ) !default,
+
+  $nav-tokens: (
+    --nav-link-color: var(--fg-body),
+    --nav-link-hover-color: var(--fg-body)
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-border-radius: 0,
+    --nav-tabs-link-active-color: light-dark(var(--primary-base), var(--primary-fg))
+  ) !default,
+
+  $navbar-tokens: (
+    --navbar-padding-y: .85rem
+  ) !default,
+
+  $menu-tokens: (
+    --menu-divider-bg: light-dark(var(--gray-200), var(--border-color-translucent)),
+    --menu-item-hover-color: var(--primary-contrast),
+    --menu-item-hover-bg: var(--primary-bg),
+    --menu-item-padding-y: .5rem,
+    --menu-item-padding-x: 1rem
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-padding-y: .5rem,
+    --pagination-padding-x: 1rem,
+    --pagination-color: var(--primary-bg),
+    --pagination-hover-color: var(--primary-bg),
+    --pagination-hover-bg: var(--bg-2),
+    --pagination-disabled-color: var(--fg-3),
+    --pagination-disabled-bg: var(--bg-1)
+  ) !default,
+
+  $card-tokens: (
+    --card-spacer-x: 1.5rem,
+    --card-cap-padding-y: 1rem,
+    --card-cap-padding-x: 1.5rem,
+    --card-box-shadow: "0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%)"
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-box-shadow: "0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%)",
+    --dialog-header-border-width: 0
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-item-padding-y: 1rem,
+    --list-group-item-padding-x: 1.5rem
+  ) !default
+);

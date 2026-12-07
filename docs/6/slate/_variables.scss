@@ -1,0 +1,278 @@
+// Slate 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Slate's tokens:
+//   @use "bootswatch/dist/slate/variables";
+//   @use "bootswatch/dist/slate/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+//
+// Slate is dark only, so its own tokens use plain values instead of
+// light-dark(), and _bootswatch.scss sets `color-scheme: dark`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (success is green, danger
+  // is red, and so on).
+  $colors: (
+    "blue":   #007bff,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #ee5f5b,
+    "orange": #fd7e14,
+    "yellow": #f89406,
+    "green":  #62c462,
+    "teal":   #20c997,
+    "cyan":   #5bc0de,
+    "gray":   #999
+  ) !default,
+
+  // Keep Slate's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #e9ecef,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #999,
+    --gray-600: #7a8288,
+    --gray-700: #52575c,
+    --gray-800: #3a3f44,
+    --gray-900: #272b30
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Slate's primary is a dark slate gray, not blue.
+    "primary": (
+      "base": var(--gray-800),
+      "fg": var(--gray-400),
+      "fg-emphasis": var(--gray-300),
+      "bg": var(--gray-800),
+      "bg-subtle": color-mix(in oklch, var(--gray-800), #fff 15%),
+      "bg-muted": var(--gray-700),
+      "border": var(--gray-700),
+      "focus-ring": color-mix(in oklch, var(--gray-600) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Slate's orange and cyan are dark enough for white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": var(--yellow-400),
+      "fg-emphasis": var(--yellow-300),
+      "bg": var(--yellow-500),
+      "bg-subtle": var(--yellow-900),
+      "bg-muted": var(--yellow-800),
+      "border": var(--yellow-600),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": var(--cyan-400),
+      "fg-emphasis": var(--cyan-300),
+      "bg": var(--cyan-500),
+      "bg-subtle": var(--cyan-900),
+      "bg-muted": var(--cyan-800),
+      "border": var(--cyan-600),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Slate's secondary is a solid mid gray with white text.
+    "secondary": (
+      "base": var(--gray-600),
+      "fg": var(--gray-400),
+      "fg-emphasis": var(--gray-300),
+      "bg": var(--gray-600),
+      "bg-subtle": var(--gray-800),
+      "bg-muted": var(--gray-700),
+      "border": var(--gray-600),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Slate's dark is the body color.
+    "inverse": (
+      "base": var(--gray-900),
+      "fg": var(--gray-300),
+      "fg-emphasis": var(--white),
+      "bg": var(--gray-900),
+      "bg-subtle": color-mix(in oklch, var(--gray-900), #000 10%),
+      "bg-muted": var(--gray-900),
+      "border": var(--gray-700),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
+
+  // Surfaces, text and borders, from the body outward.
+  $theme-bgs: (
+    "body": var(--gray-900),
+    "1": #32383e,
+    "2": #3e444c,
+    "3": var(--gray-700),
+    "4": var(--gray-600)
+  ) !default,
+
+  $theme-fgs: (
+    "body": #aaa,
+    "1": var(--gray-300),
+    "2": #aaa,
+    "3": var(--gray-600),
+    "4": var(--gray-700)
+  ) !default,
+
+  // Slate outlines everything with translucent black.
+  $theme-borders: (
+    "body": color-mix(in oklch, var(--black) 60%, transparent),
+    "muted": color-mix(in oklch, var(--black) 40%, transparent),
+    "subtle": color-mix(in oklch, var(--black) 20%, transparent),
+    "emphasized": var(--black)
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --link-color: var(--white),
+    --link-hover-color: color-mix(in oklch, var(--link-color) 80%, #000),
+    --border-color: color-mix(in oklch, var(--black) 60%, transparent),
+    --btn-input-padding-y: .75rem,
+    --btn-input-padding-x: 1rem,
+    // Slate's form controls are white with dark text.
+    --btn-input-fg: var(--gray-900),
+    --btn-input-bg: var(--white)
+  ) !default,
+
+  //
+  // Content
+  //
+
+  $table-tokens: (
+    --table-border-color: var(--border-color)
+  ) !default,
+
+  //
+  // Forms
+  //
+
+  $form-control-tokens: (
+    --control-disabled-color: var(--gray-600),
+    --control-disabled-bg: #ccc,
+    --control-action-bg: var(--gray-700),
+    --control-action-hover-bg: color-mix(in oklch, var(--gray-700), #000 10%)
+  ) !default,
+
+  $input-group-addon-tokens: (
+    --input-group-addon-color: var(--gray-500),
+    --input-group-addon-bg: var(--gray-700)
+  ) !default,
+
+  $check-tokens: (
+    --check-bg: var(--white)
+  ) !default,
+
+  $radio-tokens: (
+    --radio-bg: var(--white)
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $menu-tokens: (
+    --menu-bg: var(--gray-800),
+    --menu-divider-bg: color-mix(in oklch, var(--black) 15%, transparent),
+    --menu-item-hover-color: var(--white),
+    --menu-item-hover-bg: var(--gray-900),
+    --menu-item-active-color: var(--white),
+    --menu-item-active-bg: var(--gray-900)
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-link-hover-border-color: var(--border-color),
+    --nav-tabs-link-active-color: var(--white),
+    --nav-tabs-link-active-border-color: var(--border-color)
+  ) !default,
+
+  $nav-underline-tokens: (
+    --nav-underline-link-active-color: var(--white)
+  ) !default,
+
+  $navbar-tokens: (
+    --navbar-padding-y: 0
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-color: var(--white),
+    --pagination-bg: transparent,
+    --pagination-hover-color: var(--white),
+    --pagination-hover-bg: transparent,
+    --pagination-active-color: var(--white),
+    --pagination-active-bg: transparent,
+    --pagination-active-border-color: var(--border-color),
+    --pagination-disabled-bg: transparent
+  ) !default,
+
+  $breadcrumb-tokens: (
+    --breadcrumb-border-radius: var(--radius-3),
+    --breadcrumb-link-color: var(--white),
+    --breadcrumb-link-hover-color: var(--white),
+    --breadcrumb-link-active-color: var(--gray-500)
+  ) !default,
+
+  $card-tokens: (
+    --card-cap-bg: #515960,
+    --card-bg: var(--bg-1)
+  ) !default,
+
+  $accordion-tokens: (
+    --accordion-bg: var(--bg-1),
+    --accordion-btn-bg: var(--bg-1),
+    --accordion-active-color: var(--white),
+    --accordion-active-bg: var(--primary-bg-subtle)
+  ) !default,
+
+  $popover-tokens: (
+    --popover-bg: var(--bg-1)
+  ) !default,
+
+  $toast-tokens: (
+    --toast-bg: var(--bg-1),
+    --toast-border-color: color-mix(in oklch, var(--black) 20%, transparent),
+    --toast-header-color: var(--fg-body),
+    --toast-header-bg: var(--bg-1),
+    --toast-header-border-color: color-mix(in oklch, var(--black) 20%, transparent)
+  ) !default,
+
+  $tooltip-tokens: (
+    --tooltip-color: var(--black),
+    --tooltip-bg: var(--gray-100)
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-bg: var(--bg-1),
+    --dialog-header-border-color: color-mix(in oklch, var(--black) 20%, transparent),
+    --dialog-footer-border-color: color-mix(in oklch, var(--black) 20%, transparent)
+  ) !default,
+
+  $progress-tokens: (
+    --progress-bg: color-mix(in oklch, var(--gray-900), #000 10%),
+    --progress-bar-color: var(--gray-600)
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-color: var(--white),
+    --list-group-bg: var(--bg-1),
+    --list-group-action-color: var(--white),
+    --list-group-action-hover-bg: color-mix(in srgb, var(--gray-900), #000 10%),
+    --list-group-active-color: var(--white),
+    --list-group-active-bg: var(--bg-2),
+    --list-group-active-border-color: var(--border-color),
+    --list-group-disabled-color: var(--gray-700)
+  ) !default
+);

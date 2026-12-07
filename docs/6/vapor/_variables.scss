@@ -1,0 +1,283 @@
+// Vapor 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Vapor's tokens:
+//   @use "bootswatch/dist/vapor/variables";
+//   @use "bootswatch/dist/vapor/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+//
+// Vapor is dark only: neon colors on a deep purple body. Its own tokens use
+// plain values, not light-dark().
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Options
+  //
+
+  $radius: .15rem !default,
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these; the theme colors below read them.
+  $colors: (
+    "blue":   #1ba2f6,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #ea39b8,
+    "red":    #e44c55,
+    "orange": #f1b633,
+    "yellow": #ffc107,
+    "green":  #3cf281,
+    "teal":   #3f81a2,
+    "cyan":   #32fbe2,
+    "gray":   #adb5bd
+  ) !default,
+
+  // Keep Vapor's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #e9ecef,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #adb5bd,
+    --gray-600: #6c757d,
+    --gray-700: #495057,
+    --gray-800: #343a40,
+    --gray-900: #170229
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  // Every Vapor color takes white text.
+  $theme-colors: (
+    // Vapor's primary is purple.
+    "primary": (
+      "base": var(--purple-500),
+      "fg": var(--purple-400),
+      "fg-emphasis": var(--purple-200),
+      "bg": var(--purple-500),
+      "bg-subtle": var(--purple-900),
+      "bg-muted": var(--purple-800),
+      "border": var(--purple-600),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": var(--green-400),
+      "fg-emphasis": var(--green-300),
+      "bg": var(--green-500),
+      "bg-subtle": var(--green-900),
+      "bg-muted": var(--green-800),
+      "border": var(--green-600),
+      "focus-ring": color-mix(in oklch, var(--green-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": var(--yellow-400),
+      "fg-emphasis": var(--yellow-300),
+      "bg": var(--yellow-500),
+      "bg-subtle": var(--yellow-900),
+      "bg-muted": var(--yellow-800),
+      "border": var(--yellow-600),
+      "focus-ring": color-mix(in oklch, var(--yellow-400) 85%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Vapor's info is blue.
+    "info": (
+      "base": var(--blue-500),
+      "fg": var(--blue-400),
+      "fg-emphasis": var(--blue-200),
+      "bg": var(--blue-500),
+      "bg-subtle": var(--blue-900),
+      "bg-muted": var(--blue-800),
+      "border": var(--blue-600),
+      "focus-ring": color-mix(in oklch, var(--blue-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Vapor's secondary is pink, and doubles as the active color.
+    "secondary": (
+      "base": var(--pink-500),
+      "fg": var(--pink-400),
+      "fg-emphasis": var(--pink-200),
+      "bg": var(--pink-500),
+      "bg-subtle": var(--pink-900),
+      "bg-muted": var(--pink-800),
+      "border": var(--pink-600),
+      "focus-ring": color-mix(in oklch, var(--pink-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "inverse": (
+      "base": var(--gray-900),
+      "fg": var(--gray-200),
+      "fg-emphasis": var(--white),
+      "bg": var(--gray-900),
+      "bg-subtle": var(--gray-900),
+      "bg-muted": var(--gray-800),
+      "border": var(--gray-800),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 75%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
+
+  // Surfaces step up from the deep purple body (v5's lighten() 5–20%).
+  $theme-bgs: (
+    "body": #1a0933,
+    "1": #250d49,
+    "2": #30115e,
+    "3": #3b1474,
+    "4": #46188a
+  ) !default,
+
+  // Text is cyan; v5's muted text is cyan at 30%.
+  $theme-fgs: (
+    "body": var(--cyan-500),
+    "1": var(--cyan-500),
+    "2": color-mix(in oklch, var(--cyan-500) 75%, transparent),
+    "3": color-mix(in oklch, var(--cyan-500) 50%, transparent),
+    "4": color-mix(in oklch, var(--cyan-500) 30%, transparent)
+  ) !default,
+
+  $theme-borders: (
+    "body": var(--gray-300),
+    "muted": var(--gray-300),
+    "subtle": color-mix(in oklch, var(--gray-300) 50%, transparent),
+    "emphasized": var(--gray-200)
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "Lato, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --link-color: var(--fg-body),
+    // Vapor draws (almost) no borders; glows do the outlining.
+    --border-width: 0,
+    --border-color: var(--gray-300),
+    --border-color-translucent: rgb(0 0 0 / 17.5%),
+    // v5's component-active-bg is pink.
+    --control-checked-bg: var(--secondary-base),
+    --control-active-bg: var(--secondary-base)
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $blockquote-tokens: (
+    --blockquote-footer-color: var(--fg-4)
+  ) !default,
+
+  $form-control-tokens: (
+    --control-fg: var(--white),
+    --control-bg: var(--bg-2),
+    --control-action-bg: var(--bg-1),
+    --control-action-hover-bg: #210b40,
+    --control-placeholder-color: rgb(255 255 255 / 40%),
+    --control-disabled-color: var(--gray-500),
+    --control-disabled-bg: var(--bg-1),
+    --control-select-bg: var(--control-select-bg-dark)
+  ) !default,
+
+  $input-group-addon-tokens: (
+    --input-group-addon-bg: var(--bg-1)
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: var(--bg-2),
+    --range-track-fill-bg: var(--theme-bg, var(--secondary-base)),
+    --range-thumb-bg: var(--theme-bg, var(--secondary-base)),
+    --range-thumb-disabled-bg: var(--purple-500)
+  ) !default,
+
+  $nav-tokens: (
+    --nav-link-disabled-color: var(--fg-4)
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-link-active-color: var(--secondary-base)
+  ) !default,
+
+  $nav-pills-tokens: (
+    --nav-pills-link-active-color: var(--secondary-contrast),
+    --nav-pills-link-active-bg: var(--secondary-bg)
+  ) !default,
+
+  $nav-underline-tokens: (
+    --nav-underline-link-active-color: var(--secondary-base)
+  ) !default,
+
+  $menu-tokens: (
+    --menu-item-hover-bg: rgb(255 255 255 / 15%),
+    --menu-item-active-color: var(--secondary-contrast),
+    --menu-item-active-bg: var(--secondary-bg)
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-bg: transparent,
+    --pagination-hover-bg: transparent,
+    --pagination-active-bg: var(--theme-bg, var(--secondary-bg)),
+    --pagination-active-border-color: var(--theme-bg, var(--secondary-bg)),
+    --pagination-disabled-color: var(--fg-4),
+    --pagination-disabled-bg: transparent
+  ) !default,
+
+  $card-tokens: (
+    --card-border-width: 2px,
+    --card-cap-color: var(--white),
+    --card-color: var(--white),
+    --card-bg: transparent
+  ) !default,
+
+  $tooltip-tokens: (
+    --tooltip-color: var(--fg-body),
+    --tooltip-bg: var(--bg-body),
+    --tooltip-opacity: 1
+  ) !default,
+
+  $popover-tokens: (
+    --popover-bg: var(--primary-bg),
+    --popover-header-color: var(--white),
+    --popover-body-color: var(--white)
+  ) !default,
+
+  $toast-tokens: (
+    --toast-color: var(--white),
+    --toast-bg: var(--primary-bg),
+    --toast-header-color: var(--white),
+    --toast-header-bg: var(--primary-bg)
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-color: var(--white),
+    --dialog-bg: var(--primary-bg)
+  ) !default,
+
+  $progress-tokens: (
+    --progress-bg: var(--bg-1)
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-color: var(--white),
+    --list-group-bg: var(--bg-1),
+    --list-group-action-color: var(--fg-body),
+    --list-group-action-hover-color: var(--white),
+    --list-group-action-hover-bg: var(--secondary-bg),
+    --list-group-action-active-bg: var(--secondary-bg),
+    --list-group-disabled-color: var(--fg-4),
+    --list-group-disabled-bg: var(--bg-1),
+    --list-group-active-color: var(--secondary-contrast),
+    --list-group-active-bg: var(--secondary-bg),
+    --list-group-active-border-color: var(--secondary-bg)
+  ) !default,
+
+  $breadcrumb-tokens: (
+    --breadcrumb-divider-color: var(--fg-4),
+    --breadcrumb-link-active-color: var(--secondary-base)
+  ) !default
+);

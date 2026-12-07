@@ -1,223 +1,297 @@
-// Morph 5.3.9
+// Morph 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "morph" !default;
-
 //
-// Color system
-//
-
-$white:    #fff !default;
-$gray-100: #f0f5fa !default;
-$gray-200: #d9e3f1 !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #bed1e6 !default;
-$gray-500: #adb5bd !default;
-$gray-600: #7f8a99 !default;
-$gray-700: #7b8ab8 !default;
-$gray-800: #444b40 !default;
-$gray-900: #212529 !default;
-$black:    #000 !default;
-
-$blue:    #378dfc !default;
-$indigo:  #6610f2 !default;
-$purple:  #5b62f4 !default;
-$pink:    #d63384 !default;
-$red:     #e52527 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #ffc107 !default;
-$green:   #43cc29 !default;
-$teal:    #20c997 !default;
-$cyan:    #0dcaf0 !default;
-
-$primary:       $blue !default;
-$secondary:     $gray-200 !default;
-$success:       $green !default;
-$info:          $purple !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-900 !default;
-
-$min-contrast-ratio:   1.5 !default;
-
-$enable-shadows:              true !default;
-
-// Body
-
-$body-bg:                   $gray-200 !default;
-$body-color:                $gray-700 !default;
-
-// Links
-
-$link-color: darken($body-color, 20%) !default;
-
-// Components
-
-$border-width:                0 !default;
-$border-color:                rgba(darken($body-bg, 50%), .1) !default;
-
-$border-radius-pill:          50rem !default;
-
-$box-shadow:                  5px 5px 10px rgba(darken($body-bg, 50%), .2), -5px -5px 10px rgba($white, .4) !default;
-$box-shadow-sm:               0 .125rem .25rem rgba(darken($body-bg, 50%), .2) !default;
-$box-shadow-lg:               8px 8px 40px rgba(darken($body-bg, 90%), .15) !default;
-$box-shadow-inset:            inset 2px 2px 8px rgba(darken($body-bg, 50%), .3), inset -3px -2px 5px rgba($white, .8) !default;
-
-// Fonts
-
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:      Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
-
-$headings-color:              $link-color !default;
-
-$text-muted:                  lighten($body-color, 15%) !default;
-
-// Tables
-
-$table-color:                 initial !default;
-
-// Buttons + Forms
-
-$input-btn-padding-y:         1rem !default;
-$input-btn-padding-x:         1.5rem !default;
-
-// Buttons
-
-$btn-font-weight:             600 !default;
-
-$btn-padding-y-lg:            1.5rem !default;
-$btn-padding-x-lg:            2.25rem !default;
-
-$btn-box-shadow:              $box-shadow !default;
-
-$btn-border-radius:           $border-radius-pill !default;
-$btn-border-radius-sm:        $border-radius-pill !default;
-$btn-border-radius-lg:        $border-radius-pill !default;
-
-// Forms
-
-$form-label-font-weight:                $btn-font-weight !default;
-
-$input-bg:                              $gray-100 !default;
-
-$input-placeholder-color:               $text-muted !default;
-
-$form-switch-color:               $white !default;
-$form-switch-focus-color:         $form-switch-color !default;
-
-$form-select-indicator-color:       $body-color !default;
-$form-select-box-shadow:          $box-shadow-inset !default;
-
-$form-range-track-bg:             rgba(darken($body-bg, 50%), .15) !default;
-$form-range-thumb-bg:                      $gray-100 !default;
-$form-range-thumb-active-bg:               $form-range-thumb-bg !default;
-$form-range-thumb-disabled-bg:             $gray-200 !default;
-
-// Navs
-
-$nav-link-color:                    $body-color !default;
-$nav-link-hover-color:              $nav-link-color !default;
-$nav-link-disabled-color:           $text-muted !default;
-
-$nav-tabs-border-radius:            0 !default;
-$nav-tabs-link-active-color:        $white !default;
-$nav-tabs-link-active-bg:           $primary !default;
-
-// Navbar
-
-$navbar-dark-color:                 rgba($white, .75) !default;
-$navbar-dark-hover-color:           $white !default;
-$navbar-dark-active-color:          $navbar-dark-hover-color !default;
-$navbar-dark-disabled-color:        rgba($white, .25) !default;
-
-$navbar-light-color:                $body-color !default;
-$navbar-light-hover-color:          $link-color !default;
-$navbar-light-active-color:         $navbar-light-hover-color !default;
-$navbar-light-disabled-color:       $text-muted !default;
-
-// Dropdowns
-
-$dropdown-bg:                       rgba($gray-100, .8) !default;
-$dropdown-border-color:             transparent !default;
-$dropdown-box-shadow:               $box-shadow-lg, inset 1px 1px 3px rgba($white, .5), inset -5px -5px 20px rgba($black, .05) !default;
-
-$dropdown-link-color:               $gray-700 !default;
-$dropdown-link-hover-color:         $gray-800 !default;
-$dropdown-link-hover-bg:            transparent !default;
-
-// Pagination
-
-$pagination-padding-y:              1rem !default;
-$pagination-padding-x:              .75rem !default;
-$pagination-padding-y-sm:           .5rem !default;
-$pagination-padding-y-lg:           1.5rem !default;
-
-$pagination-color:                  $gray-700 !default;
-$pagination-bg:                     transparent !default;
-
-$pagination-active-color:           darken($pagination-color, 20%) !default;
-$pagination-active-bg:              transparent !default;
-
-$pagination-disabled-color:         $text-muted !default;
-
-$pagination-disabled-bg:            $pagination-bg !default;
-
-// Cards
-
-$card-spacer-y:                     1.5rem !default;
-$card-spacer-x:                     1.5rem !default;
-$card-cap-bg:                       transparent !default;
-
-// Tooltips
-
-$tooltip-color:                     $body-color !default;
-
-// Popovers
-
-$popover-header-bg:                 transparent !default;
-
-$popover-arrow-width:               0 !default;
-
-// Toasts
-
-$toast-border-width:                0 !default;
-
-$toast-header-color:                $body-color !default;
-$toast-header-background-color:     transparent !default;
-
-// Badges
-
-$badge-padding-y:                   .75em !default;
-$badge-padding-x:                   1.25em !default;
-
-// Modals
-
-// Progress bars
-
-$progress-height:                   1.5rem !default;
-$progress-border-radius:            $border-radius-pill !default;
-
-// List groups
-
-$list-group-hover-bg:               transparent !default;
-$list-group-active-color:           $link-color !default;
-$list-group-active-bg:              transparent !default;
-
-$list-group-disabled-color:         $text-muted !default;
-$list-group-disabled-bg:            transparent !default;
-
-$list-group-action-active-color:    $link-color !default;
-$list-group-action-active-bg:       transparent !default;
-
-// Breadcrumbs
-
-$breadcrumb-padding-y:              $pagination-padding-y !default;
-$breadcrumb-padding-x:              $pagination-padding-x !default;
-
-$breadcrumb-divider-color:          $text-muted !default;
-$breadcrumb-active-color:           $link-color !default;
-
-// Close
-
-$btn-close-color:            $headings-color !default;
+// Loading this file loads Bootstrap configured with Morph's tokens:
+//   @use "bootswatch/dist/morph/variables";
+//   @use "bootswatch/dist/morph/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+// stylelint-disable length-zero-no-unit
+
+// Morph's dark text color (v5: its body color darkened by 20%), used for
+// links, headings and active items.
+$morph-text-dark: #485785 !default;
+
+// Morph's soft shadows: a blue-gray shade below, a white highlight above.
+// In dark mode the shade turns black and the highlight almost disappears.
+$morph-glass-shadow: "8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px light-dark(rgb(255 255 255 / 50%), rgb(255 255 255 / 5%)), inset -5px -5px 20px rgb(0 0 0 / 5%)" !default;
+$morph-inset-shadow: "inset 2px 2px 6px light-dark(rgb(109 114 121 / 20%), rgb(17 18 20 / 20%)), inset -3px -2px 4px light-dark(rgb(255 255 255 / 20%), rgb(255 255 255 / 5%))" !default;
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #378dfc,
+    "indigo": #6610f2,
+    "purple": #5b62f4,
+    "pink":   #d63384,
+    "red":    #e52527,
+    "orange": #fd7e14,
+    "yellow": #ffc107,
+    "green":  #43cc29,
+    "teal":   #20c997,
+    "cyan":   #0dcaf0,
+    "gray":   #adb5bd
+  ) !default,
+
+  // Keep Morph's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f0f5fa,
+    --gray-200: #d9e3f1,
+    --gray-300: #dee2e6,
+    --gray-400: #bed1e6,
+    --gray-500: #adb5bd,
+    --gray-600: #7f8a99,
+    --gray-700: #7b8ab8,
+    --gray-800: #444b40,
+    --gray-900: #212529
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Morph's yellow takes white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Morph's info is purple.
+    "info": (
+      "base": var(--purple-500),
+      "fg": light-dark(var(--purple-600), var(--purple-400)),
+      "fg-emphasis": light-dark(var(--purple-800), var(--purple-300)),
+      "bg": var(--purple-500),
+      "bg-subtle": light-dark(var(--purple-100), var(--purple-900)),
+      "bg-muted": light-dark(var(--purple-200), var(--purple-800)),
+      "border": light-dark(var(--purple-300), var(--purple-600)),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Morph's secondary is its light blue-gray background color, with
+    // blue-gray text; its text color is a darker gray so it stays readable.
+    "secondary": (
+      "base": var(--gray-200),
+      "fg": light-dark(var(--gray-800), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": var(--gray-200),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-400), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-600) 50%, var(--bg-body)),
+      "contrast": var(--gray-700)
+    )
+  ) !default,
+
+  $theme-bgs: (
+    "body": light-dark(var(--gray-200), var(--gray-975))
+  ) !default,
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-700), var(--gray-050)),
+    // Morph's muted text is its body color lightened.
+    "3": light-dark(#adb6d3, var(--gray-500))
+  ) !default,
+
+  // Morph's raised, small, floating and pressed-in shadows.
+  $shadows: (
+    null: #{"5px 5px 10px light-dark(rgb(55 94 148 / 20%), rgb(0 0 0 / 20%)), -5px -5px 10px light-dark(rgb(255 255 255 / 40%), rgb(255 255 255 / 5%))"},
+    xs: 0 .0625rem .125rem oklch(from var(--sc, var(--shadow-color)) l c h / calc(.04 * var(--shadow-strength) * var(--so, 1))),
+    sm: #{"0 .125rem .25rem light-dark(rgb(55 94 148 / 20%), rgb(0 0 0 / 20%))"},
+    lg: #{"8px 8px 40px rgb(0 0 0 / 15%)"},
+    xl: #{(
+      "0 .1875rem .5rem -.0625rem oklch(from var(--sc, var(--shadow-color)) l c h / calc(.05 * var(--shadow-strength) * var(--so, 1)))",
+      "0 .5rem 1.25rem -.1875rem oklch(from var(--sc, var(--shadow-color)) l c h / calc(.06 * var(--shadow-strength) * var(--so, 1)))",
+      "0 1rem 2.5rem -.375rem oklch(from var(--sc, var(--shadow-color)) l c h / calc(.07 * var(--shadow-strength) * var(--so, 1)))",
+      "0 2rem 5rem -.75rem oklch(from var(--sc, var(--shadow-color)) l c h / calc(.09 * var(--shadow-strength) * var(--so, 1)))"
+    )},
+    inset: #{"inset 2px 2px 8px light-dark(rgb(55 94 148 / 30%), rgb(0 0 0 / 10%)), inset -3px -2px 5px light-dark(rgb(255 255 255 / 80%), rgb(0 0 0 / 10%))"}
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --heading-color: light-dark($morph-text-dark, var(--fg-body)),
+    --link-color: light-dark($morph-text-dark, var(--primary-fg)),
+    // A unit keeps calc() with the border width valid.
+    --border-width: 0px,
+    --border-color: light-dark(rgb(55 94 148 / 10%), var(--gray-700)),
+    --btn-input-padding-y: 1rem,
+    --btn-input-padding-x: 1.5rem,
+    --btn-input-font-weight: 600
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $button-tokens: (
+    --btn-border-radius: var(--radius-pill)
+  ) !default,
+
+  $button-link-tokens: (
+    --btn-font-weight: var(--font-weight-semibold),
+    --btn-hover-color: light-dark(var(--gray-900), var(--white)),
+    --btn-active-color: light-dark(var(--gray-900), var(--white))
+  ) !default,
+
+  $form-label-tokens: (
+    --label-font-weight: 600
+  ) !default,
+
+  $form-control-tokens: (
+    --control-bg: light-dark(var(--gray-100), color-mix(in oklch, var(--bg-body), #000 5%)),
+    --control-select-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%237b8ab8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e")
+  ) !default,
+
+  $check-tokens: (
+    --check-bg: var(--gray-400)
+  ) !default,
+
+  $radio-tokens: (
+    --radio-bg: var(--gray-400)
+  ) !default,
+
+  $switch-tokens: (
+    --switch-bg: var(--gray-400)
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: rgb(55 94 148 / 15%),
+    --range-track-box-shadow: inset 1px 1px 4px rgb(0 0 0 / 15%),
+    --range-thumb-bg: var(--gray-100),
+    --range-thumb-box-shadow: "1px 1px 3px rgb(0 0 0 / 20%), inset 2px 2px 8px rgb(120 123 125 / 10%)",
+    --range-thumb-active-bg: var(--gray-100),
+    --range-thumb-disabled-bg: var(--gray-200)
+  ) !default,
+
+  $nav-tokens: (
+    --nav-link-color: var(--fg-body),
+    --nav-link-hover-color: var(--fg-body),
+    --nav-link-disabled-color: var(--fg-3)
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-border-radius: 0,
+    --nav-tabs-link-active-color: var(--primary-contrast),
+    --nav-tabs-link-active-bg: var(--primary-bg)
+  ) !default,
+
+  $nav-pills-tokens: (
+    --nav-pills-bg: var(--bg-body),
+    --nav-pills-padding: 1rem,
+    --nav-pills-border-radius: var(--radius-5)
+  ) !default,
+
+  $navbar-tokens: (
+    --navbar-color: var(--fg-body),
+    --navbar-hover-color: var(--link-color),
+    --navbar-active-color: var(--link-color),
+    --navbar-disabled-color: var(--fg-3)
+  ) !default,
+
+  $navbar-dark-tokens: (
+    --navbar-color: color-mix(in oklch, var(--white) 75%, transparent),
+    --navbar-hover-color: var(--white),
+    --navbar-active-color: var(--white),
+    --navbar-disabled-color: color-mix(in oklch, var(--white) 25%, transparent)
+  ) !default,
+
+  $menu-tokens: (
+    --menu-bg: light-dark(color-mix(in oklch, var(--gray-100) 80%, transparent), color-mix(in oklch, var(--bg-body) 80%, transparent)),
+    --menu-border-color: transparent,
+    --menu-box-shadow: $morph-glass-shadow,
+    --menu-item-color: light-dark(var(--gray-700), var(--gray-300)),
+    --menu-item-hover-color: light-dark(var(--gray-800), var(--white)),
+    --menu-item-hover-bg: transparent
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-padding-y: 1rem,
+    --pagination-padding-x: .75rem,
+    --pagination-color: var(--fg-body),
+    --pagination-bg: transparent,
+    --pagination-hover-bg: transparent,
+    --pagination-active-color: var(--link-color),
+    --pagination-active-bg: transparent,
+    --pagination-disabled-color: var(--fg-3),
+    --pagination-disabled-bg: transparent
+  ) !default,
+
+  $card-tokens: (
+    --card-spacer-y: 1.5rem,
+    --card-spacer-x: 1.5rem,
+    --card-cap-bg: transparent,
+    --card-box-shadow: $morph-inset-shadow
+  ) !default,
+
+  $tooltip-tokens: (
+    --tooltip-color: var(--gray-700),
+    --tooltip-bg: light-dark(var(--black), var(--white)),
+    --tooltip-opacity: 1
+  ) !default,
+
+  $popover-tokens: (
+    --popover-box-shadow: $morph-glass-shadow,
+    --popover-header-color: light-dark($morph-text-dark, var(--white)),
+    --popover-header-bg: transparent,
+    --popover-arrow-width: 0
+  ) !default,
+
+  $toast-tokens: (
+    --toast-box-shadow: $morph-glass-shadow,
+    --toast-header-color: light-dark(var(--gray-700), var(--white)),
+    --toast-header-bg: transparent
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-box-shadow: $morph-glass-shadow
+  ) !default,
+
+  $badge-tokens: (
+    --badge-padding-y: .75em,
+    --badge-padding-x: 1.25em
+  ) !default,
+
+  $progress-tokens: (
+    --progress-height: 1.5rem,
+    --progress-border-radius: var(--radius-pill),
+    --progress-box-shadow: "inset 2px 4px 6px rgb(109 114 121 / 20%), inset -3px -2px 5px light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 5%))"
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-bg: transparent,
+    --list-group-action-hover-bg: transparent,
+    --list-group-action-active-color: var(--link-color),
+    --list-group-action-active-bg: transparent,
+    --list-group-active-color: var(--link-color),
+    --list-group-active-bg: transparent,
+    --list-group-disabled-color: var(--fg-3),
+    --list-group-disabled-bg: transparent
+  ) !default,
+
+  $breadcrumb-tokens: (
+    --breadcrumb-padding-y: 1rem,
+    --breadcrumb-padding-x: .75rem,
+    --breadcrumb-divider-color: var(--fg-3),
+    --breadcrumb-link-active-color: var(--link-color)
+  ) !default,
+
+  $btn-close-tokens: (
+    --btn-close-color: light-dark($morph-text-dark, var(--white))
+  ) !default
+);

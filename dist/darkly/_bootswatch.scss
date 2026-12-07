@@ -1,106 +1,84 @@
-// Darkly 5.3.9
+// Darkly 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Typography
-
-.text-secondary {
-  color: $gray-500 !important;
+// Darkly is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
 }
 
-.link-secondary {
-  color: $gray-500 !important;
-  text-decoration-color: $gray-500 !important;
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-  &:hover,
-  &:focus {
-    color: $white !important;
-    text-decoration-color: $white !important;
-  }
-}
+  // Typography
 
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
+  h1,
+  .h1 {
+    font-size: 3rem;
   }
 
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
+  h2,
+  .h2 {
+    font-size: 2.5rem;
   }
-}
 
-.blockquote {
-  &-footer {
-    color: $gray-600;
+  h3,
+  .h3 {
+    font-size: 2rem;
   }
-}
 
-// Forms
+  // Forms
 
-@include color-mode(dark) {
-  .input-group-text {
-    // color: $white;
+  // Plaintext controls sit on the page, not in a light control.
+  .form-control-plaintext {
+    --control-fg: var(--fg-body);
   }
-}
 
-.form-floating {
-  > label,
-  > .form-control:focus ~ label,
-  > .form-control:not(:placeholder-shown) ~ label {
-    color: $input-placeholder-color;
+  // The file button sits on a dark addon background inside a white control.
+  .form-control::file-selector-button {
+    color: var(--gray-500);
   }
-}
 
-// Navs
+  // Floating labels sit inside the white controls.
+  .form-floating > label {
+    color: var(--gray-600);
+  }
 
-.breadcrumb a {
-  color: $white;
-}
+  // Navs
 
-.pagination {
-  a:hover {
+  .nav-tabs {
+    --nav-link-padding-x: 2rem;
+  }
+
+  .pagination a:hover {
     text-decoration: none;
   }
-}
 
-// Indicators
+  // Indicators
 
-.alert {
-  color: $white;
-  border: none;
+  // Darkly's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border: 0;
 
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
-  }
+    @if $enable-gradients {
+      background-image: linear-gradient(180deg, color-mix(in oklch, var(--white) 15%, var(--theme-bg)), var(--theme-bg));
+    }
 
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
     }
   }
-}
-
-.tooltip {
-  --bs-tooltip-bg: var(--bs-tertiary-bg);
-  --bs-tooltip-color: var(--bs-emphasis-color);
 }

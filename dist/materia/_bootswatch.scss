@@ -1,675 +1,274 @@
-// Materia 5.3.9
+// Materia 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Mixins
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-@mixin ripple($color) {
-  position: relative;
+  // Typography
 
-  &::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    margin-left: 0;
-    pointer-events: none;
-    content: "";
-    background-position: 50%;
-    background-size: 1000% 1000%;
-    border: none;
-    opacity: 0;
-    transition: background .5s, opacity 1s;
-    @include gradient-radial($color 10%, transparent 10.01%);
+  body,
+  input,
+  button {
+    letter-spacing: .1px;
   }
 
-  &:active::before {
-    background-size: 0 0;
-    opacity: .2;
-    transition: none;
+  // Navbar
+
+  .navbar {
+    border: 0;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
   }
 
-  &.disabled,
-  &[disabled] {
-    &::before {
-      display: none;
-    }
-  }
-}
+  // Inputs on dark and primary navbars are underlined in white.
+  .navbar[data-bs-theme="dark"],
+  .navbar.bg-primary {
+    .form-control {
+      color: var(--white);
+      box-shadow: inset 0 -1px 0 rgb(255 255 255 / 50%);
 
-@mixin btn($class,$bg,$color) {
-  .btn-#{$class} {
-    &:focus {
-      background-color: $bg;
-      box-shadow: 0 0 0 2px rgba(204, 204, 204, .5);
-    }
-
-    &:hover,
-    &:active:hover {
-      background-color: shade-color($bg, 12%);
-    }
-
-    &:active {
-      box-shadow: 2px 2px 4px rgba(0, 0, 0, .4);
-    }
-
-    @include ripple($color);
-  }
-
-  .btn-outline-#{$class} {
-    @include ripple($color);
-  }
-}
-
-.dropdown-toggle::after,
-.dropup .dropdown-toggle::after,
-.dropstart .dropdown-toggle::after,
-.dropend .dropdown-toggle::after {
-  border-width: 4px;
-}
-
-// Navbar
-
-.navbar {
-  border: none;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
-
-  &-brand {
-    font-size: 24px;
-  }
-
-  &-nav .nav-link {
-    padding-top: .9rem;
-    padding-bottom: .9rem;
-  }
-
-  &.bg-dark,
-  &.bg-primary {
-    input[type="search"],
-    input[type="text"],
-    input[type="password"],
-    input[type="email"],
-    input[type="number"],
-    input[type="tel"] {
-      color: $white;
-      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .5);
-
-      &:focus {
-        box-shadow: inset 0 -2px 0 $white;
+      &:focus-visible,
+      &:focus-within {
+        box-shadow: inset 0 -2px 0 var(--white);
       }
 
       &::placeholder {
-        color: rgba(255, 255, 255, .5);
-      }
-    }
-  }
-}
-
-// Buttons
-
-@include btn(primary, $primary, $white);
-@include btn(secondary, $secondary, $gray-500);
-@include btn(success, $success, $white);
-@include btn(info, $info, $white);
-@include btn(warning, $warning, $white);
-@include btn(danger, $danger, $white);
-@include btn(dark, $dark, $white);
-@include btn(light, $light, $white);
-
-.btn {
-  text-transform: uppercase;
-  border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
-  transition: color .4s, background-color .4s, border-color .4s, box-shadow .4s;
-
-  &-link {
-    color: $link-color;
-    box-shadow: none;
-
-    &:hover,
-    &:focus {
-      color: $link-hover-color;
-      text-decoration: $link-hover-decoration;
-      box-shadow: none;
-    }
-
-    &.disabled, // Although btn-link is intended for buttons, which want to look like link, I include here a.disable for the sake of consistency
-    &[disabled],
-    fieldset[disabled] & {
-      &:hover,
-      &:active:hover {
-        color: $btn-link-disabled-color;
-        text-decoration: none;
+        color: rgb(255 255 255 / 50%);
       }
     }
   }
 
-  &-secondary {
-    &.disabled,
-    &[disabled],
-    fieldset[disabled] & {
-      color: rgba(0, 0, 0, .4);
-      background-color: rgba(0, 0, 0, .1);
-      opacity: 1;
+  // Buttons
 
-      &:hover,
-      &:focus {
-        background-color: rgba(0, 0, 0, .1);
-      }
+  .btn,
+  .btn-solid,
+  .btn-outline,
+  .btn-subtle,
+  .btn-text,
+  .btn-link {
+    text-transform: uppercase;
+  }
+
+  // Raised, borderless buttons.
+  .btn,
+  .btn-solid,
+  .btn-outline {
+    border: 0;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+    transition: color .4s, background-color .4s, border-color .4s, box-shadow .4s;
+  }
+
+  .btn-solid {
+    &:hover {
+      --btn-hover-bg: color-mix(in oklch, var(--theme-bg), #000 12%);
+    }
+
+    &:active {
+      box-shadow: 2px 2px 4px rgb(0 0 0 / 40%);
     }
   }
 
-  &-outline-secondary {
-    color: $gray-300;
-    border-color: $gray-200;
-  }
-
-  &-warning {
-    color: $white;
-  }
-}
-
-.btn-group {
-  .btn + .btn,
-  .btn + .btn-group,
-  .btn-group + .btn,
-  .btn-group + .btn-group {
-    margin-left: 0;
-  }
-
-  &-vertical {
-    > .btn + .btn,
-    > .btn + .btn-group,
-    > .btn-group + .btn,
-    > .btn-group + .btn-group {
-      margin-top: 0;
-    }
-  }
-
-  .btn + .btn,
-  .btn + .btn-group > .dropdown-toggle {
-    box-shadow: 1px 1px 4px rgba(0, 0, 0, .4);
-  }
-}
-
-.border-secondary {
-  border: 1px solid #dfdfdf !important;
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-600 !important;
-}
-
-.link-secondary {
-  color: $gray-600 !important;
-  text-decoration-color: $gray-600 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
-  }
-}
-
-body,
-input,
-button {
-  letter-spacing: .1px;
-}
-
-p {
-  margin: 0 0 1em;
-}
-
-// Tables
-
-.table-hover {
-  > tbody > tr,
-  > tbody > tr > th,
-  > tbody > tr > td {
-    transition: background-color .2s, color .2s;
-  }
-}
-
-.thead-inverse th {
-  color: $white;
-  background-color: $primary;
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-.col-form-label {
-  font-size: 16px;
-
-  &-sm {
-    font-size: $font-size-sm;
-  }
-
-  &-lg {
-    font-size: $font-size-lg;
-  }
-}
-
-textarea,
-textarea.form-control,
-input.form-control,
-input[type="text"],
-input[type="password"],
-input[type="email"],
-input[type="number"],
-[type="text"].form-control,
-[type="password"].form-control,
-[type="email"].form-control,
-[type="tel"].form-control,
-[contenteditable].form-control {
-  box-shadow: inset 0 -1px 0 #ddd;
-  transition: box-shadow .2s;
-
-  &:focus {
-    box-shadow: inset 0 -2px 0 $primary;
-  }
-
-  &[disabled],
-  &[readonly] {
-    border-bottom: 1px dotted #ddd;
-    box-shadow: none;
-  }
-
-  &[disabled],
-  &[disabled]::placeholder {
-    color: #ddd;
-  }
-}
-
-select,
-select.form-control {
-  padding: .5rem 0;
-  appearance: none;
-  background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4'><path fill='#{$gray-600}' d='M8 0 4 4 0 0z'/></svg>"));
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: 8px 4px;
-  box-shadow: inset 0 -1px 0 #ddd;
-
-  &.input {
-    &-sm {
-      font-size: $font-size-sm;
-    }
-
-    &-lg {
-      font-size: $font-size-lg;
-    }
-  }
-
-  &:focus {
-    background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4'><path fill='#{$gray-900}' d='M8 0 4 4 0 0z'/></svg>"));
-    box-shadow: inset 0 -2px 0 $primary;
-  }
-
-  &[multiple] {
-    background: none;
-  }
-}
-
-.form-check-input {
-  width: 1.25em;
-  height: 1.25em;
-  margin-top: 1px;
-  border: 2px solid $gray-400;
-
-  :not(.form-check) > &:checked[type="radio"] {
-    background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='2' fill='#{$blue}' stroke='#{$white}'/></svg>")), var(--bs-gradient);
-    background-size: 1.8em;
-  }
-}
-
-.form-switch {
-  .form-check-input {
+  // Ripple: a circle of the text color that shrinks in on click.
+  .btn-solid:not(.btn-group-divider > *),
+  .btn-outline:not(.btn-group-divider > *) {
     position: relative;
-    height: .8em;
-    margin-top: .29em;
-    background-color: $gray-400;
-    background-image: none;
-    border: none;
-
-    &:focus {
-      box-shadow: none;
-    }
 
     &::before {
       position: absolute;
-      top: -.2em;
-      left: -.2em;
-      width: 1.2em;
-      height: 1.2em;
+      inset: 0;
+      display: block;
+      pointer-events: none;
       content: "";
-      background-color: $white;
-      border-radius: 50%;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
-      transition: left .15s ease-in-out;
+      background-image: radial-gradient(circle, currentcolor 10%, transparent 10.01%);
+      background-repeat: no-repeat;
+      background-position: 50%;
+      background-size: 1000% 1000%;
+      opacity: 0;
+      transition: background .5s, opacity 1s;
+    }
+
+    &:active::before {
+      background-size: 0 0;
+      opacity: .2;
+      transition: none;
+    }
+
+    &:disabled::before,
+    &.disabled::before {
+      display: none;
+    }
+  }
+
+  .btn-solid.theme-secondary {
+    &:disabled,
+    &.disabled {
+      color: rgb(0 0 0 / 40%);
+      background-color: rgb(0 0 0 / 10%);
+      opacity: 1;
+    }
+  }
+
+  .btn-group > [class*="btn-"] + [class*="btn-"] {
+    box-shadow: 1px 1px 4px rgb(0 0 0 / 40%);
+  }
+
+  // Materia's secondary border is white, so give the border utility a light
+  // gray instead.
+  .border-secondary {
+    border-color: light-dark(#dfdfdf, var(--gray-600)) !important;
+  }
+
+  // Tables
+
+  .table-hover > tbody > tr > * {
+    transition: box-shadow .2s, color .2s;
+  }
+
+  // Forms
+
+  // Inputs are drawn as an underline that thickens in the primary color on
+  // focus.
+  .form-control {
+    &:focus-visible,
+    &:focus-within {
+      outline: 0;
+      box-shadow: inset 0 -2px 0 var(--primary-base);
+    }
+
+    &:disabled,
+    &[readonly] {
+      border-bottom: 1px dotted light-dark(#ddd, var(--gray-700));
+      box-shadow: none;
+    }
+
+    &:disabled,
+    &:disabled::placeholder {
+      color: light-dark(#ddd, var(--gray-700));
+    }
+  }
+
+  .form-control-sm {
+    --control-padding-y: 0;
+    --control-padding-x: 0;
+  }
+
+  .form-control-lg {
+    --control-padding-y: 1.25rem;
+    --control-padding-x: 0;
+  }
+
+  select.form-control {
+    --control-padding-y: .5rem;
+    padding-inline-end: 1rem;
+  }
+
+  .check,
+  .radio {
+    border-width: 2px;
+  }
+
+  // Material switch: the knob is larger than the track and grows a halo on
+  // hover and focus.
+  .switch {
+    &::before {
+      box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
     }
 
     &::after {
       position: absolute;
-      top: -.2em;
-      left: -.2em;
+      inset-block-start: 50%;
+      inset-inline-start: var(--switch-padding);
       z-index: -1;
-      width: 1.2em;
-      height: 1.2em;
+      width: var(--switch-indicator-width);
+      height: var(--switch-indicator-height);
       content: "";
       border-radius: 50%;
-      box-shadow: 0 0 0 9px rgba(0, 0, 0, .05);
-      transition: left .15s ease-in-out, transform .15s ease-in-out, box-shadow .15s ease-in-out;
+      box-shadow: 0 0 0 9px rgb(0 0 0 / 5%);
+      transition: inset-inline-start .15s ease-in-out, transform .15s ease-in-out, box-shadow .15s ease-in-out;
       transform: scale(0);
+      translate: 0 -50%;
     }
 
-    &:hover:not(.disabled),
-    &:focus:not(.disabled) {
+    &:hover::after,
+    &:focus-within::after {
+      transform: scale(.9);
+    }
+
+    &:focus-within {
+      outline: 0;
 
       &::after {
-        transform: scale(.9);
+        box-shadow: 0 0 0 9px rgb(0 0 0 / 10%);
       }
     }
 
-    &:focus:not(.disabled) {
-      &::after {
-        box-shadow: 0 0 0 9px rgba(0, 0, 0, .1);
-      }
+    &:has(input:checked)::after {
+      inset-inline-start: calc(100% - var(--switch-indicator-width) - var(--switch-padding));
+      box-shadow: 0 0 0 9px color-mix(in oklch, var(--primary-base) 10%, transparent);
     }
 
-    &:checked {
-      background-color: rgba(33, 150, 243, .3);
+    &:has(input:checked):focus-within::after {
+      box-shadow: 0 0 0 9px color-mix(in oklch, var(--primary-base) 20%, transparent);
+    }
 
-      &::before {
-        left: calc(100% - .8em);
-        background-color: rgba(33, 150, 243, 1);
-      }
-
-      &::after {
-        left: calc(100% - .8em);
-        box-shadow: 0 0 0 9px rgba(33, 150, 243, .1);
-      }
-
-      &:hover:not(.disabled),
-      &:focus:not(.disabled) {
-        &::after {
-          transform: scale(.9);
-        }
-      }
-
-      &:focus:not(.disabled) {
-        &::after {
-          box-shadow: 0 0 0 9px rgba(33, 150, 243, .2);
-        }
-      }
+    &:has(input:disabled)::after {
+      display: none;
     }
   }
-}
 
-.form-check:not(.form-switch) {
-  .form-check-input {
-    &:checked[type="checkbox"] {
-      background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='#{$white}' stroke-width='2' d='m6 10 3 3 6-6'/></svg>")), var(--bs-gradient);
-      background-size: 1.6em;
-    }
-  }
-}
+  // Navs
 
-.has-warning {
-  input:not([type="checkbox"]),
-  .form-control,
-  input.form-control[readonly],
-  input[type="text"][readonly],
-  [type="text"].form-control[readonly],
-  input:not([type="checkbox"]):focus,
-  .form-control:focus {
-    border-bottom: none;
-    box-shadow: inset 0 -2px 0 $warning;
-  }
-}
+  .nav-tabs {
+    --nav-gap: 0;
 
-.has-danger {
-  input:not([type="checkbox"]),
-  .form-control,
-  input.form-control[readonly],
-  input[type="text"][readonly],
-  [type="text"].form-control[readonly],
-  input:not([type="checkbox"]):focus,
-  .form-control:focus {
-    border-bottom: none;
-    box-shadow: inset 0 -2px 0 $danger;
-  }
-}
-
-.has-success {
-  input:not([type="checkbox"]),
-  .form-control,
-  input.form-control[readonly],
-  input[type="text"][readonly],
-  [type="text"].form-control[readonly],
-  input:not([type="checkbox"]):focus,
-  .form-control:focus {
-    border-bottom: none;
-    box-shadow: inset 0 -2px 0 $success;
-  }
-}
-
-// Remove the Bootstrap feedback styles for input addons
-.input-group-addon {
-  .has-warning &,
-  .has-danger &,
-  .has-success & {
-    color: $input-color;
-    background-color: $input-group-addon-bg;
-    border-color: $input-group-addon-border-color;
-  }
-}
-
-.form-group-lg {
-  select,
-  select.form-control {
-    line-height: 1.5;
-  }
-}
-
-// Navs
-
-.nav-tabs {
-  .nav-item + .nav-item {
-    margin-left: 0;
-  }
-
-  .nav-link,
-  .nav-link:focus {
-    margin-right: 0;
-    color: var(--#{$prefix}body-color);
-    background-color: transparent;
-    border: none;
-    box-shadow: inset 0 -1px 0 #ddd;
-    transition: color .2s, box-shadow .2s;
-
-    &:hover {
-      color: $primary;
+    .nav-link {
+      color: var(--fg-body);
       background-color: transparent;
-      box-shadow: inset 0 -2px 0 $primary;
-    }
-  }
+      border: 0;
+      border-radius: 0;
+      box-shadow: inset 0 -1px 0 light-dark(#ddd, var(--gray-700));
+      transition: color .2s, box-shadow .2s;
 
-  .nav-link.active,
-  .nav-link.active:focus {
-    color: $primary;
-    border: none;
-    box-shadow: inset 0 -2px 0 $primary;
+      &:hover,
+      &.active {
+        color: light-dark(var(--primary-base), var(--primary-fg));
+        background-color: transparent;
+        box-shadow: inset 0 -2px 0 var(--primary-base);
+      }
 
-    &:hover {
-      color: $primary;
-      border: none;
-    }
-  }
-
-  .nav-link.disabled {
-    box-shadow: inset 0 -1px 0 #ddd;
-  }
-
-  &.nav-justified {
-    .nav-link,
-    .nav-link:hover,
-    .nav-link:focus,
-    .nav-link.active,
-    .nav-link.active:hover,
-    .nav-link.active:focus {
-      border: none;
-    }
-  }
-
-  .dropdown-menu {
-    margin-top: 0;
-  }
-}
-
-.dropdown-menu {
-  margin-top: 0;
-  border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
-}
-
-// Indicators
-
-.alert {
-  padding-right: 2.5rem;
-  border: none;
-
-  &,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    color: $white;
-  }
-
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($body-bg, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
+      &.disabled {
+        box-shadow: inset 0 -1px 0 light-dark(#ddd, var(--gray-700));
       }
     }
-  }
 
-  a:not(.btn),
-  .alert-link {
-    font-weight: 700;
-    color: $white;
-  }
-
-  &-secondary,
-  &-light {
-    &,
-    a:not(.btn),
-    .alert-link {
-      color: $body-color;
+    .menu {
+      margin-top: 0;
     }
   }
-}
 
-.badge {
-  &.bg-secondary,
-  &.bg-light {
-    color: $dark;
+  // Indicators
+
+  .alert {
+    border: 0;
   }
-}
 
-// Containers
+  // Materia's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
 
-.card {
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
-
-  &.border-primary,
-  &.border-secondary,
-  &.border-success,
-  &.border-info,
-  &.border-warning,
-  &.border-danger,
-  &.border-light,
-  &.border-dark {
-    border-width: 1px;
-  }
-}
-
-.list-group {
-  &-item-action.active {
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      color: $white;
+    @if $enable-gradients {
+      background-image: linear-gradient(180deg, color-mix(in oklch, var(--bg-body) 15%, var(--theme-bg)), var(--theme-bg));
     }
-  }
-}
 
-.modal-content {
-  border-radius: .2rem;
-  box-shadow: 0 6px 36px rgba(0, 0, 0, .3);
-}
-
-.modal,
-.toast,
-.offcanvas {
-  .btn-close {
-    background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$black}'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/></svg>"));
-  }
-}
-
-.popover {
-  border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
-}
-
-.carousel {
-  &-caption {
     h1,
     h2,
     h3,
@@ -678,13 +277,31 @@ select.form-control {
     h6 {
       color: inherit;
     }
-  }
-}
 
-@include color-mode(dark) {
-  .form-control,
-  .form-select,
-  .input-group-text {
-    color: var(--#{$prefix}body-color);
+    a:not([class*="btn"]),
+    .alert-link {
+      font-weight: var(--font-weight-bold);
+      color: inherit;
+    }
+  }
+
+  // Containers
+
+  // Cards have no border, unless a border color utility asks for one.
+  @each $color, $_ in $theme-colors {
+    .card.border-#{$color} {
+      --card-border-width: 1px;
+    }
+  }
+
+  .list-group-item.active {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
+    }
   }
 }

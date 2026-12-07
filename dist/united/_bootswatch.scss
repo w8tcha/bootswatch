@@ -1,64 +1,12 @@
-// United 5.3.9
+// United 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Indicators
-
-.badge {
-  &.bg-light {
-    color: $body-color;
-  }
-}
-
-// Tables
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
-  }
-}
+// United needs no rules of its own: its colors and font are set through
+// Bootstrap's tokens in _variables.scss.

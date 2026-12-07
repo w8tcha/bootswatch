@@ -1,91 +1,41 @@
-// Journal 5.3.9
+// Journal 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Tables
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
+  // Navbar
 
-// Navbar
-
-.navbar {
-  font-family: $headings-font-family;
-  font-size: 18px;
-  font-weight: $headings-font-weight;
-}
-
-.navbar-brand {
-  padding-top: .5rem;
-  font-size: inherit;
-  font-weight: $headings-font-weight;
-  text-transform: uppercase;
-}
-
-// Buttons
-
-.btn {
-  font-family: $headings-font-family;
-  font-weight: $headings-font-weight;
-
-  &-secondary,
-  &-warning {
-    color: $white;
+  .navbar {
+    font-family: var(--heading-font-family);
+    font-size: 18px;
+    font-weight: var(--heading-font-weight);
   }
-}
 
-// Navs
+  .navbar-brand {
+    padding-top: .5rem;
+    text-transform: uppercase;
+  }
 
-.pagination {
-  a:hover {
+  // Buttons
+
+  #{$btn-variant-selectors} {
+    --btn-font-weight: var(--heading-font-weight);
+    font-family: var(--heading-font-family);
+  }
+
+  // Navs
+
+  .pagination a:hover {
     text-decoration: none;
-  }
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
   }
 }

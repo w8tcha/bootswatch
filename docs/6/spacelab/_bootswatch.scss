@@ -1,0 +1,70 @@
+// Spacelab 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    .nav-link,
+    .navbar-brand {
+      text-shadow: -1px -1px 0 rgb(0 0 0 / 5%);
+      transition: color ease-in-out .2s;
+    }
+  }
+
+  // Colored navbars get the same glossy gradient as Spacelab's buttons.
+  @each $color, $_ in $theme-colors {
+    .navbar.bg-#{$color} {
+      background-image: linear-gradient(color-mix(in oklch, var(--#{$color}-bg), #fff 24%), var(--#{$color}-bg) 50%, color-mix(in oklch, var(--#{$color}-bg), #000 8%));
+      background-repeat: no-repeat;
+      border: 1px solid color-mix(in oklch, var(--#{$color}-bg), #000 20%);
+    }
+  }
+
+  // Buttons
+
+  // Solid buttons are glossy: a three-stop gradient of the button color with
+  // a darker border. Hover darkens the whole gradient.
+  .btn-solid {
+    --btn-gradient-color: var(--btn-bg, var(--bg-2));
+    text-shadow: -1px -1px 0 rgb(0 0 0 / 10%);
+    background-image: linear-gradient(color-mix(in oklch, var(--btn-gradient-color), #fff 24%), var(--btn-gradient-color) 50%, color-mix(in oklch, var(--btn-gradient-color), #000 8%));
+    background-repeat: no-repeat;
+    border-color: color-mix(in oklch, var(--btn-gradient-color), #000 20%);
+
+    &:hover {
+      --btn-gradient-color: var(--btn-hover-bg, var(--bg-3));
+    }
+
+    &:active,
+    &.active,
+    &.btn-check:has(input:checked) {
+      --btn-gradient-color: var(--btn-active-bg, var(--bg-3));
+    }
+  }
+
+  // Containers
+
+  .card,
+  .list-group-item {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
+    }
+  }
+}

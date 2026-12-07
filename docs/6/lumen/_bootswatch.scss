@@ -1,0 +1,167 @@
+// Lumen 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Lumen's raised look: a thick bottom border under the component.
+@mixin shadow($width: 4px) {
+  border-style: solid;
+  border-width: 0 1px $width;
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    @include shadow();
+    border-color: color-mix(in oklch, var(--fg-body) 10%, transparent);
+  }
+
+  @each $color, $value in $theme-colors {
+    .navbar.bg-#{$color} {
+      border-color: color-mix(in oklch, var(--#{$color}-bg), #000 10%);
+    }
+  }
+
+  // Buttons
+
+  #{$btn-variant-selectors} {
+    @include shadow();
+    text-transform: uppercase;
+
+    &:not(.disabled):hover {
+      margin-top: 1px;
+      border-bottom-width: 3px;
+    }
+
+    &:not(.disabled):active {
+      margin-top: 2px;
+      border-bottom-width: 2px;
+      box-shadow: none;
+    }
+  }
+
+  // Solid buttons keep their color on hover; the darker border does the work.
+  .btn-solid[class*="theme-"] {
+    --btn-border-color: color-mix(in oklch, var(--theme-bg), #000 10%);
+    --btn-hover-bg: var(--theme-bg);
+    --btn-hover-border-color: var(--btn-border-color);
+    --btn-active-bg: var(--theme-bg);
+    --btn-active-border-color: var(--btn-border-color);
+    --btn-disabled-border-color: var(--btn-border-color);
+  }
+
+  .btn-outline.theme-secondary {
+    --btn-color: var(--fg-3);
+  }
+
+  .btn-group-vertical > [class*="btn-"] + [class*="btn-"] {
+    &:hover {
+      margin-top: -1px;
+      border-top-width: 1px;
+    }
+
+    &:active {
+      margin-top: -1px;
+      border-top-width: 2px;
+    }
+  }
+
+  // Navs
+
+  .nav-tabs .nav-link {
+    color: var(--fg-body);
+
+    &,
+    &.disabled {
+      margin-top: 6px;
+      border-color: var(--nav-tabs-border-color);
+      transition: padding-bottom .2s ease-in-out, margin-top .2s ease-in-out, border-bottom .2s ease-in-out;
+    }
+
+    &:not(.disabled):hover,
+    &:not(.disabled):focus,
+    &.active {
+      padding-bottom: calc(var(--nav-link-padding-y) + 6px);
+      margin-top: 0;
+      color: var(--fg-body);
+      border-bottom-color: transparent;
+    }
+  }
+
+  .menu {
+    --menu-box-shadow: none;
+    @include shadow();
+    border-top-width: 1px;
+  }
+
+  .breadcrumb {
+    --breadcrumb-padding-y: .375rem;
+    --breadcrumb-padding-x: .75rem;
+    border-color: var(--border-color);
+    @include shadow();
+  }
+
+  .page-link {
+    top: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    @include shadow();
+
+    &:hover,
+    &:focus {
+      top: 1px;
+      text-decoration: none;
+      border-bottom-width: 3px;
+    }
+
+    &:active {
+      top: 2px;
+      border-bottom-width: 2px;
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    @include shadow();
+  }
+
+  // Lumen's alerts are solid; secondary keeps its dark text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border-color: color-mix(in oklch, var(--theme-bg), #000 10%);
+
+    a,
+    .alert-link {
+      font-weight: 400;
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  // Containers
+
+  .card,
+  .dialog,
+  .popover,
+  .toast {
+    @include shadow();
+    border-top-width: 1px;
+  }
+
+  .accordion-item:last-child,
+  .list-group-item:last-child {
+    @include shadow();
+  }
+}

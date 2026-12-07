@@ -1,0 +1,294 @@
+// Vapor 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Vapor is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
+}
+
+// Set to true for the retro grid floor behind the page.
+$outrun: false !default;
+
+// Neon glows. `$color` is any CSS color, including a `var()`.
+
+@function fade($color, $amount) {
+  @return color-mix(in srgb, #{$color} #{$amount}, transparent);
+}
+
+@mixin text-shadow($color) {
+  text-shadow: 0 0 1px fade($color, 60%), 0 0 3px fade($color, 50%), 0 0 .5rem fade($color, 30%), 0 0 2rem fade($color, 20%);
+}
+
+@mixin text-shadow-sm($color) {
+  text-shadow: 0 0 1px fade($color, 30%), 0 0 2px fade($color, 30%), 0 0 5px fade($color, 20%);
+}
+
+@mixin box-shadow($color) {
+  box-shadow: 0 0 2px fade($color, 90%), 0 0 4px fade($color, 40%), 0 0 1rem fade($color, 30%), 0 0 4rem fade($color, 10%);
+}
+
+@mixin box-shadow-lg($color) {
+  $tint: color-mix(in srgb, #{$color}, #fff 10%);
+  box-shadow: 0 0 2rem fade($tint, 40%), 0 0 8rem fade($tint, 30%);
+}
+
+@mixin header-shadow($color) {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    @include text-shadow($color);
+  }
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Body
+
+  body {
+    min-height: 100vh;
+    background-image: linear-gradient(#17082e 0%, var(--bg-body) 7%, var(--bg-body) 80%, #0c1f4c 100%);
+    @include text-shadow-sm(var(--fg-body));
+
+    @if $outrun {
+      position: relative;
+      overflow-x: hidden;
+
+      &::after {
+        position: absolute;
+        bottom: 0;
+        left: -50vw;
+        z-index: -1;
+        display: block;
+        width: 200vw;
+        height: 100vh;
+        content: "";
+        background-image: repeating-linear-gradient(fade(var(--blue-500), 60%) 0 1px, transparent 1px 100%), repeating-linear-gradient(90deg, fade(var(--blue-500), 60%) 0 1px, transparent 1px 100%);
+        background-size: 200px 200px;
+        transform: perspective(50vh) rotateX(50deg) translateY(-11.3vh) translateZ(10px);
+        transform-origin: center center;
+      }
+    }
+  }
+
+  // Typography
+
+  @include header-shadow(var(--cyan-500));
+
+  @each $color, $value in $theme-colors {
+    .fg-#{$color} {
+      @include text-shadow-sm(var(--#{$color}-base));
+    }
+  }
+
+  .fg-white {
+    @include text-shadow-sm(var(--white));
+    @include header-shadow(var(--white));
+  }
+
+  a {
+    @include text-shadow-sm(var(--link-color));
+  }
+
+  .blockquote-footer {
+    @include text-shadow-sm(var(--blockquote-footer-color));
+  }
+
+  hr {
+    border-top: 1px solid var(--primary-base);
+    @include box-shadow(var(--primary-base));
+    opacity: 1;
+  }
+
+  // Tables
+
+  table,
+  .table {
+    @include text-shadow-sm(var(--white));
+  }
+
+  // Buttons
+
+  .btn-solid[class*="theme-"],
+  .btn-outline[class*="theme-"] {
+    @include box-shadow(var(--theme-base));
+  }
+
+  // Vapor's dark buttons glow purple.
+  .btn-solid.theme-inverse,
+  .btn-outline.theme-inverse {
+    @include box-shadow(var(--primary-base));
+  }
+
+  .btn-solid[class*="theme-"] {
+    @include text-shadow-sm(var(--white));
+  }
+
+  .btn-outline {
+    --btn-color: var(--white);
+    --btn-border-width: 2px;
+    --btn-border-color: var(--theme-bg);
+  }
+
+  .btn-link {
+    box-shadow: none;
+    @include text-shadow(var(--fg-body));
+  }
+
+  // Navbars
+
+  @each $color, $value in $theme-colors {
+    .navbar.bg-#{$color} {
+      @include box-shadow(var(--#{$color}-base));
+    }
+  }
+
+  .navbar[data-bs-theme="dark"] {
+    &,
+    a {
+      @include text-shadow-sm(var(--white));
+    }
+
+    .navbar-brand {
+      @include text-shadow(var(--white));
+    }
+  }
+
+  .navbar[data-bs-theme="light"] {
+    &,
+    a {
+      @include text-shadow-sm(var(--black));
+    }
+
+    .navbar-brand {
+      @include text-shadow(var(--black));
+    }
+  }
+
+  // Navs
+
+  .nav-link.disabled,
+  .nav-link:disabled {
+    @include text-shadow-sm(var(--nav-link-disabled-color));
+  }
+
+  .nav-tabs .nav-link.active,
+  .nav-tabs .nav-item.show .nav-link {
+    @include text-shadow-sm(var(--secondary-base));
+  }
+
+  .nav-pills .nav-link.active,
+  .nav-pills .show > .nav-link {
+    @include box-shadow(var(--secondary-base));
+  }
+
+  .nav-underline .nav-link.active {
+    @include text-shadow-sm(var(--secondary-base));
+  }
+
+  .breadcrumb-link.active {
+    @include text-shadow-sm(var(--breadcrumb-link-active-color));
+  }
+
+  .page-link {
+    border-radius: var(--radius-5);
+
+    &.active,
+    .active > & {
+      @include box-shadow(var(--theme-bg, var(--secondary-base)));
+    }
+  }
+
+  // Forms
+
+  legend {
+    @include text-shadow(var(--fg-body));
+  }
+
+  .valid-feedback {
+    @include text-shadow-sm(var(--success-base));
+  }
+
+  .invalid-feedback {
+    @include text-shadow-sm(var(--danger-base));
+  }
+
+  // Indicators
+
+  // Vapor's alerts are solid and glow in their color.
+  .alert[class*="theme-"] {
+    color: var(--white);
+    background-color: var(--theme-bg);
+    @include text-shadow-sm(var(--white));
+    @include box-shadow-lg(var(--theme-bg));
+  }
+
+  .alert {
+    .alert-link,
+    a {
+      color: var(--white);
+    }
+
+    @include header-shadow(var(--white));
+  }
+
+  .progress {
+    overflow: visible;
+  }
+
+  .progress-bar {
+    @include box-shadow(var(--theme-bg, var(--primary-base)));
+  }
+
+  .tooltip-inner {
+    @include box-shadow-lg(var(--primary-base));
+  }
+
+  .dialog,
+  .popover,
+  .toast {
+    @include text-shadow-sm(var(--white));
+    @include header-shadow(var(--white));
+    @include box-shadow-lg(var(--primary-base));
+  }
+
+  // Containers
+
+  .list-group-item.active {
+    @include header-shadow(var(--white));
+  }
+
+  .card {
+    @include text-shadow-sm(var(--white));
+    @include header-shadow(var(--white));
+  }
+
+  @each $color, $value in $theme-colors {
+    .card.border-#{$color} {
+      @include box-shadow(var(--#{$color}-base));
+    }
+  }
+
+  .card.border-inverse {
+    @include box-shadow(var(--primary-base));
+  }
+}

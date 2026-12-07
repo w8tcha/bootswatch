@@ -25,29 +25,38 @@ There are a few different ways you can integrate Bootswatch into your project.
 
 Download the `bootstrap.min.css` file associated with a theme and replace
 Bootstrap's default stylesheet. You must still include Bootstrap's JavaScript
-file to have functional dropdowns, modals, etc.
+file to have functional menus, dialogs, etc. Bootstrap 6 ships its JavaScript as
+ES modules: load it with `<script type="module" src="bootstrap.bundle.min.js"></script>`.
 
 ### Via CDN
 
 You can use the themes via CDN at [jsDelivr](https://www.jsdelivr.com/package/npm/bootswatch).
 
-### Via Sass Imports
+### Via Sass
 
-If you're using [Sass](https://sass-lang.com/) (SCSS) in your project, you can
-import the `_variables.scss` and `_bootswatch.scss` files for a given theme.
-This method allows you to override theme variables.
+If you're using [Sass](https://sass-lang.com/) (SCSS) in your project, load the
+`_variables.scss` and `_bootswatch.scss` files for a given theme. Bootstrap 6
+uses the Sass module system: `_variables.scss` loads Bootstrap configured with
+the theme's settings, so you don't load Bootstrap yourself. Add `node_modules`
+to your Sass load paths.
 
 ```scss
-// Your variable overrides go here, e.g.:
-// $h1-font-size: 3rem;
-
-@import "~bootswatch/dist/[theme]/variables";
-@import "~bootstrap/scss/bootstrap";
-@import "~bootswatch/dist/[theme]/bootswatch";
+@use "bootswatch/dist/[theme]/variables";
+@use "bootswatch/dist/[theme]/bootswatch";
 ```
 
-Make sure to import Bootstrap's `bootstrap.scss` in between `_variables.scss`
-and `_bootswatch.scss`!
+To override the theme's settings, configure `_variables.scss`, e.g.:
+
+```scss
+@use "bootswatch/dist/[theme]/variables" with (
+  $root-tokens: (
+    --body-font-size: 1.0625rem
+  )
+);
+@use "bootswatch/dist/[theme]/bootswatch";
+```
+
+Bootswatch 6 needs Dart Sass 1.103 or newer, like Bootstrap 6.
 
 ### Via npm
 
@@ -100,9 +109,8 @@ Rails.application.config.assets.paths += Gem.loaded_specs["bootswatch"].load_pat
 And thus be able to import themes via Sass like so:
 
 ```scss
-@import "[theme]/variables";
-@import "~bootstrap/scss/bootstrap";
-@import "[theme]/bootswatch";
+@use "[theme]/variables";
+@use "[theme]/bootswatch";
 ```
 
 ### Via API
@@ -114,7 +122,7 @@ More info can be found on the [Help page](https://bootswatch.com/help/#api).
 
 Bootswatch is open source and you’re welcome to modify the themes.
 
-Each theme consists of two SASS files. `_variables.scss`, which is included by default in Bootstrap, allows you to customize the settings. `_bootswatch.scss` introduces more extensive structural changes.
+Each theme consists of two Sass files. `_variables.scss` configures Bootstrap's settings and design tokens (colors, fonts, component tokens) and loads Bootstrap. `_bootswatch.scss` introduces more extensive structural changes.
 
 Check out the [Help page](https://bootswatch.com/help/#customization) for more details on building your own theme.
 
@@ -126,7 +134,7 @@ It's through your contributions that Bootswatch will continue to improve. You ca
 
 * **Documentation:** If you'd like to fix a typo or beef up the docs, you can fork the project, make your changes, and submit a pull request.
 
-* **Code:** Make a fix and submit it as a pull request. When making changes, it's important to keep the CSS and SASS versions in sync. To do this, be sure to edit the SASS source files for the particular theme first, then run the  tasks `grunt swatch` to build the CSS.
+* **Code:** Make a fix and submit it as a pull request. When making changes, it's important to keep the CSS and SASS versions in sync. To do this, be sure to edit the SASS source files for the particular theme first, then run `npm run build` to build the CSS (or `npm run build -- [theme]` for one theme). `npm start` rebuilds a theme whenever its Sass changes and serves the docs on http://localhost:3000.
 
 * **Donation:** Donations are gratefully accepted via [GitHub](https://github.com/sponsors/thomaspark) and [PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=PU2DH4BMF9MWS&source=url).
 

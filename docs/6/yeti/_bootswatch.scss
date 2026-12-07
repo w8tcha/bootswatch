@@ -1,0 +1,114 @@
+// Yeti 6.0.0-alpha.2
+// Bootswatch
+
+@use "sass:map";
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    font-weight: 300;
+  }
+
+  // Menus in a primary navbar take its color.
+  .bg-primary .menu {
+    --menu-bg: var(--primary-bg);
+    --menu-border-color: color-mix(in oklch, var(--primary-bg), #000 10%);
+    --menu-item-color: rgb(255 255 255 / 70%);
+    --menu-item-hover-color: var(--white);
+    --menu-item-hover-bg: color-mix(in oklch, var(--primary-bg), #000 10%);
+    --menu-item-active-color: var(--white);
+    --menu-item-active-bg: color-mix(in oklch, var(--primary-bg), #000 10%);
+  }
+
+  // Buttons
+
+  // Solid buttons get a border a shade darker than their background.
+  .btn-solid[class*="theme-"] {
+    --btn-border-color: color-mix(in oklch, var(--theme-bg), #000 10%);
+  }
+
+  // A menu opened from a solid button in a button group takes its color.
+  .btn-group .menu {
+    border-top-width: 0;
+  }
+
+  @each $color in map.keys($theme-colors) {
+    .btn-group > .btn-solid.theme-#{$color} ~ .menu {
+      --menu-bg: var(--#{$color}-bg);
+      --menu-border-color: color-mix(in oklch, var(--#{$color}-bg), #000 10%);
+      --menu-item-color: var(--#{$color}-contrast);
+      --menu-item-hover-color: var(--#{$color}-contrast);
+      --menu-item-hover-bg: color-mix(in oklch, var(--#{$color}-bg), #000 16%);
+    }
+  }
+
+  // Typography
+
+  table,
+  label {
+    font-size: var(--font-size-sm);
+  }
+
+  // Navs
+
+  .menu {
+    --menu-border-color: light-dark(rgb(0 0 0 / 10%), var(--border-color-translucent));
+  }
+
+  .menu-item {
+    font-weight: 300;
+  }
+
+  .nav-pills .nav-link.active {
+    border-color: color-mix(in oklch, var(--primary-bg), #000 10%);
+  }
+
+  .breadcrumb {
+    font-weight: 300;
+    text-transform: uppercase;
+    border: 1px solid light-dark(rgb(0 0 0 / 10%), var(--border-color-translucent));
+  }
+
+  // Separate, slightly rounded page links.
+  .pagination {
+    font-weight: 300;
+
+    .page-link {
+      margin-inline: .1em;
+      border-radius: 3px;
+
+      &:hover,
+      &:focus {
+        text-decoration: none;
+      }
+    }
+  }
+
+  .list-group {
+    font-size: var(--font-size-sm);
+    font-weight: 300;
+  }
+
+  // Indicators
+
+  .alert {
+    font-size: var(--font-size-sm);
+    font-weight: 300;
+
+    .alert-link {
+      font-weight: 400;
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,147 +1,70 @@
-// Spacelab 5.3.9
+// Spacelab 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Mixins
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-@mixin btn-shadow($color) {
-  @include gradient-y-three-colors(tint-color($color, 24%), $color, 50%, shade-color($color, 8%));
-  filter: none;
-  border: 1px solid shade-color($color, 20%);
-}
+  // Navbar
 
-// Navbar
-
-.navbar {
-  .nav-link,
-  .navbar-brand {
-    text-shadow: -1px -1px 0 rgba(0, 0, 0, .05);
-    transition: color ease-in-out .2s;
-  }
-
-  @each $color, $value in $theme-colors {
-    &.bg-#{$color} {
-      @include btn-shadow($value);
-    }
-  }
-
-  &.bg-light {
+  .navbar {
     .nav-link,
     .navbar-brand {
-      text-shadow: 1px 1px 0 rgba(255, 255, 255, .1);
-    }
-
-    .navbar-brand {
-      color: $navbar-light-color;
-
-      &:hover {
-        color: $info;
-      }
+      text-shadow: -1px -1px 0 rgb(0 0 0 / 5%);
+      transition: color ease-in-out .2s;
     }
   }
-}
 
-// Buttons
-
-.btn {
-  text-shadow: -1px -1px 0 rgba(0, 0, 0, .1);
-
-  &-link {
-    text-shadow: none;
-  }
-}
-
-@each $color, $value in $theme-colors {
-  .btn-#{$color} {
-    @include btn-shadow($value);
+  // Colored navbars get the same glossy gradient as Spacelab's buttons.
+  @each $color, $_ in $theme-colors {
+    .navbar.bg-#{$color} {
+      background-image: linear-gradient(color-mix(in oklch, var(--#{$color}-bg), #fff 24%), var(--#{$color}-bg) 50%, color-mix(in oklch, var(--#{$color}-bg), #000 8%));
+      background-repeat: no-repeat;
+      border: 1px solid color-mix(in oklch, var(--#{$color}-bg), #000 20%);
+    }
   }
 
-  .btn-#{$color}:not(.disabled):hover {
-    @include btn-shadow(shade-color($value, 8%));
-  }
-}
+  // Buttons
 
-[class*="btn-outline-"] {
-  text-shadow: none;
-}
+  // Solid buttons are glossy: a three-stop gradient of the button color with
+  // a darker border. Hover darkens the whole gradient.
+  .btn-solid {
+    --btn-gradient-color: var(--btn-bg, var(--bg-2));
+    text-shadow: -1px -1px 0 rgb(0 0 0 / 10%);
+    background-image: linear-gradient(color-mix(in oklch, var(--btn-gradient-color), #fff 24%), var(--btn-gradient-color) 50%, color-mix(in oklch, var(--btn-gradient-color), #000 8%));
+    background-repeat: no-repeat;
+    border-color: color-mix(in oklch, var(--btn-gradient-color), #000 20%);
 
-// Indicators
+    &:hover {
+      --btn-gradient-color: var(--btn-hover-bg, var(--bg-3));
+    }
 
-.badge {
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-// Containers
-
-.card,
-.list-group-item {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    color: inherit;
-  }
-}
-
-// Tables
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-@include color-mode(dark) {
-  .popover {
-    --#{$prefix}popover-header-color: var(--#{$prefix}body-color);
-  }
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
+    &:active,
+    &.active,
+    &.btn-check:has(input:checked) {
+      --btn-gradient-color: var(--btn-active-bg, var(--bg-3));
+    }
   }
 
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
+  // Containers
 
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
+  .card,
+  .list-group-item {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
     }
   }
 }

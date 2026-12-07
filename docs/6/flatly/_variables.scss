@@ -1,0 +1,169 @@
+// Flatly 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Flatly's tokens:
+//   @use "bootswatch/dist/flatly/variables";
+//   @use "bootswatch/dist/flatly/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #2c3e50,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #e74c3c,
+    "orange": #fd7e14,
+    "yellow": #f39c12,
+    "green":  #18bc9c,
+    "teal":   #20c997,
+    "cyan":   #3498db,
+    "gray":   #b4bcc2
+  ) !default,
+
+  // Keep Flatly's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #ecf0f1,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #b4bcc2,
+    --gray-600: #95a5a6,
+    --gray-700: #7b8a8b,
+    --gray-800: #343a40,
+    --gray-900: #212529
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Flatly's navy primary needs much lighter text shades in dark mode.
+    "primary": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-500), var(--blue-200)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-100)),
+      "bg": var(--blue-500),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-800)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-700)),
+      "border": light-dark(var(--blue-300), var(--blue-400)),
+      "focus-ring": light-dark(color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)), color-mix(in oklch, var(--blue-300) 75%, var(--bg-body))),
+      "contrast": var(--white)
+    ),
+    // Flatly's yellow and blue are dark enough for white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Flatly's secondary is a solid mid gray with white text.
+    "secondary": (
+      "base": var(--gray-600),
+      "fg": light-dark(var(--gray-800), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": var(--gray-600),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-600) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Flatly's dark is a lighter slate gray.
+    "inverse": (
+      "base": var(--gray-700),
+      "fg": light-dark(var(--gray-700), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-700), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-700) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "Lato, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --link-color: light-dark(var(--success-base), var(--success-fg)),
+    --link-hover-color: color-mix(in oklch, var(--link-color) 80%, #000)
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $menu-tokens: (
+    --menu-item-color: light-dark(var(--gray-700), var(--gray-300)),
+    --menu-item-hover-color: var(--primary-contrast),
+    --menu-item-hover-bg: var(--primary-bg)
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-link-active-color: var(--success-fg)
+  ) !default,
+
+  $navbar-tokens: (
+    --navbar-padding-y: 1rem
+  ) !default,
+
+  $navbar-dark-tokens: (
+    --navbar-color: var(--white),
+    --navbar-hover-color: var(--success-base),
+    --navbar-active-color: var(--success-base),
+    --navbar-brand-color: var(--white),
+    --navbar-brand-hover-color: var(--success-base)
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-color: var(--white),
+    --pagination-bg: var(--success-base),
+    --pagination-border-width: 0,
+    --pagination-border-color: transparent,
+    --pagination-hover-color: var(--white),
+    --pagination-hover-bg: color-mix(in oklch, var(--success-base), #000 25%),
+    --pagination-hover-border-color: transparent,
+    --pagination-active-color: var(--white),
+    --pagination-active-bg: color-mix(in oklch, var(--success-base), #000 25%),
+    --pagination-active-border-color: transparent,
+    --pagination-disabled-color: var(--gray-200),
+    --pagination-disabled-bg: color-mix(in oklch, var(--success-base), #fff 30%),
+    --pagination-disabled-border-color: transparent
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-action-hover-bg: light-dark(var(--gray-200), var(--gray-800)),
+    --list-group-disabled-bg: light-dark(var(--gray-200), var(--gray-800))
+  ) !default,
+
+  $btn-close-tokens: (
+    --btn-close-opacity: .4,
+    --btn-close-hover-opacity: 1
+  ) !default
+);

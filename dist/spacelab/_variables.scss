@@ -1,65 +1,120 @@
-// Spacelab 5.3.9
+// Spacelab 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "spacelab" !default;
-
 //
-// Color system
-//
+// Loading this file loads Bootstrap configured with Spacelab's tokens:
+//   @use "bootswatch/dist/spacelab/variables";
+//   @use "bootswatch/dist/spacelab/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
 
-$white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #eee !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #999 !default;
-$gray-600: #777 !default;
-$gray-700: #495057 !default;
-$gray-800: #333 !default;
-$gray-900: #2d2d2d !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
 
-$blue:    #446e9b !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #e83e8c !default;
-$red:     #cd0200 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #d47500 !default;
-$green:   #3cb521 !default;
-$teal:    #20c997 !default;
-$cyan:    #3399f3 !default;
+  //
+  // Color system
+  //
 
-$primary:       $blue !default;
-$secondary:     $gray-500 !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-200 !default;
-$dark:          $gray-800 !default;
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #446e9b,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #cd0200,
+    "orange": #fd7e14,
+    "yellow": #d47500,
+    "green":  #3cb521,
+    "teal":   #20c997,
+    "cyan":   #3399f3,
+    "gray":   #999
+  ) !default,
 
-$min-contrast-ratio:   2.65 !default;
+  // Keep Spacelab's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #eee,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #999,
+    --gray-600: #777,
+    --gray-700: #495057,
+    --gray-800: #333,
+    --gray-900: #2d2d2d
+  ) !default,
 
-// Body
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Spacelab's yellow and cyan are dark enough for white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Spacelab's secondary is a solid mid gray with white text; its text
+    // color is the darker gray-700 so it stays readable.
+    "secondary": (
+      "base": var(--gray-500),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": var(--gray-500),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Spacelab's dark is gray-800.
+    "inverse": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-800), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-800), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-800) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
 
-$body-color:                $gray-600 !default;
+  // Spacelab's body text is a mid gray.
+  $theme-fgs: (
+    "body": light-dark(var(--gray-600), var(--gray-050))
+  ) !default,
 
-// Links
+  //
+  // Global tokens
+  //
 
-$link-color:                $info !default;
+  $root-tokens: (
+    --body-font-family: "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --heading-color: light-dark(var(--gray-900), var(--fg-body)),
+    --link-color: light-dark(var(--info-base), var(--info-fg))
+  ) !default,
 
-// Fonts
+  //
+  // Components
+  //
 
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:      "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
-$headings-color:              $gray-900 !default;
-
-// Tables
-
-$table-color:                 initial !default;
-
-// Navbar
-
-$navbar-light-hover-color:          $info !default;
-$navbar-light-active-color:         $info !default;
+  $navbar-tokens: (
+    --navbar-hover-color: light-dark(var(--info-base), var(--info-fg)),
+    --navbar-active-color: light-dark(var(--info-base), var(--info-fg))
+  ) !default
+);

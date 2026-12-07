@@ -1,0 +1,214 @@
+// Brite 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Tables
+
+  .table {
+    border: 2px solid var(--border-color);
+  }
+
+  // Themed tables and rows are filled with the solid theme color.
+  .table[class*="theme-"],
+  .table tr[class*="theme-"],
+  .table td[class*="theme-"],
+  .table th[class*="theme-"] {
+    --theme-fg: var(--theme-contrast);
+    --theme-bg-subtle: var(--theme-bg);
+  }
+
+  // Navbar
+
+  .navbar {
+    font-size: calc(var(--body-font-size) * 1.25);
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
+
+    &.fixed-top {
+      border-width: 0 0 2px;
+    }
+
+    &.fixed-bottom {
+      border-width: 2px 0 0;
+    }
+  }
+
+  .navbar-toggler {
+    --btn-border-color: currentcolor;
+    --btn-hover-border-color: currentcolor;
+  }
+
+  // Buttons
+
+  // Buttons are raised with a hard black offset shadow and press down on
+  // hover.
+  .btn-solid,
+  .btn-outline,
+  .btn-subtle,
+  .btn-text,
+  .btn-link {
+    margin: 3px 0 0 3px;
+    border-color: var(--border-color);
+    box-shadow: 3px 3px 0 0 var(--border-color);
+    transition: all .3s;
+    transform: translate(-3px, -3px);
+
+    &:hover {
+      box-shadow: none;
+      transform: translate(0, 0);
+    }
+  }
+
+  // Outline buttons are filled with the theme color and sit flat until
+  // hovered.
+  .btn-outline {
+    color: var(--theme-contrast, var(--fg-body));
+    background-color: var(--theme-bg, var(--bg-body));
+    box-shadow: none;
+    transform: translate(0, 0);
+
+    &:hover {
+      box-shadow: 3px 3px 0 0 var(--border-color);
+      transform: translate(-3px, -3px);
+    }
+  }
+
+  // Pressed buttons sit flat. This comes after the outline rules so it wins
+  // over their hover state.
+  :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-link) {
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      box-shadow: none;
+      transform: translate(0, 0);
+    }
+  }
+
+  .btn-group,
+  .btn-group-vertical {
+    > [class*="btn-"] {
+      margin-left: 0;
+
+      &:hover,
+      &:active,
+      &:focus,
+      &.active,
+      &.btn-check:has(input:checked) {
+        z-index: 0;
+      }
+    }
+  }
+
+  // Typography
+
+  a:not([class*="btn"]) {
+    font-weight: var(--font-weight-medium);
+  }
+
+  // Forms
+
+  .check,
+  .radio {
+    border-width: var(--border-width);
+  }
+
+  .form-range-input {
+    &::-webkit-slider-runnable-track {
+      border: 2px solid var(--border-color);
+    }
+
+    &::-moz-range-track {
+      border: 2px solid var(--border-color);
+    }
+  }
+
+  // Navs
+
+  .nav:not(.nav-tabs, .nav-pills) .nav-link.active {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .nav-tabs {
+    gap: 4px;
+    padding: .4rem .4rem calc(.4rem + 2px);
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-7);
+    box-shadow: none;
+
+    .nav-link {
+      border: 2px solid transparent;
+      border-radius: var(--radius-5);
+
+      &.active,
+      &:hover {
+        border-color: var(--border-color);
+      }
+    }
+  }
+
+  .tab-content {
+    padding: 1rem;
+    margin-top: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-7);
+  }
+
+  .nav-pills {
+    gap: 4px;
+    font-weight: var(--font-weight-medium);
+
+    .nav-link {
+      border: 2px solid var(--border-color);
+    }
+  }
+
+  .breadcrumb {
+    padding: .25rem;
+    font-weight: var(--font-weight-medium);
+    border: 2px solid var(--border-color);
+  }
+
+  .menu-header {
+    font-weight: var(--font-weight-bold);
+  }
+
+  // Themed list group items are filled with the solid theme color.
+  .list-group-item[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border-color: var(--border-color);
+  }
+
+  // Indicators
+
+  .alert {
+    border-color: var(--border-color);
+    box-shadow: 3px 3px 0 0 var(--border-color);
+  }
+
+  // Themed alerts are filled with the solid theme color.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+
+    .alert-link {
+      color: inherit;
+    }
+  }
+
+  .progress {
+    border: 2px solid var(--border-color);
+  }
+
+  .progress-bar {
+    border-right: 2px solid var(--border-color);
+  }
+}

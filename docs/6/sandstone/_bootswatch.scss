@@ -1,0 +1,116 @@
+// Sandstone 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Sandstone's small uppercase labels, used on navs, buttons and menus.
+@mixin sandstone {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  text-transform: uppercase;
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    .nav-link {
+      @include sandstone();
+    }
+
+    .form-control {
+      border: 0;
+    }
+  }
+
+  // Buttons
+
+  #{$btn-variant-selectors} {
+    @include sandstone();
+
+    &:hover {
+      border-color: transparent;
+    }
+  }
+
+  // Navs
+
+  .nav-tabs {
+    --nav-link-color: light-dark(var(--gray-600), var(--gray-300));
+    --nav-link-hover-color: light-dark(var(--gray-600), var(--gray-300));
+
+    .nav-link {
+      @include sandstone();
+    }
+
+    // Inactive tabs sit on a light, bordered background.
+    .nav-link:not(.active) {
+      background-color: light-dark(var(--gray-200), var(--bg-2));
+      border-color: light-dark(var(--gray-300), var(--gray-700));
+    }
+  }
+
+  .nav-pills {
+    --nav-link-color: light-dark(var(--gray-600), var(--gray-300));
+    --nav-link-hover-color: light-dark(var(--gray-600), var(--gray-300));
+    --nav-link-hover-bg: light-dark(var(--gray-200), var(--gray-800));
+
+    .nav-link {
+      @include sandstone();
+    }
+
+    .nav-link.active,
+    .nav-link:hover,
+    .nav-link:focus {
+      border-color: light-dark(var(--gray-300), var(--gray-700));
+    }
+  }
+
+  .breadcrumb {
+    @include sandstone();
+    border: 1px solid light-dark(var(--gray-300), var(--gray-700));
+  }
+
+  .pagination {
+    .page-link {
+      @include sandstone();
+    }
+
+    a:hover {
+      text-decoration: none;
+    }
+  }
+
+  .menu-item {
+    @include sandstone();
+  }
+
+  // Indicators
+
+  // Sandstone's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border-color: var(--theme-bg);
+
+    a:not([class*="btn"]),
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  .tooltip {
+    @include sandstone();
+  }
+}

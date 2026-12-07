@@ -1,265 +1,154 @@
-// Zephyr 5.3.9
+// Zephyr 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Navbar
+$zephyr-box-shadow: 0 1px 2px rgb(0 0 0 / 5%) !default;
+$zephyr-box-shadow-lg: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 6%) !default;
 
-.navbar {
-  font-size: $font-size-sm;
-  font-weight: 500;
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-  .nav-item {
-    margin-right: .5rem;
-    margin-left: .5rem;
-  }
+  // Navbar
 
-  .navbar-nav {
-    .nav-link {
-      border-radius: $border-radius;
+  .navbar {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+
+    .nav-item {
+      margin-inline: .5rem;
+    }
+
+    // Nav links sit on a faint highlight when hovered and active.
+    .navbar-nav {
+      --nav-link-hover-bg: rgb(0 0 0 / 3%);
+      --nav-link-active-bg: rgb(0 0 0 / 5%);
+    }
+
+    &[data-bs-theme="dark"] .navbar-nav {
+      --nav-link-hover-bg: rgb(255 255 255 / 10%);
+      --nav-link-active-bg: rgb(0 0 0 / 50%);
     }
   }
-}
 
-.navbar-dark {
-  .navbar-nav {
-    .nav-link {
-      &:hover {
-        background-color: rgba(255, 255, 255, .1);
-      }
+  // Buttons
 
-      &.active {
-        background-color: rgba(0, 0, 0, .5);
-      }
+  @if $enable-shadows {
+    .btn-solid,
+    .btn-outline {
+      box-shadow: $zephyr-box-shadow;
     }
   }
-}
 
-.navbar-light {
-  .navbar-nav {
-    .nav-link {
-      &:hover {
-        background-color: rgba(0, 0, 0, .03);
-      }
-
-      &.active {
-        background-color: rgba(0, 0, 0, .05);
-      }
-    }
-  }
-}
-
-.navbar-nav {
-  --bs-nav-link-padding-x: .5rem;
-}
-
-// Buttons
-
-.btn-secondary,
-.btn-light,
-.btn-outline-secondary,
-.btn-outline-light {
-  --#{$prefix}btn-color: #{$gray-900};
-
-  &:disabled,
-  &.disabled {
-    border: 1px solid shade-color($secondary, 10%);
-  }
-}
-
-.btn-secondary,
-.btn-outline-secondary {
-  border-color: shade-color($secondary, 10%);
-
-  &:hover,
-  &:active {
-    background-color: shade-color($secondary, 10%);
-    border-color: shade-color($secondary, 10%);
-  }
-}
-
-.btn-light,
-.btn-outline-light {
-  border-color: shade-color($light, 10%);
-
-  &:hover,
-  &:active {
-    background-color: shade-color($light, 10%);
-    border-color: shade-color($light, 10%);
-  }
-}
-
-@include color-mode(dark) {
-  .btn-outline-secondary {
-    --#{$prefix}btn-color: #{$secondary};
-  }
-
-  .btn-outline-light {
-    --#{$prefix}btn-color: #{$light};
-  }
-}
-
-// Tables
-
-.table {
-  font-size: $font-size-sm;
-  box-shadow: $box-shadow-lg;
-}
-
-thead th {
-  font-size: $font-size-sm;
-  text-transform: uppercase;
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-.input-group-text {
-  box-shadow: $box-shadow;
-}
-
-// Navs
-
-.nav-tabs {
-  font-weight: 500;
-
-  .nav-link {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    border-width: 0 0 1px;
-  }
-
-  .nav-link.active,
-  .nav-item.show .nav-link {
-    box-shadow: inset 0 -2px 0 $primary;
-  }
-}
-
-.nav-pills {
-  font-weight: 500;
-}
-
-.pagination {
-  font-size: $font-size-sm;
-  font-weight: 500;
-
-  .page-link {
-    box-shadow: $box-shadow;
-  }
-}
-
-.breadcrumb {
-  font-size: $font-size-sm;
-  font-weight: 500;
-  border: 1px solid var(--bs-secondary-bg);
-  border-radius: $border-radius;
-  box-shadow: $box-shadow;
-
-  &-item {
-    padding: 1rem .5rem 1rem 0;
-  }
-}
-
-.breadcrumb-item + .breadcrumb-item::before {
-  padding-right: 1rem;
-}
-
-// Indicators
-
-.alert {
-  .btn-close {
-    color: inherit;
-  }
-}
-
-.badge {
-  &.bg-secondary,
-  &.bg-light {
-    color: $gray-900;
-  }
-}
-
-// Containers
-
-.list-group-item,
-.card {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  .h1,
-  .h2,
-  .h3,
-  .h4,
-  .h5,
-  .h6 {
-    color: inherit;
-  }
-}
-
-.list-group {
-  box-shadow: $box-shadow-lg;
-}
-
-.card {
-  box-shadow: $box-shadow-lg;
-}
-
-.modal-footer {
-  background-color: var(--bs-tertiary-bg);
-}
-
-.modal-content {
-  box-shadow: $box-shadow-lg;
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-600 !important;
-}
-
-.link-secondary {
-  color: $gray-600 !important;
-  text-decoration-color: $gray-600 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
+  // Secondary buttons darken their white on hover.
+  .btn-solid.theme-secondary,
+  .btn-outline.theme-secondary {
     &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
+    &:active,
+    &.active {
+      --btn-hover-color: var(--gray-900);
+      --btn-hover-bg: light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600));
+      --btn-hover-border-color: light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600));
+      --btn-active-color: var(--gray-900);
+      --btn-active-bg: light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600));
+      --btn-active-border-color: light-dark(color-mix(in oklch, var(--white), #000 10%), var(--gray-600));
     }
+  }
+
+  // Tables
+
+  .table {
+    font-size: var(--font-size-sm);
+    box-shadow: $zephyr-box-shadow-lg;
+  }
+
+  thead th {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+  }
+
+  th {
+    font-weight: 500;
+  }
+
+  // Forms
+
+  .input-group-text {
+    box-shadow: $zephyr-box-shadow;
+  }
+
+  // Navs
+
+  .nav-tabs {
+    font-weight: 500;
+
+    .nav-link {
+      padding-block: 1rem;
+      border-width: 0 0 1px;
+    }
+
+    .nav-link.active,
+    .nav-item.show .nav-link {
+      box-shadow: inset 0 -2px 0 var(--primary-base);
+    }
+  }
+
+  .nav-pills {
+    font-weight: 500;
+  }
+
+  .pagination {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+
+    .page-link {
+      box-shadow: $zephyr-box-shadow;
+    }
+  }
+
+  .breadcrumb {
+    --breadcrumb-link-padding-y: 1rem;
+    --breadcrumb-divider-margin-x: .5rem;
+    padding-inline: .5rem;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    border: 1px solid var(--bg-2);
+    border-radius: var(--radius-4);
+    box-shadow: $zephyr-box-shadow;
+  }
+
+  // Containers
+
+  .list-group-item,
+  .card {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+      color: inherit;
+    }
+  }
+
+  .list-group {
+    box-shadow: $zephyr-box-shadow-lg;
+  }
+
+  .dialog-footer {
+    background-color: var(--bg-1);
   }
 }

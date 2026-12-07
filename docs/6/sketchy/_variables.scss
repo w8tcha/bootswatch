@@ -1,0 +1,280 @@
+// Sketchy 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Sketchy's tokens:
+//   @use "bootswatch/dist/sketchy/variables";
+//   @use "bootswatch/dist/sketchy/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+// Sketchy draws its outlines in dark gray ink, which turns light in dark mode.
+$ink: light-dark(var(--gray-800), var(--gray-100)) !default;
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (success is green, danger
+  // is red, and so on).
+  $colors: (
+    "blue":   #007bff,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #dc3545,
+    "orange": #fd7e14,
+    "yellow": #ffc107,
+    "green":  #28a745,
+    "teal":   #20c997,
+    "cyan":   #17a2b8,
+    "gray":   #aaa
+  ) !default,
+
+  // Keep Sketchy's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #f7f7f9,
+    --gray-300: #dee2e6,
+    --gray-400: #ccc,
+    --gray-500: #aaa,
+    --gray-600: #868e96,
+    --gray-700: #555,
+    --gray-800: #333,
+    --gray-900: #212529
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Sketchy's primary is the dark gray ink. In dark mode it turns light,
+    // with black text.
+    "primary": (
+      "base": $ink,
+      "fg": $ink,
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": $ink,
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": $ink,
+      "focus-ring": color-mix(in oklch, $ink 25%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--black))
+    ),
+    // Sketchy's yellow and cyan take white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Sketchy's secondary is a solid mid-dark gray with white text.
+    "secondary": (
+      "base": var(--gray-700),
+      "fg": light-dark(var(--gray-700), var(--gray-300)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": var(--gray-700),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-700), var(--gray-300)),
+      "focus-ring": color-mix(in oklch, var(--gray-700) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Sketchy's dark is the same gray as its secondary.
+    "inverse": (
+      "base": var(--gray-700),
+      "fg": light-dark(var(--gray-700), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-700), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-700), var(--white)),
+      "focus-ring": color-mix(in oklch, var(--gray-700) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $radius: 25px !default,
+
+  $root-tokens: (
+    --body-font-family: "Neucha, -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    --body-font-weight: 700,
+    --border-width: 2px
+  ) !default,
+
+  $type-tokens: (
+    --heading-font-family: "'Cabin Sketch', cursive"
+  ) !default,
+
+  $blockquote-tokens: (
+    --blockquote-footer-color: $ink
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $table-tokens: (
+    --table-border-color: $ink
+  ) !default,
+
+  $button-tokens: (
+    --btn-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px"
+  ) !default,
+
+  $form-control-tokens: (
+    --control-border-color: $ink,
+    --control-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px",
+    --control-disabled-border-color: var(--gray-600)
+  ) !default,
+
+  $check-tokens: (
+    --check-bg: transparent,
+    --check-border-color: $ink,
+    --check-border-radius: "2px 8px 2px 4px / 5px 3px",
+    // A hand-drawn cross instead of a tick.
+    --check-icon-checked: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='black' stroke-linecap='round' stroke-width='2.5' d='M5 4.5c3 3.5 6.5 7.5 10 11.5M15.5 5c-3.5 3-7 7-10.5 10'/%3e%3c/svg%3e"),
+    --check-checked-bg: transparent,
+    --check-checked-border-color: $ink,
+    --check-disabled-bg: transparent
+  ) !default,
+
+  $radio-tokens: (
+    --radio-bg: transparent,
+    --radio-border-color: $ink,
+    --radio-checked-bg: $ink,
+    --radio-checked-border-color: $ink,
+    --radio-disabled-bg: transparent
+  ) !default,
+
+  $switch-tokens: (
+    --switch-width: 2.25rem,
+    --switch-bg: transparent,
+    --switch-border-color: $ink,
+    --switch-indicator-bg: var(--bg-body),
+    --switch-checked-bg: transparent,
+    --switch-checked-border-color: $ink,
+    --switch-checked-indicator-bg: $ink,
+    --switch-disabled-bg: transparent
+  ) !default,
+
+  $menu-tokens: (
+    --menu-border-color: $ink,
+    --menu-border-radius: "555px 25px 25px / 25px 25px 25px 555px",
+    --menu-divider-bg: $ink,
+    --menu-item-hover-color: var(--primary-contrast),
+    --menu-item-hover-bg: var(--primary-bg)
+  ) !default,
+
+  $nav-tabs-tokens: (
+    --nav-tabs-border-color: $ink,
+    --nav-tabs-link-hover-border-color: $ink,
+    --nav-tabs-link-active-border-color: $ink
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-border-color: $ink,
+    --pagination-hover-color: var(--primary-contrast),
+    --pagination-hover-bg: var(--primary-bg),
+    --pagination-hover-border-color: $ink,
+    --pagination-disabled-color: var(--gray-400),
+    --pagination-disabled-border-color: $ink
+  ) !default,
+
+  $card-tokens: (
+    --card-border-color: $ink,
+    --card-border-radius: "5px / 25px 25px 25px 5px",
+    // Sketchy's radii use `/`, which calc() cannot subtract from; the inner
+    // radius is set by hand.
+    --card-inner-border-radius: 3px
+  ) !default,
+
+  $popover-tokens: (
+    --popover-border-color: $ink,
+    --popover-border-radius: "45px 85px 15px 25px / 15px 10px 35px 555px",
+    --popover-inner-border-radius: 3px
+  ) !default,
+
+  $tooltip-tokens: (
+    --tooltip-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px"
+  ) !default,
+
+  $badge-tokens: (
+    --badge-padding-y: .5em,
+    --badge-padding-x: 1.2em,
+    --badge-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px"
+  ) !default,
+
+  $alert-tokens: (
+    --alert-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px"
+  ) !default,
+
+  $toast-tokens: (
+    --toast-border-color: $ink,
+    --toast-border-radius: "10px 10px 15px 5px / 5px 15px",
+    --toast-header-color: light-dark(var(--gray-800), var(--fg-body)),
+    --toast-header-border-color: $ink
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-border-color: $ink,
+    --dialog-border-radius: "15px 5px 5px 25px / 5px 25px 25px 5px",
+    --dialog-inner-border-radius: 3px,
+    --dialog-header-border-color: $ink,
+    --dialog-footer-border-color: $ink
+  ) !default,
+
+  $progress-tokens: (
+    --progress-bg: light-dark(var(--white), var(--gray-700)),
+    --progress-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px",
+    --progress-bar-bg: var(--gray-400)
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-border-color: $ink,
+    --list-group-border-radius: "45px 15px 35px 5px / 15px 5px 15px 65px",
+    --list-group-action-color: light-dark(var(--gray-800), var(--fg-body)),
+    --list-group-action-hover-color: light-dark(var(--gray-800), var(--fg-body)),
+    --list-group-action-hover-bg: light-dark(var(--gray-300), var(--bg-3)),
+    --list-group-active-color: var(--primary-contrast),
+    --list-group-active-bg: var(--primary-bg),
+    --list-group-active-border-color: $ink
+  ) !default,
+
+  $breadcrumb-tokens: (
+    --breadcrumb-padding-y: .375rem,
+    --breadcrumb-padding-x: .75rem,
+    --breadcrumb-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px",
+    --breadcrumb-divider-color: $ink
+  ) !default,
+
+  $thumbnail-tokens: (
+    --thumbnail-border-radius: "255px 25px 225px 25px / 25px 225px 25px 255px"
+  ) !default,
+
+  $btn-close-tokens: (
+    --btn-close-color: currentcolor,
+    --btn-close-opacity: 1,
+    --btn-close-hover-opacity: 1,
+    --btn-close-focus-opacity: 1
+  ) !default
+);

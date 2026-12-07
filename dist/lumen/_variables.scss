@@ -1,98 +1,151 @@
-// Lumen 5.3.9
+// Lumen 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "lumen" !default;
-
 //
-// Color system
-//
+// Loading this file loads Bootstrap configured with Lumen's tokens:
+//   @use "bootswatch/dist/lumen/variables";
+//   @use "bootswatch/dist/lumen/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
 
-$white:    #fff !default;
-$gray-100: #f6f6f6 !default;
-$gray-200: #f0f0f0 !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #adb5bd !default;
-$gray-600: #999 !default;
-$gray-700: #555 !default;
-$gray-800: #333 !default;
-$gray-900: #222 !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
 
-$blue:    #158cba !default;
-$indigo:  #6610f2 !default;
-$purple:  #6f42c1 !default;
-$pink:    #e83e8c !default;
-$red:     #ff4136 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #ff851b !default;
-$green:   #28b62c !default;
-$teal:    #20c997 !default;
-$cyan:    #75caeb !default;
+  //
+  // Color system
+  //
 
-$primary:       $blue !default;
-$secondary:     $gray-200 !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-700 !default;
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #158cba,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #ff4136,
+    "orange": #fd7e14,
+    "yellow": #ff851b,
+    "green":  #28b62c,
+    "teal":   #20c997,
+    "cyan":   #75caeb,
+    "gray":   #adb5bd
+  ) !default,
 
-$min-contrast-ratio:   1.75 !default;
+  // Keep Lumen's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f6f6f6,
+    --gray-200: #f0f0f0,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #adb5bd,
+    --gray-600: #999,
+    --gray-700: #555,
+    --gray-800: #333,
+    --gray-900: #222
+  ) !default,
 
-// Prefix for :root CSS variables
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Lumen's orange "yellow" and light blue take white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-700), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Lumen's secondary is a solid light gray with dark text.
+    "secondary": (
+      "base": var(--gray-200),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": light-dark(var(--gray-200), var(--gray-700)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-300), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--gray-900), var(--white))
+    ),
+    // Lumen's dark is a mid gray.
+    "inverse": (
+      "base": var(--gray-700),
+      "fg": light-dark(var(--gray-700), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-700), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-700) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
 
-$variable-prefix:             bs- !default; // Deprecated in v5.2.0 for the shorter `$prefix`
-$prefix:                      $variable-prefix !default;
+  //
+  // Global tokens
+  //
 
-// Fonts
+  $root-tokens: (
+    --body-font-family: "'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'"
+  ) !default,
 
-// stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:      "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !default;
+  //
+  // Components
+  //
 
-// Tables
+  $button-tokens: (
+    --btn-font-weight: var(--font-weight-bold)
+  ) !default,
 
-$table-color:                 initial !default;
+  $blockquote-tokens: (
+    --blockquote-footer-color: var(--gray-600)
+  ) !default,
 
-$table-bg-scale:              0% !default;
+  $form-control-tokens: (
+    --control-box-shadow: inset 0 2px 0 rgb(0 0 0 / 7.5%)
+  ) !default,
 
-// Buttons
+  $menu-tokens: (
+    --menu-item-color: var(--fg-3)
+  ) !default,
 
-$btn-font-weight:             700 !default;
+  $nav-tokens: (
+    --nav-link-color: var(--link-color)
+  ) !default,
 
-// Dropdowns
+  $pagination-tokens: (
+    --pagination-color: light-dark(var(--gray-700), var(--fg-body)),
+    --pagination-bg: light-dark(var(--gray-100), var(--gray-800)),
+    --pagination-hover-color: light-dark(var(--gray-700), var(--fg-body)),
+    --pagination-hover-bg: light-dark(var(--gray-100), var(--gray-800)),
+    --pagination-active-border-color: color-mix(in oklch, var(--primary-bg), #000 5%),
+    --pagination-disabled-color: var(--gray-600),
+    --pagination-disabled-bg: light-dark(var(--gray-100), var(--gray-800))
+  ) !default,
 
-$dropdown-link-color:         var(--#{$prefix}tertiary-color) !default;
+  $breadcrumb-tokens: (
+    --breadcrumb-bg: light-dark(var(--gray-100), var(--gray-800)),
+    --breadcrumb-border-radius: .25rem
+  ) !default,
 
-// Navs
+  $dialog-tokens: (
+    --dialog-border-color: light-dark(rgb(0 0 0 / 10%), var(--border-color-translucent))
+  ) !default,
 
-$nav-link-color:                    var(--#{$prefix}link-color) !default;
-
-// Pagination
-
-$pagination-color:                  $gray-700 !default;
-$pagination-bg:                     var(--#{$prefix}tertiary-bg) !default;
-$pagination-border-color:           var(--#{$prefix}border-color) !default;
-$pagination-hover-color:            $pagination-color !default;
-$pagination-hover-bg:               $pagination-bg !default;
-$pagination-active-border-color:    darken($primary, 5%) !default;
-$pagination-disabled-color:         $gray-600 !default;
-$pagination-disabled-bg:            $pagination-bg !default;
-
-// Breadcrumbs
-
-$breadcrumb-padding-y:              .375rem !default;
-$breadcrumb-padding-x:              .75rem !default;
-$breadcrumb-bg:                     $pagination-bg !default;
-$breadcrumb-border-radius:          .25rem !default;
-
-// Modals
-
-$modal-content-border-color:        rgba($black, .1) !default;
-
-// Close
-
-$btn-close-color:            $white !default;
-$btn-close-opacity:          .4 !default;
-$btn-close-hover-opacity:    1 !default;
+  $btn-close-tokens: (
+    --btn-close-opacity: .4,
+    --btn-close-hover-opacity: 1
+  ) !default
+);

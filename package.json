@@ -1,7 +1,7 @@
 {
   "name": "@w8tcha/bootswatch",
   "description": "Bootswatch is a collection of themes for Bootstrap.",
-  "version": "5.3.9",
+  "version": "6.0.0-alpha.2",
   "author": "Thomas Park",
   "homepage": "https://bootswatch.com",
   "license": "MIT",
@@ -13,36 +13,30 @@
     "url": "https://github.com/thomaspark/bootswatch/issues"
   },
   "scripts": {
-    "build": "grunt swatch",
-    "docs": "grunt docs",
-    "htmllint": "grunt htmllint",
+    "build": "node build/build.mjs",
+    "docs": "node build/build.mjs --docs && node build/pages.mjs",
+    "htmllint": "node build/htmllint.mjs",
     "stylelint": "stylelint \"dist/**/*.scss\"",
-    "release": "grunt release",
-    "test": "npm run stylelint"
+    "release": "npm run build && npm run docs",
+    "test": "npm run stylelint",
+    "start": "node build/build.mjs --watch",
+    "pages": "node build/pages.mjs"
   },
   "files": [
     "dist/**/*.{css,scss,map}"
   ],
   "devDependencies": {
-    "@lodder/grunt-postcss": "^3.1.1",
     "autoprefixer": "^10.7.0",
-    "bootstrap": "^5.3.9",
+    "bootstrap": "6.0.0-alpha.2",
     "bootstrap-icons": "^1.13.2",
-    "grunt": "^1.6.3",
-    "grunt-contrib-clean": "^2.0.1",
-    "grunt-contrib-concat": "^2.1.0",
-    "grunt-contrib-connect": "^5.0.1",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-cssmin": "^5.0.0",
-    "grunt-contrib-watch": "^1.1.0",
-    "grunt-html": "^18.1.0",
-    "grunt-sass": "^4.1.0",
-    "grunt-shell": "^4.0.0",
+    "browserslist": "^4.29.6",
+    "lightningcss": "^1.33.0",
     "postcss": "^8.5.33",
+    "postcss-prefix-custom-properties": "^0.1.0",
     "prismjs": "^1.30.0",
-    "rtlcss": "^4.3.0",
-    "sass": "1.78.0",
+    "sass": "^1.108.2",
     "stylelint": "^16.26.1",
-    "stylelint-config-twbs-bootstrap": "^16.1.0"
+    "stylelint-config-twbs-bootstrap": "^16.1.0",
+    "vnu-jar": "^26.11.28"
   }
 }

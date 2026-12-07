@@ -1,0 +1,307 @@
+// Materia 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Typography
+
+  body,
+  input,
+  button {
+    letter-spacing: .1px;
+  }
+
+  // Navbar
+
+  .navbar {
+    border: 0;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  }
+
+  // Inputs on dark and primary navbars are underlined in white.
+  .navbar[data-bs-theme="dark"],
+  .navbar.bg-primary {
+    .form-control {
+      color: var(--white);
+      box-shadow: inset 0 -1px 0 rgb(255 255 255 / 50%);
+
+      &:focus-visible,
+      &:focus-within {
+        box-shadow: inset 0 -2px 0 var(--white);
+      }
+
+      &::placeholder {
+        color: rgb(255 255 255 / 50%);
+      }
+    }
+  }
+
+  // Buttons
+
+  .btn,
+  .btn-solid,
+  .btn-outline,
+  .btn-subtle,
+  .btn-text,
+  .btn-link {
+    text-transform: uppercase;
+  }
+
+  // Raised, borderless buttons.
+  .btn,
+  .btn-solid,
+  .btn-outline {
+    border: 0;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+    transition: color .4s, background-color .4s, border-color .4s, box-shadow .4s;
+  }
+
+  .btn-solid {
+    &:hover {
+      --btn-hover-bg: color-mix(in oklch, var(--theme-bg), #000 12%);
+    }
+
+    &:active {
+      box-shadow: 2px 2px 4px rgb(0 0 0 / 40%);
+    }
+  }
+
+  // Ripple: a circle of the text color that shrinks in on click.
+  .btn-solid:not(.btn-group-divider > *),
+  .btn-outline:not(.btn-group-divider > *) {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      display: block;
+      pointer-events: none;
+      content: "";
+      background-image: radial-gradient(circle, currentcolor 10%, transparent 10.01%);
+      background-repeat: no-repeat;
+      background-position: 50%;
+      background-size: 1000% 1000%;
+      opacity: 0;
+      transition: background .5s, opacity 1s;
+    }
+
+    &:active::before {
+      background-size: 0 0;
+      opacity: .2;
+      transition: none;
+    }
+
+    &:disabled::before,
+    &.disabled::before {
+      display: none;
+    }
+  }
+
+  .btn-solid.theme-secondary {
+    &:disabled,
+    &.disabled {
+      color: rgb(0 0 0 / 40%);
+      background-color: rgb(0 0 0 / 10%);
+      opacity: 1;
+    }
+  }
+
+  .btn-group > [class*="btn-"] + [class*="btn-"] {
+    box-shadow: 1px 1px 4px rgb(0 0 0 / 40%);
+  }
+
+  // Materia's secondary border is white, so give the border utility a light
+  // gray instead.
+  .border-secondary {
+    border-color: light-dark(#dfdfdf, var(--gray-600)) !important;
+  }
+
+  // Tables
+
+  .table-hover > tbody > tr > * {
+    transition: box-shadow .2s, color .2s;
+  }
+
+  // Forms
+
+  // Inputs are drawn as an underline that thickens in the primary color on
+  // focus.
+  .form-control {
+    &:focus-visible,
+    &:focus-within {
+      outline: 0;
+      box-shadow: inset 0 -2px 0 var(--primary-base);
+    }
+
+    &:disabled,
+    &[readonly] {
+      border-bottom: 1px dotted light-dark(#ddd, var(--gray-700));
+      box-shadow: none;
+    }
+
+    &:disabled,
+    &:disabled::placeholder {
+      color: light-dark(#ddd, var(--gray-700));
+    }
+  }
+
+  .form-control-sm {
+    --control-padding-y: 0;
+    --control-padding-x: 0;
+  }
+
+  .form-control-lg {
+    --control-padding-y: 1.25rem;
+    --control-padding-x: 0;
+  }
+
+  select.form-control {
+    --control-padding-y: .5rem;
+    padding-inline-end: 1rem;
+  }
+
+  .check,
+  .radio {
+    border-width: 2px;
+  }
+
+  // Material switch: the knob is larger than the track and grows a halo on
+  // hover and focus.
+  .switch {
+    &::before {
+      box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+    }
+
+    &::after {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: var(--switch-padding);
+      z-index: -1;
+      width: var(--switch-indicator-width);
+      height: var(--switch-indicator-height);
+      content: "";
+      border-radius: 50%;
+      box-shadow: 0 0 0 9px rgb(0 0 0 / 5%);
+      transition: inset-inline-start .15s ease-in-out, transform .15s ease-in-out, box-shadow .15s ease-in-out;
+      transform: scale(0);
+      translate: 0 -50%;
+    }
+
+    &:hover::after,
+    &:focus-within::after {
+      transform: scale(.9);
+    }
+
+    &:focus-within {
+      outline: 0;
+
+      &::after {
+        box-shadow: 0 0 0 9px rgb(0 0 0 / 10%);
+      }
+    }
+
+    &:has(input:checked)::after {
+      inset-inline-start: calc(100% - var(--switch-indicator-width) - var(--switch-padding));
+      box-shadow: 0 0 0 9px color-mix(in oklch, var(--primary-base) 10%, transparent);
+    }
+
+    &:has(input:checked):focus-within::after {
+      box-shadow: 0 0 0 9px color-mix(in oklch, var(--primary-base) 20%, transparent);
+    }
+
+    &:has(input:disabled)::after {
+      display: none;
+    }
+  }
+
+  // Navs
+
+  .nav-tabs {
+    --nav-gap: 0;
+
+    .nav-link {
+      color: var(--fg-body);
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: inset 0 -1px 0 light-dark(#ddd, var(--gray-700));
+      transition: color .2s, box-shadow .2s;
+
+      &:hover,
+      &.active {
+        color: light-dark(var(--primary-base), var(--primary-fg));
+        background-color: transparent;
+        box-shadow: inset 0 -2px 0 var(--primary-base);
+      }
+
+      &.disabled {
+        box-shadow: inset 0 -1px 0 light-dark(#ddd, var(--gray-700));
+      }
+    }
+
+    .menu {
+      margin-top: 0;
+    }
+  }
+
+  // Indicators
+
+  .alert {
+    border: 0;
+  }
+
+  // Materia's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+
+    @if $enable-gradients {
+      background-image: linear-gradient(180deg, color-mix(in oklch, var(--bg-body) 15%, var(--theme-bg)), var(--theme-bg));
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
+    }
+
+    a:not([class*="btn"]),
+    .alert-link {
+      font-weight: var(--font-weight-bold);
+      color: inherit;
+    }
+  }
+
+  // Containers
+
+  // Cards have no border, unless a border color utility asks for one.
+  @each $color, $_ in $theme-colors {
+    .card.border-#{$color} {
+      --card-border-width: 1px;
+    }
+  }
+
+  .list-group-item.active {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: inherit;
+    }
+  }
+}

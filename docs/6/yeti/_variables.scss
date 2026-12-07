@@ -1,0 +1,174 @@
+// Yeti 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Yeti's tokens:
+//   @use "bootswatch/dist/yeti/variables";
+//   @use "bootswatch/dist/yeti/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Options
+  //
+
+  // Yeti is square: every step of the radius scale is 0 (pills stay round).
+  $radius: 0 !default,
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #008cba,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #f04124,
+    "orange": #fd7e14,
+    "yellow": #e99002,
+    "green":  #43ac6a,
+    "teal":   #20c997,
+    "cyan":   #5bc0de,
+    "gray":   #adb5bd
+  ) !default,
+
+  // Keep Yeti's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #eee,
+    --gray-300: #dee2e6,
+    --gray-400: #ccc,
+    --gray-500: #adb5bd,
+    --gray-600: #888,
+    --gray-700: #495057,
+    --gray-800: #333,
+    --gray-900: #222
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Yeti's yellow and cyan carry white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Yeti's secondary is a solid light gray with dark text.
+    "secondary": (
+      "base": var(--gray-200),
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": light-dark(var(--gray-200), var(--gray-700)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-600)),
+      "focus-ring": color-mix(in oklch, var(--gray-400) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--gray-900), var(--white))
+    ),
+    // Yeti's dark is a charcoal gray.
+    "inverse": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-800), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-800), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-800) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --btn-input-padding-x: .5rem
+  ) !default,
+
+  $type-tokens: (
+    --heading-font-weight: 300
+  ) !default,
+
+  $blockquote-tokens: (
+    --blockquote-footer-color: light-dark(var(--gray-600), var(--fg-3))
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $button-tokens: (
+    --btn-font-weight: 300
+  ) !default,
+
+  $menu-tokens: (
+    --menu-bg: light-dark(var(--bg-body), var(--gray-800)),
+    --menu-divider-bg: light-dark(rgb(0 0 0 / 10%), var(--border-color-translucent)),
+    --menu-item-padding-y: .75rem
+  ) !default,
+
+  $nav-pills-tokens: (
+    --nav-pills-border-radius: 0,
+    --nav-pills-link-border-radius: 0
+  ) !default,
+
+  $navbar-dark-tokens: (
+    --navbar-color: rgb(255 255 255 / 70%),
+    --navbar-hover-color: var(--white)
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-color: light-dark(var(--gray-600), var(--gray-400)),
+    --pagination-border-color: transparent,
+    --pagination-border-radius: 3px,
+    --pagination-hover-border-color: transparent,
+    --pagination-active-border-color: color-mix(in oklch, var(--primary-bg), #000 10%),
+    --pagination-disabled-color: light-dark(var(--gray-400), var(--gray-700)),
+    --pagination-disabled-bg: transparent,
+    --pagination-disabled-border-color: transparent
+  ) !default,
+
+  $badge-tokens: (
+    --badge-padding-x: 1rem,
+    --badge-font-weight: 300
+  ) !default,
+
+  $list-group-tokens: (
+    --list-group-disabled-bg: var(--bg-2)
+  ) !default,
+
+  $breadcrumb-tokens: (
+    --breadcrumb-font-size: var(--font-size-sm),
+    --breadcrumb-border-radius: 3px
+  ) !default,
+
+  $btn-close-tokens: (
+    --btn-close-color: light-dark(var(--gray-600), var(--gray-400)),
+    --btn-close-opacity: .6,
+    --btn-close-hover-opacity: 1
+  ) !default
+);

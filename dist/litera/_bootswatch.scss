@@ -1,130 +1,101 @@
-// Litera 5.3.9
+// Litera 6.0.0-alpha.2
 // Bootswatch
 
+@use "variables" as *;
 
-// Variables
+// Litera's small text is 87.5% of its larger base size.
+$font-size-sm: calc(var(--body-font-size) * .875) !default;
+// stylelint-disable-next-line value-keyword-case
+$font-family-serif: Georgia, Cambria, "Times New Roman", Times, serif !default;
 
-// Navbar
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-.navbar {
-  font-size: $font-size-sm;
-}
+  // Navbar
 
-// Typography
-
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
+  .navbar {
+    font-size: $font-size-sm;
   }
 
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
+  // Buttons
 
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
+  .btn-sm,
+  .btn-group-sm > [class*="btn-"] {
+    --btn-font-size: .688rem;
+    --btn-border-radius: .844em;
   }
-}
 
-p {
-  font-family: $font-family-serif;
-}
+  .btn-lg,
+  .btn-group-lg > [class*="btn-"] {
+    --btn-border-radius: 2.688em;
+  }
 
-blockquote {
-  font-style: italic;
-}
+  // Typography
 
-footer {
-  font-size: $font-size-sm;
-}
-
-.lead {
-  font-family: $font-family-sans-serif;
-  color: $gray-600;
-}
-
-// Tables
-
-table,
-.table {
-  font-size: $font-size-sm;
-}
-
-// Navs
-
-.nav,
-.breadcrumb,
-.pagination {
-  font-size: $font-size-sm;
-}
-
-.dropdown-menu {
-  font-size: $font-size-sm;
-}
-
-// Indicators
-
-.alert {
-  font-size: $font-size-sm;
-  color: $white;
-
-  &,
   p {
-    font-family: $font-family-sans-serif;
+    font-family: $font-family-serif;
   }
 
-  a,
-  .alert-link {
-    font-weight: 400;
-    color: $white;
-    text-decoration: underline;
+  blockquote {
+    font-style: italic;
   }
 
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient($value, mix($body-bg, $value, 15%)) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+  footer {
+    font-size: $font-size-sm;
+  }
+
+  // Tables
+
+  table,
+  .table {
+    font-size: $font-size-sm;
+  }
+
+  // Navs
+
+  .nav,
+  .breadcrumb,
+  .pagination {
+    font-size: $font-size-sm;
+  }
+
+  .menu {
+    --menu-font-size: #{$font-size-sm};
+  }
+
+  // Indicators
+
+  // Litera's alerts are solid, with white text, in the sans-serif font.
+  .alert {
+    font-size: $font-size-sm;
+
+    &,
+    p {
+      font-family: var(--body-font-family);
     }
   }
 
-  &-light {
-    &,
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+
+    @if $enable-gradients {
+      background-image: linear-gradient(var(--theme-bg), color-mix(in oklch, var(--bg-body) 15%, var(--theme-bg)));
+    }
+
     a,
     .alert-link {
-      color: $body-color;
+      font-weight: 400;
+      color: inherit;
+      text-decoration: underline;
     }
   }
-}
 
-.badge {
-  &.bg-light {
-    color: $dark;
+  // Containers
+
+  .list-group {
+    font-size: $font-size-sm;
   }
-}
-
-// Containers
-
-.list-group {
-  font-size: $font-size-sm;
 }

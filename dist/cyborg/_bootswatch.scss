@@ -1,181 +1,125 @@
-// Cyborg 5.3.9
+// Cyborg 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Navbar
-
-.navbar {
-  &.bg-primary {
-    border: 1px solid $gray-700;
-  }
-
-  &.bg-dark {
-    background-color: $body-bg !important;
-    border: 1px solid $gray-700;
-  }
-
-  &.bg-light {
-    background-color: $gray-500 !important;
-  }
-
-  &.fixed-top {
-    border-width: 0 0 1px;
-  }
-
-  &.fixed-bottom {
-    border-width: 1px 0 0;
-  }
+// Cyborg is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
 }
 
-// Buttons
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-.btn {
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
-    }
+  // Typography
+
+  h1,
+  .h1 {
+    font-size: 4rem;
   }
-}
 
-// Forms
-
-legend {
-  color: $white;
-}
-
-.form-control {
-  &:disabled,
-  &[readonly] {
-    border-color: transparent;
+  h2,
+  .h2 {
+    font-size: 3rem;
   }
-}
 
-// Navs
+  h3,
+  .h3 {
+    font-size: 2.5rem;
+  }
 
-.nav-tabs,
-.nav-pills {
-  .nav-link {
-    color: $white;
+  h4,
+  .h4 {
+    font-size: 2rem;
+  }
 
-    &:hover {
-      background-color: $gray-700;
+  h5,
+  .h5 {
+    font-size: 1.5rem;
+  }
+
+  // Navbar
+
+  .navbar {
+    &.bg-primary {
+      border: 1px solid var(--gray-700);
     }
 
-    &.disabled,
-    &.disabled:hover {
-      color: $nav-link-disabled-color;
-      background-color: transparent;
+    // Cyborg's dark navbar blends into the body instead of using the light
+    // gray of its dark theme color.
+    &.bg-inverse {
+      background-color: var(--bg-body) !important;
+      border: 1px solid var(--gray-700);
     }
 
-    &.active {
-      background-color: $primary;
+    &.fixed-top {
+      border-width: 0 0 1px;
+    }
+
+    &.fixed-bottom {
+      border-width: 1px 0 0;
     }
   }
-}
 
-.breadcrumb {
-  a {
-    color: $white;
+  // Forms
+
+  // Plaintext controls sit on the page, not in a light control.
+  .form-control-plaintext {
+    --control-fg: var(--fg-body);
   }
-}
 
-.pagination {
-  a:hover {
+  legend {
+    color: var(--white);
+  }
+
+  // The file button sits on a dark addon background inside a white control.
+  .form-control::file-selector-button {
+    color: var(--white);
+  }
+
+  // Navs
+
+  .nav-tabs,
+  .nav-pills {
+    --nav-link-color: var(--white);
+    --nav-link-hover-color: var(--white);
+    --nav-link-hover-bg: var(--gray-700);
+  }
+
+  .pagination a:hover {
     text-decoration: none;
   }
-}
 
-// Indicators
+  // Indicators
 
-.alert {
-  color: $white;
-  border: none;
+  // Cyborg's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border: 0;
 
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
-  }
+    @if $enable-gradients {
+      background-image: linear-gradient(180deg, color-mix(in oklch, var(--white) 15%, var(--theme-bg)), var(--theme-bg));
+    }
 
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
     }
   }
-}
 
-.badge {
-  &.bg-dark {
-    color: $gray-900;
+  // Containers
+
+  .list-group-item-action:hover {
+    border-color: var(--primary-bg);
   }
 }
-
-.tooltip {
-  --bs-tooltip-bg: var(--bs-tertiary-bg);
-  --bs-tooltip-color: var(--bs-emphasis-color);
-}
-
-// Containers
-
-.list-group-item-action {
-
-  &:hover {
-    border-color: $primary;
-  }
-}
-
-.popover {
-  &-title {
-    border-bottom: none;
-  }
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-400 !important;
-}
-
-.link-secondary {
-  color: $gray-400 !important;
-  text-decoration-color: $gray-400 !important;
-
-  &:hover,
-  &:focus {
-    color: $white !important;
-    text-decoration-color: $white !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
-  }
-}
-

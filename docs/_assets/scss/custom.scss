@@ -32,7 +32,7 @@ iframe {
 
 #home {
   padding-top: 0;
-  .btn {
+  .section-preview .btn-solid:not(.menu-toggle-split) {
     padding: .5rem .9rem;
   }
 }
@@ -45,17 +45,22 @@ iframe {
   }
 }
 
-.dropdown-menu.show[aria-labelledby="themes"] {
+#themes-menu.show {
   display: flex;
   flex-wrap: wrap;
   width: 420px;
+  max-width: calc(100vw - 2rem);
 
-  .dropdown-item {
+  .menu-item {
     width: 33.333333%;
 
     &:first-child {
       width: 100%;
     }
+  }
+
+  .menu-divider {
+    width: 100%;
   }
 }
 
@@ -67,17 +72,15 @@ iframe {
   .card {
     margin-bottom: 1rem;
   }
-  .modal {
+  // Show the example dialog in place instead of as an overlay.
+  .dialog[open] {
     position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
+    inset: auto;
     z-index: 1;
-    display: block;
-  }
-  .modal-dialog {
     width: 90%;
+    margin: 0;
+    visibility: visible;
+    opacity: 1;
   }
   .popover {
     position: relative;
@@ -109,6 +112,8 @@ iframe {
 }
 
 #source-modal {
+  --bs-dialog-width: 800px;
+
   pre {
     max-height: calc(100vh - 11rem);
   }
@@ -163,7 +168,7 @@ iframe {
 .section-tout {
   padding: 6em 0 1em;
   text-align: center;
-  background-color: #eaf1f1;
+  background-color: light-dark(#eaf1f1, #111);
   border-bottom: 1px solid rgba(0, 0, 0, .05);
   .icon {
     display: flex;
@@ -189,7 +194,7 @@ iframe {
   .preview {
     margin-bottom: 4em;
     border: none;
-    background-color: #eaf1f1;
+    background-color: light-dark(#eaf1f1, #2b3036);
     overflow: hidden;
 
     .image {
@@ -211,10 +216,10 @@ iframe {
       }
     }
   }
-  .dropdown-menu {
+  .menu {
     text-align: left;
   }
-  .lead {
+  .fs-lg {
     margin-bottom: 2em;
   }
 }
@@ -239,17 +244,6 @@ iframe {
   }
 }
 
-[data-bs-theme="dark"] {
-  .section-tout {
-    background-color: #111;
-  }
-
-  .section-preview {
-    .preview {
-      background-color: #2b3036;
-    }
-  }
-}
 
 @media (max-width: 767px) {
   .splash {
@@ -267,7 +261,7 @@ iframe {
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1024px) {
   .navbar-transparent {
     background: none !important;
   }

@@ -1,0 +1,41 @@
+// Journal 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    font-family: var(--heading-font-family);
+    font-size: 18px;
+    font-weight: var(--heading-font-weight);
+  }
+
+  .navbar-brand {
+    padding-top: .5rem;
+    text-transform: uppercase;
+  }
+
+  // Buttons
+
+  #{$btn-variant-selectors} {
+    --btn-font-weight: var(--heading-font-weight);
+    font-family: var(--heading-font-family);
+  }
+
+  // Navs
+
+  .pagination a:hover {
+    text-decoration: none;
+  }
+}

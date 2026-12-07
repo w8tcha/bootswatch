@@ -1,0 +1,205 @@
+// Versa 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$versa-box-shadow: 0 1px 2px rgb(0 0 0 / 5%) !default;
+$versa-box-shadow-lg: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%) !default;
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  ::selection {
+    color: var(--white);
+    background-color: var(--black);
+  }
+
+  // Tables
+
+  .table {
+    font-size: var(--font-size-sm);
+
+    th {
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  // Navbar
+
+  .navbar {
+    font-weight: var(--font-weight-medium);
+
+    // Versa's light navbar is white, and matches the body in dark mode.
+    &.bg-1 {
+      background-color: var(--bg-body) !important;
+    }
+
+    .form-control {
+      --control-bg: light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 8%));
+      --control-border-width: 0;
+    }
+  }
+
+  .nav-link {
+    font-size: var(--btn-input-font-size);
+  }
+
+  // Buttons
+
+  .btn-solid,
+  .btn-outline,
+  .btn-subtle {
+    box-shadow: $versa-box-shadow;
+  }
+
+  // In dark mode the near-black primary gets an outline and lightens on hover.
+  .btn-solid.theme-primary {
+    --btn-border-color: light-dark(var(--theme-bg), var(--border-color));
+
+    &:hover {
+      --btn-hover-bg: light-dark(color-mix(in oklch, var(--theme-bg), #000 10%), var(--gray-800));
+      --btn-hover-border-color: light-dark(var(--theme-bg), var(--border-color));
+    }
+
+    &:active,
+    &.active,
+    &.btn-check:has(input:checked) {
+      --btn-active-bg: light-dark(var(--theme-bg), var(--gray-800));
+      --btn-active-border-color: light-dark(var(--theme-bg), var(--border-color));
+    }
+  }
+
+  // The white secondary keeps a light border.
+  .btn-solid.theme-secondary {
+    --btn-border-color: var(--border-color);
+
+    &:hover {
+      --btn-hover-border-color: var(--border-color);
+    }
+
+    &:active,
+    &.active,
+    &.btn-check:has(input:checked) {
+      --btn-active-border-color: var(--border-color);
+    }
+  }
+
+  // Outline buttons are neutral until hovered.
+  .btn-outline {
+    --btn-color: var(--fg-body);
+    --btn-border-color: var(--border-color);
+  }
+
+  .btn-group {
+    border-radius: var(--btn-border-radius, var(--radius-5));
+    box-shadow: $versa-box-shadow;
+
+    > * {
+      box-shadow: none;
+    }
+  }
+
+  // Forms
+
+  .input-group {
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-5);
+    box-shadow: $versa-box-shadow;
+
+    > .form-control {
+      --control-border-width: 0;
+      --control-box-shadow: none;
+    }
+  }
+
+  .form-control:disabled::placeholder {
+    color: var(--control-disabled-color);
+  }
+
+  .check,
+  .radio {
+    box-shadow: $versa-box-shadow;
+  }
+
+  // Navs
+
+  .nav-tabs {
+    --nav-gap: .5rem;
+    --nav-link-padding-x: 1.25rem;
+    --nav-link-font-weight: var(--font-weight-medium);
+  }
+
+  .nav-pills {
+    --nav-gap: .5rem;
+    --nav-link-padding-x: 1.25rem;
+    --nav-link-hover-bg: light-dark(transparent, var(--gray-800));
+    --nav-link-font-weight: var(--font-weight-medium);
+
+    .nav-link.active {
+      box-shadow: $versa-box-shadow;
+    }
+  }
+
+  .tab-content {
+    padding: 1rem;
+  }
+
+  .nav-underline {
+    --nav-link-padding-x: 1rem;
+    --nav-link-font-weight: var(--font-weight-medium);
+  }
+
+  // Versa's page links are separate rounded buttons.
+  .page-link {
+    margin-inline: .375rem;
+    border-radius: var(--pagination-border-radius);
+
+    &.active,
+    .active > & {
+      box-shadow: $versa-box-shadow;
+
+      &:hover {
+        background-color: light-dark(var(--gray-100), var(--gray-800));
+      }
+    }
+  }
+
+  .breadcrumb-link {
+    text-decoration: none;
+  }
+
+  // Indicators
+
+  // Versa's alerts are outlined: colored text, no fill.
+  .alert {
+    font-size: var(--font-size-sm);
+    background-color: var(--alert-bg);
+    border-color: var(--alert-border-color);
+  }
+
+  .alert[class*="theme-"] {
+    color: light-dark(var(--theme-base), var(--theme-fg));
+  }
+
+  .alert-link {
+    font-weight: inherit;
+  }
+
+  // Cards on a strong theme color take its text color.
+  @each $color in (primary, success, danger, warning, info) {
+    .card.bg-#{$color} {
+      color: var(--#{$color}-contrast);
+    }
+  }
+
+  .list-group,
+  .accordion {
+    font-size: var(--font-size-sm);
+  }
+
+  .tooltip {
+    font-weight: var(--font-weight-light);
+  }
+}

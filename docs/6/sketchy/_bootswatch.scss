@@ -1,0 +1,239 @@
+// Sketchy 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css?family=Neucha|Cabin+Sketch&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// stylelint-disable scss/dollar-variable-default
+$border-radius-sketchy:    255px 25px 225px 25px / 25px 225px 25px 255px;
+$border-radius-lg-sketchy: 55px 225px 15px 25px / 25px 25px 35px 355px;
+$border-radius-sm-sketchy: 255px 25px 225px 25px / 25px 225px 25px 255px;
+// stylelint-enable scss/dollar-variable-default
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Navbar
+
+  .navbar {
+    border: var(--border-width) solid $ink;
+    border-radius: 25px 25px 55px 5px / 5px 55px 25px 25px;
+
+    &[data-bs-theme="dark"] {
+      border-color: transparent;
+    }
+
+    // The ink primary is light inside a dark color scheme; a primary navbar
+    // stays dark ink, as in v5. Important in this layer beats the utility.
+    &[data-bs-theme="dark"].bg-primary {
+      background-color: var(--gray-800) !important;
+    }
+
+    &.fixed-top {
+      border-width: 0 0 var(--border-width);
+      border-radius: 0 25px 225px 0 / 25px 0 25px 255px;
+    }
+
+    &.fixed-bottom {
+      border-width: var(--border-width) 0 0;
+      border-radius: 255px 25px 0 / 25px 225px 25px 0;
+    }
+  }
+
+  .navbar-brand {
+    font-family: var(--heading-font-family);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  // Buttons
+
+  .btn-lg,
+  .btn-group-lg > [class*="btn-"] {
+    --btn-border-radius: #{$border-radius-lg-sketchy};
+  }
+
+  .btn-sm,
+  .btn-group-sm > [class*="btn-"] {
+    --btn-border-radius: #{$border-radius-sm-sketchy};
+  }
+
+  // Typography
+
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font-family: var(--body-font-family);
+  }
+
+  b,
+  strong {
+    font-family: var(--heading-font-family);
+  }
+
+  blockquote {
+    border-radius: 15px 27px 25px 25px / 25px 25px 305px 635px;
+  }
+
+  pre {
+    border: var(--border-width) solid $ink;
+    border-radius: 15px 5px 5px 25px / 5px 25px 25px 5px;
+  }
+
+  // Tables
+
+  // Bordered tables draw each cell as its own hand-drawn box over the ink.
+  .table-bordered {
+    overflow: hidden;
+    border-spacing: 0;
+    border-collapse: separate;
+    background-color: $ink;
+    border-radius: 5px 25px / 25px 5px;
+
+    th,
+    td {
+      border-radius: 5px 5px 25px 4px / 5px 4px 3px 5px;
+    }
+
+    // Colored rows are solid, with white text.
+    [class*="theme-"] {
+      --theme-fg: var(--theme-contrast);
+      --theme-bg-subtle: var(--theme-bg);
+    }
+  }
+
+  // Forms
+
+  textarea.form-control,
+  select.form-control {
+    --control-border-radius: #{$border-radius-lg-sketchy};
+  }
+
+  .input-group-text {
+    border-color: $ink;
+    border-radius: $border-radius-sketchy;
+  }
+
+  // Checkboxes, radios and switches are drawn with a thicker, wobbly outline.
+  .check,
+  .radio {
+    border-width: var(--border-width);
+  }
+
+  // Without a theme color the cross is drawn in ink.
+  .check:not([class*="theme-"])::before {
+    background-color: var(--check-checked-border-color);
+  }
+
+  .check:disabled,
+  .radio:disabled {
+    border-color: var(--gray-500);
+  }
+
+  .radio {
+    border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
+
+    // A checked radio is filled in with ink.
+    &:not([class*="theme-"])::before {
+      display: none;
+    }
+  }
+
+  .switch {
+    border-radius: 30% 35% 30% 30% / 30% 50% 30% 45%;
+    box-shadow: none;
+
+    &::before {
+      border: var(--border-width) solid $ink;
+      border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
+      box-shadow: none;
+    }
+  }
+
+  // Navs
+
+  .menu {
+    overflow: hidden;
+  }
+
+  .menu-divider {
+    border-block-start-width: var(--border-width);
+  }
+
+  .nav-link,
+  .page-link,
+  .list-group-item,
+  .menu-item {
+    text-decoration: none;
+  }
+
+  .nav-pills .nav-link {
+    border-radius: $border-radius-sketchy;
+  }
+
+  .nav-tabs .nav-link {
+    border-radius: 45px 15px 225px 5px / 25px 225px 25px 255px;
+  }
+
+  .breadcrumb {
+    border: var(--border-width) solid $ink;
+  }
+
+  .pagination .page-link {
+    border-radius: 425px 255px 25px 25px / 25px 25px 5px;
+  }
+
+  // The list group draws one outer border, and a ruled line between items.
+  .list-group {
+    overflow: hidden;
+    background-color: $ink;
+    border: var(--list-group-border-width) solid var(--list-group-border-color);
+  }
+
+  .list-group-item {
+    border-width: var(--list-group-border-width) 0 0;
+    border-radius: 255px 5px 225px / 25px 225px 25px 255px;
+
+    &:first-child {
+      border-top-width: 0;
+    }
+  }
+
+  // Indicators
+
+  .progress {
+    border: var(--border-width) solid $ink;
+  }
+
+  // Containers
+
+  .card-header:first-child {
+    border-radius: 3px 3px 0 0 / 23px 23px 0 0;
+  }
+
+  .toast-header {
+    font-family: var(--heading-font-family);
+  }
+
+  // The close button is a hand-written X instead of an icon.
+  .btn-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background-color: transparent;
+    mask-image: none;
+
+    &::before {
+      content: "X";
+    }
+  }
+}

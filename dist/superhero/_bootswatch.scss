@@ -1,185 +1,86 @@
-// Superhero 5.3.9
+// Superhero 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Buttons
+// Superhero is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
+}
 
-.btn {
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Tables
+
+  .table {
+    font-size: var(--font-size-sm);
+
+    a:not([class*="btn"]) {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .menu a {
+      text-decoration: none;
+    }
+
+    .fg-secondary {
+      color: color-mix(in oklch, var(--white) 40%, transparent);
     }
   }
-}
 
-// Typography
+  // Forms
 
-.text-secondary {
-  color: $gray-200 !important;
-}
-
-.link-secondary {
-  color: $gray-200 !important;
-  text-decoration-color: $gray-200 !important;
-
-  &:hover,
-  &:focus {
-    color: $white !important;
-    text-decoration-color: $white !important;
-  }
-}
-
-@include color-mode(dark) {
-  .card {
-    --#{$prefix}secondary-color: #{rgba($white, .85)};
+  // Plaintext controls sit on the page, not in a light control.
+  .form-control-plaintext {
+    --control-fg: var(--fg-body);
   }
 
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
+  // Floating labels sit inside the white controls.
+  .form-floating > label {
+    color: var(--gray-500);
   }
 
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
+  // Navs
 
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
-  }
-}
-
-.dropdown-menu {
-  font-size: $font-size-sm;
-}
-
-.dropdown-header {
-  font-size: $font-size-sm;
-}
-
-.blockquote-footer {
-  color: $body-color;
-}
-
-// Tables
-
-.table {
-  font-size: $font-size-sm;
-
-  .thead-dark th {
-    color: $white;
-  }
-
-  a:not(.btn) {
-    color: $white;
-    text-decoration: underline;
-  }
-
-  .dropdown-menu a {
+  .page-link:hover,
+  .page-link:focus {
+    color: var(--white);
     text-decoration: none;
   }
 
-  .text-muted {
-    color: $text-muted;
-  }
-}
+  // Indicators
 
-// Forms
+  // Superhero's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border: 0;
 
-label,
-.radio label,
-.checkbox label,
-.help-block {
-  font-size: $font-size-sm;
-}
+    @if $enable-gradients {
+      background-image: linear-gradient(180deg, color-mix(in oklch, var(--white) 15%, var(--theme-bg)), var(--theme-bg));
+    }
 
-.form-floating {
-  > label,
-  > .form-control:focus ~ label,
-  > .form-control:not(:placeholder-shown) ~ label {
-    color: $input-placeholder-color;
-  }
-}
-
-// Navs
-
-.nav-tabs,
-.nav-pills {
-  .nav-link,
-  .nav-link:hover {
-    color: $body-color;
-  }
-
-  .nav-link.disabled {
-    color: $nav-link-disabled-color;
-  }
-}
-
-.page-link:hover,
-.page-link:focus {
-  color: $white;
-  text-decoration: none;
-}
-
-// Indicators
-
-.alert {
-  color: $white;
-  border: none;
-
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
-  }
-
-  @each $color, $value in $theme-colors {
-    &-#{$color} {
-      @if $enable-gradients {
-        background: $value linear-gradient(180deg, mix($white, $value, 15%), $value) repeat-x;
-      } @else {
-        background-color: $value;
-      }
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
     }
   }
-}
 
-.badge {
-  &-warning,
-  &-info {
-    color: $white;
-  }
-}
+  // Containers
 
-.tooltip {
-  --bs-tooltip-bg: var(--bs-tertiary-bg);
-  --bs-tooltip-color: var(--bs-emphasis-color);
-}
-
-// Popovers
-
-.popover-header {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-}
-
-// Containers
-
-.modal {
-  &-header,
-  &-footer {
-    background-color: $table-hover-bg;
+  .dialog-header,
+  .dialog-footer {
+    background-color: color-mix(in oklch, var(--white) 7.5%, transparent);
   }
 }

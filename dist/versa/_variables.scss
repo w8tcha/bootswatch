@@ -1,249 +1,299 @@
-// Versa 5.3.9
+// Versa 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "versa" !default;
-
 //
-// Color system
-//
-
-$white:    #fff !default;
-$gray-100: #f5f5f5 !default;
-$gray-200: #e5e5e5 !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #adb5bd !default;
-$gray-600: #737373 !default;
-$gray-700: #6c6c6c !default;
-$gray-800: #2e2e2e !default;
-$gray-900: #161616 !default;
-$black:    #000 !default;
-
-$blue:    #2b80ff !default;
-$indigo:  #605fff !default;
-$purple:  #ac47ff !default;
-$pink:    #d63384 !default;
-$red:     #e7020b !default;
-$orange:  #ff6801 !default;
-$yellow:  #efb100 !default;
-$green:   #04c951 !default;
-$teal:    #02bba7 !default;
-$cyan:    #00b9db !default;
-
-$primary:       $gray-900 !default;
-$secondary:     $white !default;
-$success:       $green !default;
-$info:          $blue !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-800 !default;
-
-$min-contrast-ratio:   1.6 !default;
-
-// Components
-
-$border-color:                $gray-200 !default;
-$border-color-translucent:    rgba($black, .075) !default;
-
-$border-radius:               .5rem !default;
-$border-radius-lg:            .875rem !default;
-$border-radius-sm:            calc(.625rem - 4px) !default;
-$border-radius-pill:          50rem !default;
-
-$box-shadow:                  rgba(0, 0, 0, .05) 0 1px 2px 0 !default;
-$box-shadow-lg:               rgba(0, 0, 0, .1) 0 4px 6px -1px, rgba(0, 0, 0, .1) 0 2px 4px -2px !default;
-
-
-// Body
-
-$body-color:                #0a0a0a !default;
-
-// Fonts
-
-$font-family-sans-serif:      ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;
-
-$font-size-base:              .9375rem !default;
-$font-size-sm:                .875rem !default;
-
-$font-weight-normal:          400 !default;
-$font-weight-medium:          500 !default;
-
-$lead-font-weight:            $font-weight-normal !default;
-
-// Tables
-
-$table-th-font-weight:        $font-weight-medium !default;
-
-$table-active-bg-factor:      1 !default;
-$table-active-bg:             rgba($gray-100, $table-active-bg-factor) !default;
-
-$table-hover-bg-factor:       .05 !default;
-
-$table-border-factor:         .05 !default;
-$table-border-color:          $border-color !default;
-
-$table-bg-scale:              0% !default;
-
-// Buttons + Forms
-
-$input-btn-padding-y:         .5rem !default;
-$input-btn-padding-x:         1rem !default;
-$input-btn-font-size:         .875rem !default;
-
-$input-btn-padding-y-sm:      .375rem !default;
-$input-btn-padding-x-sm:      .875rem !default;
-$input-btn-font-size-sm:      $font-size-base !default;
-
-$input-btn-padding-y-lg:      .875rem !default;
-$input-btn-padding-x-lg:      1.5rem !default;
-$input-btn-font-size-lg:      $font-size-base !default;
-
-
-// Buttons
-
-$btn-font-weight:             $font-weight-medium !default;
-
-$btn-border-radius-sm:        $border-radius !default;
-$btn-border-radius-lg:        $border-radius !default;
-
-$btn-hover-bg-shade-amount:       10% !default;
-$btn-hover-bg-tint-amount:        0% !default;
-$btn-hover-border-shade-amount:   0% !default;
-$btn-hover-border-tint-amount:    0% !default;
-$btn-active-bg-shade-amount:      0% !default;
-$btn-active-bg-tint-amount:       0% !default;
-$btn-active-border-shade-amount:  0% !default;
-$btn-active-border-tint-amount:   0% !default;
-
-// Forms
-
-$input-disabled-color:                  $gray-400 !default;
-$input-disabled-bg:                     transparent !default;
-
-$input-placeholder-color:               $gray-600 !default;
-
-$input-group-addon-color:               $gray-600 !default;
-$input-group-addon-bg:                  transparent !default;
-$input-group-addon-border-color:        transparent !default;
-
-$form-select-disabled-color:        $gray-500 !default;
-
-$form-range-track-bg:             $gray-100 !default;
-
-$form-range-thumb-bg:                      $white !default;
-$form-range-thumb-border:                  1px solid $gray-900 !default;
-$form-range-thumb-box-shadow:              $box-shadow-lg !default;
-$form-range-thumb-active-bg:               $form-range-thumb-bg !default;
-$form-range-thumb-disabled-bg:             $gray-100 !default;
-
-$form-file-button-bg:             transparent !default;
-$form-file-button-hover-bg:       transparent !default;
-
-// Navs
-
-$nav-link-disabled-color:           $gray-600 !default;
-
-$nav-pills-link-active-color:       $body-color !default;
-$nav-pills-link-active-bg:          $white !default;
-
-// Navbar
-
-$navbar-padding-y:                  1rem !default;
-
-$navbar-nav-link-padding-x:         .75rem !default;
-
-$navbar-light-color:                $black !default;
-$navbar-light-hover-color:          $black !default;
-$navbar-light-active-color:         $black !default;
-$navbar-light-toggler-border-color: transparent !default;
-
-
-$navbar-dark-color:                 $white !default;
-$navbar-dark-hover-color:           $white !default;
-$navbar-dark-active-color:          $white !default;
-$navbar-dark-toggler-border-color: transparent !default;
-
-// Dropdowns
-
-$dropdown-font-size:                $input-btn-font-size !default;
-$dropdown-color:                    $body-color !default;
-$dropdown-border-color:             $border-color !default;
-
-$dropdown-item-padding-y:           .5rem !default;
-$dropdown-item-padding-x:           .5rem !default;
-
-$dropdown-header-color:             $black !default;
-$dropdown-header-padding-x:         .875rem !default;
-
-// Pagination
-
-$pagination-padding-x:              1rem !default;
-$pagination-padding-x-sm:           .75rem !default;
-
-$pagination-border-color:           transparent !default;
-
-$pagination-hover-border-color:     transparent !default;
-
-$pagination-active-color:           inherit !default;
-$pagination-active-bg:              transparent !default;
-$pagination-active-border-color:    $border-color !default;
-
-
-$pagination-disabled-bg:            transparent !default;
-$pagination-disabled-border-color:  transparent !default;
-
-// Cards
-
-// Accordion
-
-$accordion-button-active-bg:              transparent !default;
-
-// Tooltips
-
-$tooltip-font-size:                 $font-size-sm * .875 !default;
-$tooltip-padding-x:                 .675rem !default;
-
-// Popovers
-
-$popover-box-shadow:                $box-shadow-lg !default;
-
-$popover-header-bg:                 transparent !default;
-
-// Toasts
-
-$toast-header-color:                $body-color !default;
-
-// Badges
-
-$badge-font-weight:                 $font-weight-medium !default;
-
-// Modals
-
-// Alerts
-
-// Progress bars
-
-$progress-height:                   .5rem !default;
-
-// List group
-
-$list-group-item-bg-scale:          -92% !default; // Deprecated in v5.3.0
-
-// Breadcrumbs
-
-$breadcrumb-item-padding-x:         1rem !default;
-$breadcrumb-font-size:              $font-size-sm !default;
-$breadcrumb-divider-color:          $gray-600 !default;
-$breadcrumb-active-color:           $body-color !default;
-$breadcrumb-divider:                quote("〉") !default;
-
-// Close
-
-$btn-close-width:            .5em !default;
-$btn-close-color:            $gray-800 !default;
-
-// Offcanvas
-
-$offcanvas-padding-y:               2rem !default;
-$offcanvas-padding-x:               2rem !default;
+// Loading this file loads Bootstrap configured with Versa's tokens:
+//   @use "bootswatch/dist/versa/variables";
+//   @use "bootswatch/dist/versa/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (success is green, danger
+  // is red, and so on).
+  $colors: (
+    "blue":   #2b80ff,
+    "indigo": #605fff,
+    "purple": #ac47ff,
+    "pink":   #d63384,
+    "red":    #e7020b,
+    "orange": #ff6801,
+    "yellow": #efb100,
+    "green":  #04c951,
+    "teal":   #02bba7,
+    "cyan":   #00b9db,
+    "gray":   #adb5bd
+  ) !default,
+
+  // Keep Versa's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f5f5f5,
+    --gray-200: #e5e5e5,
+    --gray-300: #dee2e6,
+    --gray-400: #ced4da,
+    --gray-500: #adb5bd,
+    --gray-600: #737373,
+    --gray-700: #6c6c6c,
+    --gray-800: #2e2e2e,
+    --gray-900: #161616
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Versa's primary is near-black.
+    "primary": (
+      "base": var(--gray-900),
+      "fg": light-dark(var(--gray-900), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--black), var(--white)),
+      "bg": var(--gray-900),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-300), var(--gray-700)),
+      "focus-ring": color-mix(in oklch, light-dark(var(--gray-900), var(--gray-100)) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Versa's info is blue, and its yellow takes white text.
+    "info": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-600), var(--blue-400)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-200)),
+      "bg": var(--blue-500),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-900)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-800)),
+      "border": light-dark(var(--blue-300), var(--blue-600)),
+      "focus-ring": color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Versa's secondary is white with dark text and a light border.
+    "secondary": (
+      "base": var(--white),
+      "fg": light-dark(var(--gray-600), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": light-dark(var(--white), var(--gray-800)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": var(--border-color),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--gray-900), var(--white))
+    ),
+    // Versa's dark is a charcoal gray.
+    "inverse": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-800), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-800), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-800) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
+
+  $theme-bgs: (
+    "body": light-dark(var(--white), #0a0a0a)
+  ) !default,
+
+  $theme-fgs: (
+    "body": light-dark(#0a0a0a, var(--gray-050))
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
+    --body-font-size: .9375rem,
+    --border-color: light-dark(var(--gray-200), rgb(255 255 255 / 8%)),
+    --border-color-translucent: light-dark(rgb(0 0 0 / 7.5%), rgb(255 255 255 / 8%)),
+    --btn-input-padding-y: .5rem,
+    --btn-input-padding-x: 1rem,
+    --btn-input-font-size: .875rem,
+    --btn-input-sm-padding-y: .375rem,
+    --btn-input-sm-padding-x: .875rem,
+    --btn-input-sm-font-size: .9375rem,
+    --btn-input-sm-border-radius: var(--radius-5),
+    --btn-input-lg-padding-y: .875rem,
+    --btn-input-lg-padding-x: 1.5rem,
+    --btn-input-lg-font-size: .9375rem,
+    --btn-input-lg-border-radius: var(--radius-5)
+  ) !default,
+
+  //
+  // Content
+  //
+
+  $table-tokens: (
+    --table-hover-bg-factor: 5%
+  ) !default,
+
+  $blockquote-tokens: (
+    --blockquote-padding-x: 1.5rem,
+    --blockquote-margin-y: 2rem,
+    --blockquote-border-width: 2px
+  ) !default,
+
+  //
+  // Buttons and forms
+  //
+
+  $button-tokens: (
+    --btn-font-weight: var(--font-weight-medium)
+  ) !default,
+
+  $form-control-tokens: (
+    --control-bg: light-dark(var(--bg-body), rgb(255 255 255 / 8%)),
+    --control-box-shadow: 0 1px 2px rgb(0 0 0 / 5%),
+    --control-action-bg: transparent,
+    --control-action-hover-bg: transparent,
+    --control-disabled-color: light-dark(var(--gray-400), var(--gray-600)),
+    --control-disabled-bg: transparent
+  ) !default,
+
+  $input-group-addon-tokens: (
+    --input-group-addon-color: var(--fg-3),
+    --input-group-addon-bg: transparent,
+    --input-group-addon-border-color: transparent
+  ) !default,
+
+  $range-tokens: (
+    --range-track-bg: light-dark(var(--gray-100), rgb(255 255 255 / 8%)),
+    --range-thumb-bg: var(--white),
+    --range-thumb-border: 1px solid var(--gray-900),
+    --range-thumb-box-shadow: "0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)",
+    --range-thumb-active-bg: var(--white),
+    --range-thumb-disabled-bg: light-dark(var(--gray-100), var(--gray-600))
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $nav-tokens: (
+    --nav-link-padding-x: 1rem,
+    --nav-link-hover-bg: light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 8%)),
+    --nav-link-disabled-color: var(--fg-3)
+  ) !default,
+
+  $nav-pills-tokens: (
+    --nav-pills-bg: light-dark(var(--gray-100), var(--gray-900)),
+    --nav-pills-border-radius: var(--radius-5),
+    --nav-pills-link-active-color: var(--fg-body),
+    --nav-pills-link-active-bg: light-dark(var(--white), var(--gray-800)),
+    --nav-pills-link-border-radius: var(--radius-5)
+  ) !default,
+
+  $navbar-tokens: (
+    --navbar-padding-y: 1rem,
+    --navbar-color: light-dark(var(--black), var(--gray-100)),
+    --navbar-hover-color: light-dark(var(--black), var(--gray-100)),
+    --navbar-active-color: light-dark(var(--black), var(--gray-100)),
+    --navbar-brand-color: light-dark(var(--black), var(--gray-100)),
+    --navbar-brand-hover-color: light-dark(var(--black), var(--gray-100))
+  ) !default,
+
+  $navbar-nav-tokens: (
+    --nav-link-padding-x: 1rem,
+    --nav-link-hover-bg: light-dark(rgb(0 0 0 / 4%), rgb(255 255 255 / 8%))
+  ) !default,
+
+  $navbar-dark-tokens: (
+    --navbar-color: var(--white),
+    --navbar-hover-color: var(--white),
+    --navbar-active-color: var(--white)
+  ) !default,
+
+  $menu-tokens: (
+    --menu-font-size: var(--btn-input-font-size),
+    --menu-bg: light-dark(var(--bg-body), var(--gray-800)),
+    --menu-padding-x: .5rem,
+    --menu-box-shadow: "0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)",
+    --menu-item-padding-x: .5rem,
+    --menu-item-padding-y: .5rem,
+    --menu-item-border-radius: calc(.625rem - 4px),
+    --menu-header-color: light-dark(var(--black), var(--gray-500)),
+    --menu-header-padding-x: .875rem
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-padding-x: 1rem,
+    --pagination-color: light-dark(var(--fg-body), var(--gray-500)),
+    --pagination-border-color: transparent,
+    --pagination-hover-border-color: transparent,
+    --pagination-active-color: var(--fg-body),
+    --pagination-active-bg: light-dark(transparent, var(--gray-800)),
+    --pagination-active-border-color: var(--border-color),
+    --pagination-disabled-bg: transparent,
+    --pagination-disabled-border-color: transparent
+  ) !default,
+
+  $breadcrumb-tokens: (
+    --breadcrumb-font-size: var(--font-size-sm),
+    --breadcrumb-divider-color: light-dark(var(--gray-600), var(--gray-500)),
+    --breadcrumb-link-color: light-dark(var(--gray-600), var(--gray-500)),
+    --breadcrumb-link-hover-color: var(--fg-body),
+    --breadcrumb-link-active-color: var(--fg-body)
+  ) !default,
+
+  $card-tokens: (
+    --card-border-radius: var(--radius-5),
+    --card-box-shadow: "0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)"
+  ) !default,
+
+  $accordion-tokens: (
+    --accordion-active-bg: transparent
+  ) !default,
+
+  $alert-tokens: (
+    --alert-bg: light-dark(transparent, var(--gray-900)),
+    --alert-border-radius: .875rem
+  ) !default,
+
+  $badge-tokens: (
+    --badge-font-weight: var(--font-weight-medium)
+  ) !default,
+
+  $tooltip-tokens: (
+    --tooltip-font-size: .765625rem,
+    --tooltip-padding-x: .675rem
+  ) !default,
+
+  $popover-tokens: (
+    --popover-box-shadow: "0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)",
+    --popover-header-bg: transparent
+  ) !default,
+
+  $toast-tokens: (
+    --toast-box-shadow: "0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)",
+    --toast-header-color: var(--fg-body)
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-box-shadow: "0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)"
+  ) !default,
+
+  $drawer-tokens: (
+    --drawer-padding-x: 2rem,
+    --drawer-padding-y: 2rem
+  ) !default,
+
+  $progress-tokens: (
+    --progress-height: .5rem
+  ) !default
+);

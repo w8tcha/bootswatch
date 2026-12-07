@@ -1,0 +1,226 @@
+// Lux 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Lux's tokens:
+//   @use "bootswatch/dist/lux/variables";
+//   @use "bootswatch/dist/lux/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Options
+  //
+
+  $enable-rounded: false !default,
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (success is green, and so
+  // on; Lux's primary is near-black, see below).
+  $colors: (
+    "blue":   #007bff,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #d9534f,
+    "orange": #fd7e14,
+    "yellow": #f0ad4e,
+    "green":  #4bbf73,
+    "teal":   #20c997,
+    "cyan":   #1f9bcf,
+    "gray":   #adb5bd
+  ) !default,
+
+  // Keep Lux's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #f0f1f2,
+    --gray-300: #e0e1e2,
+    --gray-400: #cdcecf,
+    --gray-500: #adb5bd,
+    --gray-600: #919aa1,
+    --gray-700: #55595c,
+    --gray-800: #343a40,
+    --gray-900: #1a1a1a
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  $theme-colors: (
+    // Lux's primary is near-black. In dark mode it goes a touch darker so
+    // solid and outline buttons still stand off the dark body.
+    "primary": (
+      "base": var(--gray-900),
+      "fg": light-dark(var(--gray-900), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--black), var(--white)),
+      "bg": light-dark(var(--gray-900), #080808),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-900), #080808),
+      "focus-ring": color-mix(in oklch, light-dark(var(--gray-900), var(--gray-500)) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Lux's yellow and cyan are dark enough for white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Lux's secondary is white with dark text, in both color modes.
+    "secondary": (
+      "base": var(--white),
+      "fg": light-dark(var(--gray-700), var(--gray-500)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": var(--white),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": var(--gray-100),
+      "focus-ring": color-mix(in oklch, var(--gray-500) 50%, var(--bg-body)),
+      "contrast": var(--gray-900)
+    ),
+    // Lux's dark is a slate gray.
+    "inverse": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-800), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-800), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-800) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-700), var(--gray-050))
+  ) !default,
+
+  //
+  // Typography
+  //
+
+  // Lux runs every weight one step lighter.
+  $font-weights: (
+    light: 200,
+    normal: 300,
+    medium: 400,
+    semibold: 500,
+    bold: 600
+  ) !default,
+
+  $type-tokens: (
+    --heading-font-weight: 600
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --body-font-family: "'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    --heading-color: light-dark(var(--gray-900), var(--fg-body)),
+    // Lux draws (almost) no borders.
+    --border-width: 0,
+    --btn-input-padding-y: .75rem,
+    --btn-input-padding-x: 1.5rem,
+    --btn-input-sm-padding-y: .5rem,
+    --btn-input-sm-padding-x: 1rem,
+    --btn-input-lg-padding-y: 2rem,
+    --btn-input-lg-padding-x: 2rem,
+    // A near-black checked control disappears on the dark body.
+    --control-checked-bg: light-dark(var(--primary-base), var(--gray-500)),
+    --control-active-bg: light-dark(var(--primary-base), var(--gray-500))
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $button-tokens: (
+    --btn-font-weight: var(--font-weight-bold)
+  ) !default,
+
+  $button-link-tokens: (
+    --btn-font-weight: var(--font-weight-bold)
+  ) !default,
+
+  $table-tokens: (
+    --table-cell-padding-y: 1.5rem,
+    --table-cell-padding-x: 1.5rem,
+    --table-border-width: 1px,
+    --table-border-color: light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 5%))
+  ) !default,
+
+  $form-control-tokens: (
+    --control-bg: light-dark(var(--gray-200), var(--gray-800)),
+    --control-disabled-bg: light-dark(var(--gray-300), var(--gray-700))
+  ) !default,
+
+  $input-group-addon-tokens: (
+    --input-group-addon-bg: light-dark(var(--gray-300), var(--gray-700))
+  ) !default,
+
+  $range-tokens: (
+    --range-track-fill-bg: var(--theme-bg, light-dark(var(--primary-base), var(--gray-600))),
+    --range-thumb-bg: var(--theme-bg, light-dark(var(--primary-base), var(--gray-600))),
+    --range-thumb-disabled-bg: light-dark(var(--fg-3), var(--gray-800))
+  ) !default,
+
+  $navbar-tokens: (
+    --navbar-padding-y: 1.5rem,
+    --navbar-color: light-dark(rgb(0 0 0 / 30%), var(--fg-3)),
+    --navbar-hover-color: light-dark(var(--gray-900), var(--fg-1)),
+    --navbar-active-color: light-dark(var(--gray-900), var(--fg-body)),
+    --navbar-brand-margin-end: 2rem
+  ) !default,
+
+  $navbar-dark-tokens: (
+    --navbar-hover-color: var(--white)
+  ) !default,
+
+  $navbar-nav-tokens: (
+    --nav-link-padding-y: .715rem
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-border-color: transparent,
+    --pagination-hover-border-color: transparent,
+    --pagination-disabled-border-color: transparent
+  ) !default,
+
+  $popover-tokens: (
+    --popover-border-color: transparent,
+    --popover-header-bg: transparent,
+    --popover-bg: light-dark(var(--bg-body), color-mix(in oklch, var(--bg-body), #fff 5%))
+  ) !default,
+
+  $toast-tokens: (
+    --toast-header-bg: transparent,
+    --toast-bg: light-dark(var(--bg-body), color-mix(in oklch, var(--bg-body), #fff 5%))
+  ) !default,
+
+  $dialog-tokens: (
+    --dialog-bg: light-dark(var(--bg-body), color-mix(in oklch, var(--bg-body), #fff 5%))
+  ) !default
+);

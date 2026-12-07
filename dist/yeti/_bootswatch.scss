@@ -1,376 +1,114 @@
-// Yeti 5.3.9
+// Yeti 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "sass:map";
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Navbar
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-.navbar {
-  font-weight: $headings-font-weight;
-}
+  // Navbar
 
-.bg-primary {
-  .dropdown-menu {
-    background-color: $primary;
-
-    .dropdown-item,
-    .dropdown-item:focus {
-      color: $navbar-dark-color;
-    }
-
-    .dropdown-item.active,
-    .dropdown-item:hover,
-    .dropdown-item:focus {
-      color: $white;
-      background-color: shade-color($primary, 10%);
-    }
-  }
-}
-
-.bg-dark {
-  background-color: $gray-800 !important;
-
-  .dropdown-menu {
-    background-color: $gray-800;
-
-    .dropdown-item,
-    .dropdown-item:focus {
-      color: $navbar-dark-color;
-    }
-
-    .dropdown-item.active,
-    .dropdown-item:hover,
-    .dropdown-item:focus  {
-      color: $white;
-      background-color: shade-color($gray-800, 10%);
-    }
-  }
-}
-
-.bg-light {
-  .dropdown-menu {
-    background-color: $gray-200;
-
-    .dropdown-item,
-    .dropdown-item:focus {
-      color: $navbar-light-color;
-    }
-
-    .dropdown-item.active,
-    .dropdown-item:hover,
-    .dropdown-item:focus  {
-      color: $navbar-light-hover-color;
-      background-color: tint-color($gray-200, 10%);
-    }
-  }
-}
-
-// Buttons
-
-.btn {
-  &-primary {
-    border-color: shade-color($primary, 10%);
+  .navbar {
+    font-weight: 300;
   }
 
-  &-secondary {
-    border-color: shade-color($secondary, 10%);
+  // Menus in a primary navbar take its color.
+  .bg-primary .menu {
+    --menu-bg: var(--primary-bg);
+    --menu-border-color: color-mix(in oklch, var(--primary-bg), #000 10%);
+    --menu-item-color: rgb(255 255 255 / 70%);
+    --menu-item-hover-color: var(--white);
+    --menu-item-hover-bg: color-mix(in oklch, var(--primary-bg), #000 10%);
+    --menu-item-active-color: var(--white);
+    --menu-item-active-bg: color-mix(in oklch, var(--primary-bg), #000 10%);
   }
 
-  &-success {
-    border-color: shade-color($success, 10%);
+  // Buttons
+
+  // Solid buttons get a border a shade darker than their background.
+  .btn-solid[class*="theme-"] {
+    --btn-border-color: color-mix(in oklch, var(--theme-bg), #000 10%);
   }
 
-  &-info {
-    color: $white;
-    border-color: shade-color($info, 10%);
-  }
-
-  &-danger {
-    border-color: shade-color($danger, 10%);
-  }
-
-  &-warning {
-    color: $white;
-    border-color: shade-color($warning, 10%);
-  }
-
-  &-light {
-    border-color: shade-color($light, 10%);
-  }
-
-  &-dark {
-    border-color: shade-color($dark, 10%);
-  }
-}
-
-.btn-outline-secondary {
-  color: var(--bs-primary-color);
-}
-
-.btn-group {
-  .dropdown-menu {
+  // A menu opened from a solid button in a button group takes its color.
+  .btn-group .menu {
     border-top-width: 0;
   }
 
-  .dropdown-toggle {
-    &.btn-primary ~ .dropdown-menu {
-      background-color: $primary;
-      border-color: shade-color($primary, 10%);
-
-      .dropdown-item {
-        color: $white;
-      }
-
-      .dropdown-item:hover,
-      .dropdown-item:focus {
-        background-color: shade-color($primary, 16%);
-      }
-    }
-
-    &.btn-secondary ~ .dropdown-menu {
-      background-color: $secondary;
-      border-color: shade-color($secondary, 10%);
-
-      .dropdown-item {
-        color: $body-color;
-      }
-
-      .dropdown-item:hover,
-      .dropdown-item:focus {
-        background-color: shade-color($secondary, 16%);
-      }
-    }
-
-    &.btn-success ~ .dropdown-menu {
-      background-color: $success;
-      border-color: shade-color($success, 10%);
-
-      .dropdown-item {
-        color: $white;
-      }
-
-      .dropdown-item:hover,
-      .dropdown-item:focus {
-        background-color: shade-color($success, 16%);
-      }
-    }
-
-    &.btn-info ~ .dropdown-menu {
-      background-color: $info;
-      border-color: shade-color($info, 10%);
-
-      .dropdown-item {
-        color: $white;
-      }
-
-      .dropdown-item:hover,
-      .dropdown-item:focus {
-        background-color: shade-color($info, 16%);
-      }
-    }
-
-    &.btn-warning ~ .dropdown-menu {
-      background-color: $warning;
-      border-color: shade-color($warning, 10%);
-
-      .dropdown-item {
-        color: $white;
-      }
-
-      .dropdown-item:hover,
-      .dropdown-item:focus {
-        background-color: shade-color($warning, 16%);
-      }
-    }
-
-    &.btn-danger ~ .dropdown-menu {
-      background-color: $danger;
-      border-color: shade-color($danger, 10%);
-
-      .dropdown-item {
-        color: $white;
-      }
-
-      .dropdown-item:hover,
-      .dropdown-item:focus {
-        background-color: shade-color($danger, 16%);
-      }
-    }
-  }
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
-    }
-  }
-}
-
-.blockquote-footer {
-  color: $gray-600;
-}
-
-// Tables
-
-table {
-  font-size: $font-size-sm;
-}
-
-.table-secondary,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-label,
-.control-label,
-.help-block,
-.checkbox,
-.radio,
-.form-control-feedback {
-  font-size: $font-size-sm;
-}
-
-// Navs
-
-.dropdown-item {
-  padding-top: .75rem;
-  padding-bottom: .75rem;
-  font-size: $font-size-sm;
-  font-weight: 300;
-}
-
-.nav-pills {
-  .active {
-    border: 1px solid shade-color($primary, 10%);
-  }
-}
-
-.breadcrumb {
-  font-size: $font-size-sm;
-  font-weight: 300;
-  text-transform: uppercase;
-  border: 1px solid $dropdown-border-color;
-}
-
-.pagination {
-  font-weight: 300;
-
-  .page-link {
-    margin-right: .1em;
-    margin-left: .1em;
-    border-color: transparent;
-    border-radius: 3px;
-
-    &:hover,
-    &:focus {
-      text-decoration: none;
+  @each $color in map.keys($theme-colors) {
+    .btn-group > .btn-solid.theme-#{$color} ~ .menu {
+      --menu-bg: var(--#{$color}-bg);
+      --menu-border-color: color-mix(in oklch, var(--#{$color}-bg), #000 10%);
+      --menu-item-color: var(--#{$color}-contrast);
+      --menu-item-hover-color: var(--#{$color}-contrast);
+      --menu-item-hover-bg: color-mix(in oklch, var(--#{$color}-bg), #000 16%);
     }
   }
 
-  .page-item.disabled {
-    .page-link {
-      border-color: transparent;
-    }
-  }
-}
+  // Typography
 
-.pagination,
-.pagination-lg,
-.pagination-sm {
-  .page-item:first-child,
-  .page-item:last-child {
-    .page-link {
-      border-radius: 3px;
-    }
-  }
-}
-
-@include color-mode(dark) {
-  .dropdown-menu {
-    --bs-dropdown-bg: var(--bs-gray-800);
+  table,
+  label {
+    font-size: var(--font-size-sm);
   }
 
+  // Navs
+
+  .menu {
+    --menu-border-color: light-dark(rgb(0 0 0 / 10%), var(--border-color-translucent));
+  }
+
+  .menu-item {
+    font-weight: 300;
+  }
+
+  .nav-pills .nav-link.active {
+    border-color: color-mix(in oklch, var(--primary-bg), #000 10%);
+  }
+
+  .breadcrumb {
+    font-weight: 300;
+    text-transform: uppercase;
+    border: 1px solid light-dark(rgb(0 0 0 / 10%), var(--border-color-translucent));
+  }
+
+  // Separate, slightly rounded page links.
   .pagination {
-    --bs-pagination-disabled-color: #{$gray-700};
+    font-weight: 300;
+
+    .page-link {
+      margin-inline: .1em;
+      border-radius: 3px;
+
+      &:hover,
+      &:focus {
+        text-decoration: none;
+      }
+    }
   }
-}
 
-.list-group {
-  font-size: $font-size-sm;
-  font-weight: 300;
-}
-
-.list-group-item.disabled,
-.list-group-item:disabled {
-  background-color: var(--bs-secondary-bg);
-}
-
-// Indicators
-
-.alert {
-  font-size: $font-size-sm;
-  font-weight: 300;
-
-  .alert-link {
-    text-decoration: underline;
+  .list-group {
+    font-size: var(--font-size-sm);
+    font-weight: 300;
   }
-}
 
-.badge {
-  &.bg-secondary,
-  &.bg-light {
-    color: $dark;
+  // Indicators
+
+  .alert {
+    font-size: var(--font-size-sm);
+    font-weight: 300;
+
+    .alert-link {
+      font-weight: 400;
+      text-decoration: underline;
+    }
   }
-}
-
-// Progress bars
-
-.progress[value] {
-  height: 22px;
-  padding: 2px;
-  background-color: #f6f6f6;
-  border: 1px solid #ccc;
-  @include box-shadow(none);
-}
-
-// Popovers
-
-.popover-header {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
 }

@@ -1,0 +1,12 @@
+// United 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// United needs no rules of its own: its colors and font are set through
+// Bootstrap's tokens in _variables.scss.

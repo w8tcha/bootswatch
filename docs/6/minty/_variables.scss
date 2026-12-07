@@ -1,0 +1,171 @@
+// Minty 6.0.0-alpha.2
+// Bootswatch
+//
+// Loading this file loads Bootstrap configured with Minty's tokens:
+//   @use "bootswatch/dist/minty/variables";
+//   @use "bootswatch/dist/minty/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
+
+@forward "bootstrap/scss/bootstrap" with (
+
+  //
+  // Options
+  //
+
+  // Minty's base radius; the radius scale is derived from it.
+  $radius: .4rem !default,
+
+  //
+  // Color system
+  //
+
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #007bff,
+    "indigo": #6610f2,
+    "purple": #6f42c1,
+    "pink":   #e83e8c,
+    "red":    #ff7851,
+    "orange": #fd7e14,
+    "yellow": #ffce67,
+    "green":  #56cc9d,
+    "teal":   #20c997,
+    "cyan":   #6cc3d5,
+    "gray":   #aaa
+  ) !default,
+
+  // Keep Minty's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #f8f9fa,
+    --gray-200: #f7f7f9,
+    --gray-300: #eceeef,
+    --gray-400: #ced4da,
+    --gray-500: #aaa,
+    --gray-600: #888,
+    --gray-700: #5a5a5a,
+    --gray-800: #343a40,
+    --gray-900: #212529
+  ) !default,
+
+  // A sub-map replaces the default one, so each lists every key.
+  // Minty's primary and secondary are not palette colors; their steps mix
+  // them with white and black like the palette does.
+  $theme-colors: (
+    // Minty's primary is mint, with white text.
+    "primary": (
+      "base": #78c2ad,
+      "fg": light-dark(color-mix(in oklch, var(--black) 16%, #78c2ad), color-mix(in oklch, var(--white) 20%, #78c2ad)),
+      "fg-emphasis": light-dark(color-mix(in oklch, var(--black) 48%, #78c2ad), color-mix(in oklch, var(--white) 60%, #78c2ad)),
+      "bg": #78c2ad,
+      "bg-subtle": light-dark(color-mix(in oklch, var(--white) 80%, #78c2ad), color-mix(in oklch, var(--black) 64%, #78c2ad)),
+      "bg-muted": light-dark(color-mix(in oklch, var(--white) 60%, #78c2ad), color-mix(in oklch, var(--black) 48%, #78c2ad)),
+      "border": light-dark(color-mix(in oklch, var(--white) 40%, #78c2ad), color-mix(in oklch, var(--black) 16%, #78c2ad)),
+      "focus-ring": color-mix(in oklch, #78c2ad 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Minty's secondary is a soft pink, with white text.
+    "secondary": (
+      "base": #f3969a,
+      "fg": light-dark(color-mix(in oklch, var(--black) 16%, #f3969a), color-mix(in oklch, var(--white) 20%, #f3969a)),
+      "fg-emphasis": light-dark(color-mix(in oklch, var(--black) 48%, #f3969a), color-mix(in oklch, var(--white) 60%, #f3969a)),
+      "bg": #f3969a,
+      "bg-subtle": light-dark(color-mix(in oklch, var(--white) 80%, #f3969a), color-mix(in oklch, var(--black) 64%, #f3969a)),
+      "bg-muted": light-dark(color-mix(in oklch, var(--white) 60%, #f3969a), color-mix(in oklch, var(--black) 48%, #f3969a)),
+      "border": light-dark(color-mix(in oklch, var(--white) 40%, #f3969a), color-mix(in oklch, var(--black) 16%, #f3969a)),
+      "focus-ring": color-mix(in oklch, #f3969a 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Minty's pastel yellow and cyan carry white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Minty's dark is a slate gray.
+    "inverse": (
+      "base": var(--gray-800),
+      "fg": light-dark(var(--gray-800), var(--gray-200)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--white)),
+      "bg": light-dark(var(--gray-800), var(--gray-200)),
+      "bg-subtle": light-dark(var(--gray-100), var(--gray-800)),
+      "bg-muted": light-dark(var(--gray-200), var(--gray-700)),
+      "border": light-dark(var(--gray-400), var(--gray-500)),
+      "focus-ring": color-mix(in oklch, var(--gray-800) 50%, var(--bg-body)),
+      "contrast": light-dark(var(--white), var(--gray-900))
+    )
+  ) !default,
+
+  $theme-fgs: (
+    "body": light-dark(var(--gray-600), var(--gray-050))
+  ) !default,
+
+  //
+  // Global tokens
+  //
+
+  $root-tokens: (
+    --heading-color: light-dark(var(--gray-700), var(--fg-body))
+  ) !default,
+
+  $type-tokens: (
+    --heading-font-family: "Montserrat, -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  ) !default,
+
+  //
+  // Components
+  //
+
+  $table-tokens: (
+    --table-border-color: light-dark(rgb(0 0 0 / 5%), var(--border-color))
+  ) !default,
+
+  $menu-tokens: (
+    --menu-item-hover-color: var(--secondary-contrast),
+    --menu-item-hover-bg: var(--secondary-bg)
+  ) !default,
+
+  $pagination-tokens: (
+    --pagination-color: var(--white),
+    --pagination-bg: var(--primary-bg),
+    --pagination-border-color: var(--primary-bg),
+    --pagination-hover-color: var(--white),
+    --pagination-hover-bg: var(--secondary-bg),
+    --pagination-hover-border-color: var(--secondary-bg),
+    --pagination-active-color: var(--white),
+    --pagination-active-bg: var(--secondary-bg),
+    --pagination-active-border-color: var(--secondary-bg),
+    --pagination-disabled-color: var(--white),
+    --pagination-disabled-bg: light-dark(#cce8e0, color-mix(in oklch, var(--primary-bg), #000 50%)),
+    --pagination-disabled-border-color: light-dark(#cce8e0, color-mix(in oklch, var(--primary-bg), #000 50%))
+  ) !default,
+
+  // Minty's breadcrumb is a mint bar with white links.
+  $breadcrumb-tokens: (
+    --breadcrumb-bg: var(--primary-bg),
+    --breadcrumb-border-radius: .25rem,
+    --breadcrumb-divider-color: var(--white),
+    --breadcrumb-link-color: rgb(255 255 255 / 55%),
+    --breadcrumb-link-hover-color: var(--white),
+    --breadcrumb-link-hover-bg: transparent,
+    --breadcrumb-link-active-color: var(--white)
+  ) !default
+);

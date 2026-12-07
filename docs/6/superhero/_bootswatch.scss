@@ -1,0 +1,86 @@
+// Superhero 6.0.0-alpha.2
+// Bootswatch
+
+@use "variables" as *;
+
+$web-font-path: "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" !default;
+@if $web-font-path {
+  @import url($web-font-path);
+}
+
+// Superhero is dark only: Bootstrap's light-dark() tokens use their dark values.
+:root,
+[data-bs-theme] {
+  color-scheme: dark;
+}
+
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
+
+  // Tables
+
+  .table {
+    font-size: var(--font-size-sm);
+
+    a:not([class*="btn"]) {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .menu a {
+      text-decoration: none;
+    }
+
+    .fg-secondary {
+      color: color-mix(in oklch, var(--white) 40%, transparent);
+    }
+  }
+
+  // Forms
+
+  // Plaintext controls sit on the page, not in a light control.
+  .form-control-plaintext {
+    --control-fg: var(--fg-body);
+  }
+
+  // Floating labels sit inside the white controls.
+  .form-floating > label {
+    color: var(--gray-500);
+  }
+
+  // Navs
+
+  .page-link:hover,
+  .page-link:focus {
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  // Indicators
+
+  // Superhero's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border: 0;
+
+    @if $enable-gradients {
+      background-image: linear-gradient(180deg, color-mix(in oklch, var(--white) 15%, var(--theme-bg)), var(--theme-bg));
+    }
+
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  // Containers
+
+  .dialog-header,
+  .dialog-footer {
+    background-color: color-mix(in oklch, var(--white) 7.5%, transparent);
+  }
+}

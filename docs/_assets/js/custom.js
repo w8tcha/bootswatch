@@ -1,131 +1,134 @@
-/* globals bootstrap:false, Prism:false */
+/* globals Prism:false */
 
-(function () {
-  'use strict';
+// Bootstrap 6 ships ES modules only: importing the bundle also sets up its
+// data attribute API (menus, drawers, tabs, dialogs, …).
+import { Dialog, Popover, Tooltip } from '../../_vendor/bootstrap/dist/js/bootstrap.bundle.min.js';
 
-  //  Helper functions
-  function escapeHtml(html) {
-    return html.replace(/×/g, '&times;')
-               .replace(/«/g, '&laquo;')
-               .replace(/»/g, '&raquo;')
-               .replace(/←/g, '&larr;')
-               .replace(/→/g, '&rarr;');
+//  Helper functions
+function escapeHtml(html) {
+  return html.replace(/×/g, '&times;')
+             .replace(/«/g, '&laquo;')
+             .replace(/»/g, '&raquo;')
+             .replace(/←/g, '&larr;')
+             .replace(/→/g, '&rarr;');
+}
+
+function cleanSource(html) {
+  // Escape HTML, split the lines to an Array, remove empty elements
+  // and finally remove the last element
+  let lines = escapeHtml(html).split('\n').filter(Boolean).slice(0, -1);
+  const indentSize = lines[0].length - lines[0].trim().length;
+  const re = new RegExp(' {' + indentSize + '}');
+
+  lines = lines.map(line => {
+    return re.test(line) ? line.slice(Math.max(0, indentSize)) : line;
+  });
+
+  return lines.join('\n');
+}
+
+// Add/remove `.navbar-transparent` on scroll; should probably be throttled later
+function addNavbarTransparentClass() {
+  const navBarElement = document.querySelector('#home > .navbar');
+
+  if (!navBarElement) {
+    return;
   }
 
-  function cleanSource(html) {
-    // Escape HTML, split the lines to an Array, remove empty elements
-    // and finally remove the last element
-    let lines = escapeHtml(html).split('\n').filter(Boolean).slice(0, -1);
-    const indentSize = lines[0].length - lines[0].trim().length;
-    const re = new RegExp(' {' + indentSize + '}');
+  window.addEventListener('scroll', () => {
+    const scroll = document.documentElement.scrollTop;
 
-    lines = lines.map(line => {
-      return re.test(line) ? line.slice(Math.max(0, indentSize)) : line;
-    });
+    if (scroll > 50) {
+      navBarElement.classList.remove('navbar-transparent');
+    } else {
+      navBarElement.classList.add('navbar-transparent');
+    }
+  });
+}
 
-    return lines.join('\n');
+// Add source dialogs
+function addSourceDialogs() {
+  const sourceDialogElement = document.getElementById('source-modal');
+
+  if (!sourceDialogElement) {
+    return;
   }
 
-  // Add/remove `.navbar-transparent` on scroll; should probably be throttled later
-  function addNavbarTransparentClass() {
-    const navBarElement = document.querySelector('#home > .navbar');
+  const sourceDialog = Dialog.getOrCreateInstance(sourceDialogElement);
 
-    if (!navBarElement) {
+  sourceDialogElement.querySelector('.btn-copy').addEventListener('click', () => {
+    if (navigator.clipboard) {
+      const code = sourceDialogElement.querySelector('.dialog-body pre').innerText;
+      navigator.clipboard.writeText(code);
+    }
+
+    sourceDialog.hide();
+  });
+
+  document.body.addEventListener('click', event => {
+    if (!event.target.matches('.source-button')) {
       return;
     }
 
-    window.addEventListener('scroll', () => {
-      const scroll = document.documentElement.scrollTop;
+    let html = event.target.parentNode.innerHTML;
 
-      if (scroll > 50) {
-        navBarElement.classList.remove('navbar-transparent');
+    html = Prism.highlight(cleanSource(html), Prism.languages.html, 'html');
+
+    sourceDialogElement.querySelector('code').innerHTML = html;
+    sourceDialog.show();
+  }, false);
+}
+
+// Switch between light, dark and automatic (system) color modes
+function toggleColorModeMenu() {
+  const buttons = document.querySelectorAll('[data-bs-theme-value]');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const mode = button.getAttribute('data-bs-theme-value');
+
+      if (mode === 'auto') {
+        document.documentElement.removeAttribute('data-bs-theme');
       } else {
-        navBarElement.classList.add('navbar-transparent');
+        document.documentElement.setAttribute('data-bs-theme', mode);
+      }
+
+      for (const other of buttons) {
+        other.setAttribute('aria-pressed', String(other === button));
       }
     });
   }
+}
 
-  // Add source modals
-  function addSourceModals() {
-    const sourceModalElement = document.getElementById('source-modal');
+addNavbarTransparentClass();
 
-    if (!sourceModalElement) {
-      return;
-    }
+addSourceDialogs();
 
-    sourceModalElement.querySelector('.btn-copy').addEventListener('click', (e) => {
-      if (navigator.clipboard) {
-        const code = sourceModalElement.querySelector('.modal-body pre').innerText;
-        navigator.clipboard.writeText(code);
-      }
+toggleColorModeMenu();
 
-      const sourceModal = bootstrap.Modal.getOrCreateInstance(sourceModalElement);
-      sourceModal.hide();
-    });
+// Prevent empty `a` elements or `submit` buttons from navigating away
+const targets = document.querySelectorAll('[href="#"], [type="submit"]');
 
-    document.body.addEventListener('click', event => {
-      if (!event.target.matches('.source-button')) {
-        return;
-      }
+for (const element of targets) {
+  element.addEventListener('click', event => {
+    event.preventDefault();
+  });
+}
 
-      const sourceModal = bootstrap.Modal.getOrCreateInstance(sourceModalElement);
-      let html = event.target.parentNode.innerHTML;
+// Add the "View Source" buttons in each component
+const bsComponents = document.querySelectorAll('.bs-component');
 
-      html = Prism.highlight(cleanSource(html), Prism.languages.html, 'html');
+for (const element of bsComponents) {
+  const button = '<button class="source-button btn-solid theme-primary btn-xs" type="button" tabindex="0" aria-label="View source"><i class="bi bi-code"></i></button>';
+  element.insertAdjacentHTML('beforeend', button);
+}
 
-      sourceModalElement.querySelector('code').innerHTML = html;
-      sourceModal.show();
-    }, false);
-  }
+// Initialize popovers
+for (const popover of document.querySelectorAll('[data-bs-toggle="popover"]')) {
+  new Popover(popover); // eslint-disable-line no-new
+}
 
-  // Toggle light and dark themes
-  function toggleThemeMenu() {
-    let themeMenu = document.querySelector('#theme-menu');
-
-    if (!themeMenu) return;
-
-    document.querySelectorAll('[data-bs-theme-value]').forEach(value => {
-      value.addEventListener('click', () => {
-        const theme = value.getAttribute('data-bs-theme-value');
-        document.documentElement.setAttribute('data-bs-theme', theme);
-      });
-    });
-  }
-
-  addNavbarTransparentClass();
-
-  addSourceModals();
-
-  toggleThemeMenu();
-
-  // Prevent empty `a` elements or `submit` buttons from navigating away
-  const targets = document.querySelectorAll('[href="#"], [type="submit"]');
-
-  for (const element of targets) {
-    element.addEventListener('click', event => {
-      event.preventDefault();
-    });
-  }
-
-  // Add the "View Source" buttons in each component
-  const bsComponents = document.querySelectorAll('.bs-component');
-
-  for (const element of bsComponents) {
-    const button = '<button class="source-button btn btn-primary btn-xs" type="button" tabindex="0"><i class="bi bi-code"></i></button>';
-    element.insertAdjacentHTML('beforeend', button);
-  }
-
-  // Initialize popovers
-  const popoverElements = document.querySelectorAll('[data-bs-toggle="popover"]');
-
-  for (const popover of popoverElements) {
-    new bootstrap.Popover(popover); // eslint-disable-line no-new
-  }
-
-  // Initialize tooltips
-  const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-
-  for (const tooltip of tooltipElements) {
-    new bootstrap.Tooltip(tooltip); // eslint-disable-line no-new
-  }
-})();
+// Initialize tooltips
+for (const tooltip of document.querySelectorAll('[data-bs-toggle="tooltip"]')) {
+  new Tooltip(tooltip); // eslint-disable-line no-new
+}

@@ -1,297 +1,116 @@
-// Sandstone 5.3.9
+// Sandstone 6.0.0-alpha.2
 // Bootswatch
 
-
-// Variables
+@use "variables" as *;
 
 $web-font-path: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" !default;
 @if $web-font-path {
-  @import url("#{$web-font-path}");
+  @import url($web-font-path);
 }
 
-// Navbar
-
-.sandstone {
+// Sandstone's small uppercase labels, used on navs, buttons and menus.
+@mixin sandstone {
   font-size: 13px;
   font-weight: 500;
   line-height: 22px;
   text-transform: uppercase;
 }
 
-.navbar {
-  .nav-link {
-    @extend .sandstone;
-  }
+// Bootstrap puts its styles in cascade layers. `custom` sits above the
+// components and below the helpers and utilities, so these rules override
+// components and utility classes still win.
+@layer custom {
 
-  &-form input,
-  &-form .form-control {
-    border: none;
-  }
-}
+  // Navbar
 
-// Buttons
+  .navbar {
+    .nav-link {
+      @include sandstone();
+    }
 
-.btn {
-  @extend .sandstone;
-
-  &:hover {
-    border-color: transparent;
-  }
-
-  &-success,
-  &-warning {
-    color: $white;
-  }
-}
-
-// Tables
-
-.table {
-  .thead-dark th {
-    background-color: $dark;
-  }
-}
-
-.table-primary,
-.table-secondary,
-.table-success,
-.table-warning,
-.table-danger,
-.table-info,
-.table-light {
-  --#{$prefix}table-color: #{$body-color};
-}
-
-// Forms
-
-input,
-.form-control {
-  @include box-shadow(none);
-
-  &:focus {
-    @include box-shadow(none);
-  }
-}
-
-// Navs
-
-.nav-tabs {
-  .nav-link {
-    @extend .sandstone;
-    background-color: $gray-200;
-    border-color: $gray-300;
-  }
-
-  .nav-link,
-  .nav-link:hover,
-  .nav-link:focus {
-    color: $gray-600;
-  }
-
-  .nav-link.disabled,
-  .nav-link.disabled:hover,
-  .nav-link.disabled:focus {
-    color: $nav-link-disabled-color;
-    background-color: $gray-200;
-    border-color: $gray-300;
-  }
-}
-
-.nav-pills {
-  .nav-link {
-    @extend .sandstone;
-    color: $gray-600;
-    border: 1px solid transparent;
-  }
-
-  .nav-link.active,
-  .nav-link:hover,
-  .nav-link:focus {
-    background-color: $gray-200;
-    border-color: $gray-300;
-  }
-
-  .nav-link.disabled,
-  .nav-link.disabled:hover {
-    color: $gray-300;
-    background-color: transparent;
-    border-color: transparent;
-  }
-}
-
-.breadcrumb {
-  @extend .sandstone;
-  border: 1px solid $gray-300;
-}
-
-.pagination {
-  @extend .sandstone;
-
-  a:hover {
-    text-decoration: none;
-  }
-}
-
-.dropdown-menu {
-  .dropdown-item {
-    @extend .sandstone;
-  }
-}
-
-// Indicators
-
-.alert {
-  color: $white;
-
-  a,
-  .alert-link {
-    color: $white;
-    text-decoration: underline;
-  }
-
-  &-primary {
-    &,
-    > th,
-    > td {
-      background-color: $primary;
+    .form-control {
+      border: 0;
     }
   }
 
-  &-secondary {
-    &,
-    > th,
-    > td {
-      background-color: $secondary;
+  // Buttons
+
+  #{$btn-variant-selectors} {
+    @include sandstone();
+
+    &:hover {
+      border-color: transparent;
     }
   }
 
-  &-success {
-    &,
-    > th,
-    > td {
-      background-color: $success;
-    }
-  }
+  // Navs
 
-  &-info {
-    &,
-    > th,
-    > td {
-      background-color: $info;
-    }
-  }
-
-  &-danger {
-    &,
-    > th,
-    > td {
-      background-color: $danger;
-    }
-  }
-
-  &-warning {
-    &,
-    > th,
-    > td {
-      background-color: $warning;
-    }
-  }
-
-  &-dark {
-    &,
-    > th,
-    > td {
-      background-color: $dark;
-    }
-  }
-
-  &-light {
-    &,
-    > th,
-    > td {
-      background-color: $light;
-    }
-
-    &,
-    a:not(.btn),
-    .alert-link {
-      color: $body-color;
-    }
-  }
-}
-
-.badge {
-  &.bg-light {
-    color: $dark;
-  }
-}
-
-.tooltip {
-  @extend .sandstone;
-}
-
-// Containers
-
-.modal,
-.toast,
-.offcanvas {
-  .btn-close {
-    background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$gray-300}'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/></svg>"));
-  }
-}
-
-@include color-mode(dark) {
   .nav-tabs {
-    --#{$prefix}nav-tabs-link-active-bg: var(--#{$prefix}body-bg);
+    --nav-link-color: light-dark(var(--gray-600), var(--gray-300));
+    --nav-link-hover-color: light-dark(var(--gray-600), var(--gray-300));
+
+    .nav-link {
+      @include sandstone();
+    }
+
+    // Inactive tabs sit on a light, bordered background.
+    .nav-link:not(.active) {
+      background-color: light-dark(var(--gray-200), var(--bg-2));
+      border-color: light-dark(var(--gray-300), var(--gray-700));
+    }
+  }
+
+  .nav-pills {
+    --nav-link-color: light-dark(var(--gray-600), var(--gray-300));
+    --nav-link-hover-color: light-dark(var(--gray-600), var(--gray-300));
+    --nav-link-hover-bg: light-dark(var(--gray-200), var(--gray-800));
+
+    .nav-link {
+      @include sandstone();
+    }
+
+    .nav-link.active,
+    .nav-link:hover,
+    .nav-link:focus {
+      border-color: light-dark(var(--gray-300), var(--gray-700));
+    }
   }
 
   .breadcrumb {
-    --#{$prefix}breadcrumb-item-active-color: #{rgba($body-color, .75)};
+    @include sandstone();
+    border: 1px solid light-dark(var(--gray-300), var(--gray-700));
   }
 
-  .list-group {
-    --#{$prefix}list-group-action-color: var(--#{$prefix}body-color);
-    --#{$prefix}list-group-action-hover-color: var(--#{$prefix}body-color);
-    --#{$prefix}list-group-action-hover-bg: var(--#{$prefix}tertiary-bg);
-    --#{$prefix}list-group-action-active-color: var(--#{$prefix}body-color);
-    --#{$prefix}list-group-action-active-bg: var(--#{$prefix}secondary-bg);
-  }
-
-  .popover {
-    --#{$prefix}popover-header-bg: var(--#{$prefix}secondary-bg);
-  }
-}
-
-// Typography
-
-.text-secondary {
-  color: $gray-700 !important;
-}
-
-.link-secondary {
-  color: $gray-700 !important;
-  text-decoration-color: $gray-700 !important;
-
-  &:hover,
-  &:focus {
-    color: $gray-900 !important;
-    text-decoration-color: $gray-900 !important;
-  }
-}
-
-@include color-mode(dark) {
-  .text-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-  }
-
-  .link-secondary {
-    color: var(--#{$prefix}secondary-color) !important;
-    text-decoration-color: var(--#{$prefix}secondary-color) !important;
-
-    &:hover,
-    &:focus {
-      color: var(--#{$prefix}body-color) !important;
-      text-decoration-color: var(--#{$prefix}body-color) !important;
+  .pagination {
+    .page-link {
+      @include sandstone();
     }
+
+    a:hover {
+      text-decoration: none;
+    }
+  }
+
+  .menu-item {
+    @include sandstone();
+  }
+
+  // Indicators
+
+  // Sandstone's alerts are solid, with white text.
+  .alert[class*="theme-"] {
+    color: var(--theme-contrast);
+    background-color: var(--theme-bg);
+    border-color: var(--theme-bg);
+
+    a:not([class*="btn"]),
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  .tooltip {
+    @include sandstone();
   }
 }

@@ -1,92 +1,163 @@
-// Pulse 5.3.9
+// Pulse 6.0.0-alpha.2
 // Bootswatch
-
-$theme: "pulse" !default;
-
 //
-// Color system
-//
+// Loading this file loads Bootstrap configured with Pulse's tokens:
+//   @use "bootswatch/dist/pulse/variables";
+//   @use "bootswatch/dist/pulse/bootswatch";
+// Override any of these with `@use "…/variables" with (…)`.
 
-$white:    #fff !default;
-$gray-100: #fafafa !default;
-$gray-200: #f9f8fc !default;
-$gray-300: #ededed !default;
-$gray-400: #cbc8d0 !default;
-$gray-500: #adb5bd !default;
-$gray-600: #868e96 !default;
-$gray-700: #444 !default;
-$gray-800: #343a40 !default;
-$gray-900: #17141f !default;
-$black:    #000 !default;
+@forward "bootstrap/scss/bootstrap" with (
 
-$blue:    #007bff !default;
-$indigo:  #6610f2 !default;
-$purple:  #593196 !default;
-$pink:    #e83e8c !default;
-$red:     #fc3939 !default;
-$orange:  #fd7e14 !default;
-$yellow:  #efa31d !default;
-$green:   #13b955 !default;
-$teal:    #20c997 !default;
-$cyan:    #009cdc !default;
+  //
+  // Options
+  //
 
-$primary:       $purple !default;
-$secondary:     #a991d4 !default;
-$success:       $green !default;
-$info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
-$light:         $gray-200 !default;
-$dark:          $gray-900 !default;
+  $enable-rounded: false !default,
 
-$min-contrast-ratio:   2.1 !default;
+  //
+  // Color system
+  //
 
-// Options
+  // Bootstrap derives the 025–975 tint and shade tokens of each color from
+  // these, and the default theme colors read them (primary is blue, success
+  // is green, and so on).
+  $colors: (
+    "blue":   #007bff,
+    "indigo": #6610f2,
+    "purple": #593196,
+    "pink":   #e83e8c,
+    "red":    #fc3939,
+    "orange": #fd7e14,
+    "yellow": #efa31d,
+    "green":  #13b955,
+    "teal":   #20c997,
+    "cyan":   #009cdc,
+    "gray":   #adb5bd
+  ) !default,
 
-$enable-rounded: false !default;
+  // Keep Pulse's own gray steps instead of the generated ones.
+  $color-tokens: (
+    --gray-100: #fafafa,
+    --gray-200: #f9f8fc,
+    --gray-300: #ededed,
+    --gray-400: #cbc8d0,
+    --gray-500: #adb5bd,
+    --gray-600: #868e96,
+    --gray-700: #444,
+    --gray-800: #343a40,
+    --gray-900: #17141f
+  ) !default,
 
-// Body
+  // A sub-map replaces the default one, so each lists every key.
+  // Pulse's dark is its gray-900, which the default inverse already uses.
+  $theme-colors: (
+    // Pulse's primary is purple.
+    "primary": (
+      "base": var(--purple-500),
+      "fg": light-dark(var(--purple-600), var(--purple-300)),
+      "fg-emphasis": light-dark(var(--purple-800), var(--purple-200)),
+      "bg": var(--purple-500),
+      "bg-subtle": light-dark(var(--purple-100), var(--purple-900)),
+      "bg-muted": light-dark(var(--purple-200), var(--purple-800)),
+      "border": light-dark(var(--purple-300), var(--purple-600)),
+      "focus-ring": color-mix(in oklch, var(--purple-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Pulse's yellow is dark enough for white text.
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-700), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-600), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)),
+      "contrast": var(--white)
+    ),
+    // Pulse's secondary is a light lavender (not one of the palette colors),
+    // with white text. Its steps mix it with white and black like the palette.
+    "secondary": (
+      "base": #a991d4,
+      "fg": light-dark(var(--gray-700), var(--gray-400)),
+      "fg-emphasis": light-dark(var(--gray-900), var(--gray-200)),
+      "bg": #a991d4,
+      "bg-subtle": light-dark(color-mix(in oklch, var(--white) 80%, #a991d4), color-mix(in oklch, var(--black) 64%, #a991d4)),
+      "bg-muted": light-dark(color-mix(in oklch, var(--white) 60%, #a991d4), color-mix(in oklch, var(--black) 48%, #a991d4)),
+      "border": light-dark(color-mix(in oklch, var(--white) 40%, #a991d4), color-mix(in oklch, var(--black) 16%, #a991d4)),
+      "focus-ring": color-mix(in oklch, #a991d4 50%, var(--bg-body)),
+      "contrast": var(--white)
+    )
+  ) !default,
 
-$body-color:                $gray-700 !default;
+  $theme-fgs: (
+    "body": light-dark(var(--gray-700), var(--gray-050))
+  ) !default,
 
-// Links
+  //
+  // Global tokens
+  //
 
-$link-hover-color:          $primary !default;
+  $root-tokens: (
+    --link-hover-color: var(--link-color)
+  ) !default,
 
-// Tables
+  //
+  // Components
+  //
 
-$table-color:                 initial !default;
+  $table-tokens: (
+    --table-border-color: light-dark(rgb(0 0 0 / 5%), var(--border-color))
+  ) !default,
 
-$table-border-color:          rgba(0, 0, 0, .05) !default;
+  $menu-tokens: (
+    --menu-item-hover-color: var(--primary-contrast),
+    --menu-item-hover-bg: var(--primary-bg)
+  ) !default,
 
-// Forms
+  $nav-tabs-tokens: (
+    --nav-tabs-border-color: light-dark(var(--gray-300), var(--gray-700)),
+    --nav-tabs-link-hover-border-color: var(--primary-base)
+  ) !default,
 
-$input-focus-border-color:              $primary !default;
+  $navbar-tokens: (
+    --navbar-padding-y: 1.2rem
+  ) !default,
 
-// Dropdowns
+  $breadcrumb-tokens: (
+    --breadcrumb-link-active-color: light-dark(var(--gray-700), var(--fg-2))
+  ) !default,
 
-$dropdown-link-hover-color:         $white !default;
-$dropdown-link-hover-bg:            $primary !default;
+  $progress-tokens: (
+    --progress-height: 8px,
+    --progress-bg: light-dark(var(--gray-300), var(--bg-3))
+  ) !default,
 
-// Navs
-
-$nav-tabs-border-color:             $gray-300 !default;
-$nav-tabs-link-hover-border-color:  $primary !default;
-
-// Navbar
-
-$navbar-padding-y:                  1.2rem !default;
-
-// Progress bars
-
-$progress-bg:                       $gray-300 !default;
-$progress-bar-bg:                   $primary !default;
-
-// List group
-
-$list-group-bg:                     $gray-900 !default;
-$list-group-border-color:           transparent !default;
-$list-group-hover-bg:               lighten($list-group-bg, 10%) !default;
-$list-group-active-color:           $white !default;
-$list-group-active-bg:              $list-group-bg !default;
-$list-group-disabled-color:         lighten($list-group-bg, 30%) !default;
+  // Pulse's list groups are dark in both color modes.
+  $list-group-tokens: (
+    --list-group-color: rgb(255 255 255 / 80%),
+    --list-group-bg: var(--gray-900),
+    --list-group-border-color: transparent,
+    --list-group-action-color: rgb(255 255 255 / 80%),
+    --list-group-action-hover-color: var(--white),
+    --list-group-action-hover-bg: color-mix(in oklch, var(--gray-900), #fff 10%),
+    --list-group-action-active-color: var(--white),
+    --list-group-action-active-bg: color-mix(in oklch, var(--gray-900), #fff 10%),
+    --list-group-active-color: var(--white),
+    --list-group-active-bg: var(--gray-900),
+    --list-group-active-border-color: transparent,
+    --list-group-disabled-color: color-mix(in oklch, var(--gray-900), #fff 30%),
+    --list-group-disabled-bg: var(--gray-900)
+  ) !default
+);
