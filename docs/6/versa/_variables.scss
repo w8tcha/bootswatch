@@ -122,6 +122,9 @@
     --body-font-size: .9375rem,
     --border-color: light-dark(var(--gray-200), rgb(255 255 255 / 8%)),
     --border-color-translucent: light-dark(rgb(0 0 0 / 7.5%), rgb(255 255 255 / 8%)),
+    // Keep the height in step with the padding; Bootstrap derives combobox
+    // chip and OTP sizes from it.
+    --btn-input-min-height: calc(var(--btn-input-line-height) * var(--btn-input-font-size) + 2 * (var(--btn-input-padding-y) + var(--border-width))),
     --btn-input-padding-y: .5rem,
     --btn-input-padding-x: 1rem,
     --btn-input-font-size: .875rem,

@@ -218,6 +218,27 @@ function cards(extra) {
 </div>`).join('\n'), 14)
 }
 
+// One element per theme color, e.g. a button or chip in each color.
+function perColor(template, spaces) {
+  return COLORS.map(color => ' '.repeat(spaces) + template(color, title(color))).join('\n')
+}
+
+const INITIALS = ['AB', 'CD', 'EF', 'GH', 'IJ', 'KL', 'MN', 'OP']
+
+function strengthBars() {
+  return indent(['weak', 'fair', 'good', 'strong'].map(level => `<div>
+  <small>${title(level)}</small>
+  <div class="strength-bar" data-bs-strength="${level}"></div>
+</div>`).join('\n'), 16)
+}
+
+function overflowItems() {
+  const links = ['Home', 'Dashboard', 'Products', 'Services', 'Analytics', 'Reports', 'Settings', 'Help']
+  return indent(links.map((link, i) => `<li class="nav-item">
+  <a class="nav-link${i === 0 ? ' active" aria-current="page' : ''}" href="#">${link}</a>
+</li>`).join('\n'), 18)
+}
+
 function render(name) {
   const blocks = {
     title: title(name),
@@ -235,6 +256,14 @@ function render(name) {
     badges: badges(),
     pillBadges: badges(' rounded-pill'),
     listGroupItems: listGroupItems(),
+    textButtons: perColor((color, label) => `<button type="button" class="btn-text theme-${color}">${label}</button>`, 14),
+    styledButtons: perColor((color, label) => `<button type="button" class="btn-solid btn-styled theme-${color}">${label}</button>`, 14),
+    strengthBars: strengthBars(),
+    overflowItems: overflowItems(),
+    chips: perColor((color, label) => `<span class="chip theme-${color}">${label}</span>`, 14),
+    activeChips: perColor((color, label) => `<span class="chip theme-${color} active">${label}</span>`, 14),
+    avatars: COLORS.map((color, i) => ' '.repeat(14) + `<span class="avatar theme-${color}">${INITIALS[i]}</span>`).join('\n'),
+    subtleAvatars: COLORS.map((color, i) => ' '.repeat(14) + `<span class="avatar avatar-subtle theme-${color}">${INITIALS[i]}</span>`).join('\n'),
     solidCards: cards(''),
     subtleCards: cards(' card-subtle')
   }

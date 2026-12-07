@@ -1,8 +1,16 @@
 /* globals Prism:false */
 
+// Keep each example's markup as written, before Bootstrap's plugins (OTP
+// inputs, comboboxes, nav overflow, …) add their generated elements, so
+// "View source" shows the markup to copy.
+const sources = new Map(
+  [...document.querySelectorAll('.bs-component')].map(element => [element, element.innerHTML])
+);
+
 // Bootstrap 6 ships ES modules only: importing the bundle also sets up its
-// data attribute API (menus, drawers, tabs, dialogs, …).
-import { Dialog, Popover, Tooltip } from '../../_vendor/bootstrap/dist/js/bootstrap.bundle.min.js';
+// data attribute API (menus, drawers, tabs, dialogs, …). It's imported after
+// the snapshot above, because the plugins set themselves up on import.
+const { Dialog, Popover, Tooltip } = await import('../../_vendor/bootstrap/dist/js/bootstrap.bundle.min.js');
 
 //  Helper functions
 function escapeHtml(html) {
@@ -70,7 +78,10 @@ function addSourceDialogs() {
       return;
     }
 
-    let html = event.target.parentNode.innerHTML;
+    // The snapshot has no source button; cleanSource drops its trailing
+    // whitespace line instead.
+    const component = event.target.closest('.bs-component');
+    let html = sources.get(component) ?? component.innerHTML;
 
     html = Prism.highlight(cleanSource(html), Prism.languages.html, 'html');
 

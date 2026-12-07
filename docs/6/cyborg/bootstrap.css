@@ -19497,4 +19497,12 @@
   .list-group-item-action:hover {
     border-color: var(--bs-primary-bg);
   }
+  .form-adorn {
+    --bs-form-adorn-icon-color: color-mix(in oklch, var(--bs-btn-input-fg) 65%, var(--bs-btn-input-bg));
+  }
+  .form-adorn > .btn-icon {
+    --bs-btn-color: var(--bs-btn-input-fg);
+    --bs-btn-hover-color: var(--bs-btn-input-fg);
+    --bs-btn-hover-bg: color-mix(in oklch, var(--bs-btn-input-fg) 10%, transparent);
+  }
 }

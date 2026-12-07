@@ -261,4 +261,16 @@
     background-color: var(--theme-bg);
     border-color: var(--list-group-border-color);
   }
+
+  // Form adorn icons, text and buttons sit on the light input, so they take
+  // the input's colors instead of the dark page's.
+  .form-adorn {
+    --form-adorn-icon-color: color-mix(in oklch, var(--btn-input-fg) 65%, var(--btn-input-bg));
+  }
+
+  .form-adorn > .btn-icon {
+    --btn-color: var(--btn-input-fg);
+    --btn-hover-color: var(--btn-input-fg);
+    --btn-hover-bg: color-mix(in oklch, var(--btn-input-fg) 10%, transparent);
+  }
 }

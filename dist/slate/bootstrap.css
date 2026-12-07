@@ -266,7 +266,7 @@
   --bs-btn-input-fg: var(--bs-gray-900);
   --bs-btn-input-bg: var(--bs-white);
   --bs-btn-input-gap: 0.375rem;
-  --bs-btn-input-min-height: 2.375rem;
+  --bs-btn-input-min-height: calc(var(--bs-btn-input-line-height) * var(--bs-btn-input-font-size) + 2 * (var(--bs-btn-input-padding-y) + var(--bs-border-width)));
   --bs-btn-input-padding-y: 0.75rem;
   --bs-btn-input-padding-x: 1rem;
   --bs-btn-input-font-size: var(--bs-body-font-size);
@@ -19596,5 +19596,13 @@
     color: var(--bs-theme-contrast);
     background-color: var(--bs-theme-bg);
     border-color: var(--bs-list-group-border-color);
+  }
+  .form-adorn {
+    --bs-form-adorn-icon-color: color-mix(in oklch, var(--bs-btn-input-fg) 65%, var(--bs-btn-input-bg));
+  }
+  .form-adorn > .btn-icon {
+    --bs-btn-color: var(--bs-btn-input-fg);
+    --bs-btn-hover-color: var(--bs-btn-input-fg);
+    --bs-btn-hover-bg: color-mix(in oklch, var(--bs-btn-input-fg) 10%, transparent);
   }
 }

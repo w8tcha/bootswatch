@@ -130,6 +130,9 @@ $morph-inset-shadow: "inset 2px 2px 6px light-dark(rgb(109 114 121 / 20%), rgb(1
     // A unit keeps calc() with the border width valid.
     --border-width: 0px,
     --border-color: light-dark(rgb(55 94 148 / 10%), var(--gray-700)),
+    // Keep the height in step with the padding; Bootstrap derives combobox
+    // chip and OTP sizes from it.
+    --btn-input-min-height: calc(var(--btn-input-line-height) * var(--btn-input-font-size) + 2 * (var(--btn-input-padding-y) + var(--border-width))),
     --btn-input-padding-y: 1rem,
     --btn-input-padding-x: 1.5rem,
     --btn-input-font-weight: 600
