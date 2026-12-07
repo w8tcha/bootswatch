@@ -46,21 +46,14 @@ iframe {
 }
 
 #themes-menu.show {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   width: 420px;
   max-width: calc(100vw - 2rem);
 
-  .menu-item {
-    width: 33.333333%;
-
-    &:first-child {
-      width: 100%;
-    }
-  }
-
+  .menu-item:first-child,
   .menu-divider {
-    width: 100%;
+    grid-column: 1 / -1;
   }
 }
 
